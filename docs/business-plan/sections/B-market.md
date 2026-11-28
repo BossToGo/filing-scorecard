@@ -20,17 +20,11 @@ it, and whether a bank will pay for this particular feature is untested (see Bus
 
 ### How big the market is
 
-Example market: France.
-
-| Indicator | Figure | Source |
-|---|---|---|
-| French individuals who bought shares in Q2 2025 | 688,000 people, the highest level since 2020 | AMF (2025a) |
-| French individuals who bought or sold EU-listed shares in Q2 2025 | 834,000 people | AMF (2025a) |
-| French adults who say they are interested in investing in shares | 34% of 2,120 people surveyed (19 September–3 October 2025), the highest since the survey began in 2017 | AMF (2025b) |
-
-**What these figures show.** In France, several hundred thousand individuals bought shares in a single quarter
-of 2025, most active investors place their orders through a traditional bank, and the share of adults interested
-in shares is the highest since 2017. How many of these investors buy US shares is not known from these sources.
+**What the figures show.** In France, 688,000 individuals bought shares in the second quarter of 2025, the
+highest level since 2020, and 834,000 bought or sold EU-listed shares (AMF, 2025a); most active investors place
+their orders through a traditional bank; and 34% of adults say they are interested in investing in shares, the
+highest since the survey began in 2017 (AMF, 2025b). How many of these investors buy US shares is not known from
+these sources. The figures are listed in the annex.
 
 **Market size.** These figures count investors, but the buyer is a bank, so the market is counted in banks:
 
@@ -56,21 +50,18 @@ the bank's order screen, and every number links to its filing, reporting line an
 that cannot be read shown as "not assessed", never guessed (see Systems view and risks). It uses no forecasts and no AI
 model when it runs, so the same company always gets the same scorecard (see The solution).
 
-**Limit.** The prototype covers five large US companies. Before submission, six figures of each company are
-checked by hand against its 10-K, 30 in all (see Systems view and risks).
-
 ### References
 
 AMF (2024, October). "Nouveaux investisseurs, nouvelles pratiques d'investissement", *Lettre de l'Observatoire de l'épargne de l'AMF*, n° 58 (study "Les nouvelles pratiques d'investissement", Audirep for the AMF, July 2024). Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/publications/observatoire-de-lepargne/lettres-de-lobservatoire-de-lepargne/lettre-de-lobservatoire-de-lepargne-de-lamf-ndeg58-octobre-2024 ; PDF: https://www.amf-france.org/sites/institutionnel/files/private/2025-06/loe-58_juin-2025.pdf (accessed 21 November 2026).
 
-AMF (2025a, 22 July). *L'activité des investisseurs particuliers actifs sur les actions au plus haut depuis 2020*. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/actualites/lactivite-des-investisseurs-particuliers-actifs-sur-les-actions-au-plus-haut-depuis-2020
+AMF (2025a, 22 July). *L'activité des investisseurs particuliers actifs sur les actions au plus haut depuis 2020*. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/actualites/lactivite-des-investisseurs-particuliers-actifs-sur-les-actions-au-plus-haut-depuis-2020 (accessed 27 November 2026).
 
 AMF (2025b, 17 December). *Baromètre AMF 2025 : en quête d'autonomie, les Français sont nombreux à recourir à l'intelligence artificielle au moment d'investir*, press release. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/barometre-amf-2025-en-quete-dautonomie-les-francais-sont-nombreux-recourir-lintelligence (accessed 24 November 2026).
 
-AnalytixInsight (2022, 1 March). *Morningstar research and market data for InvestoPro, Gemina platform now utilized by two European banks*. https://www.analytixinsight.com/news/morningstar-research-and-market-data-for-investopro-gemina-platform-now-utilized-by-two-european-banks
+AnalytixInsight (2022, 1 March). *Morningstar research and market data for InvestoPro, Gemina platform now utilized by two European banks*. https://www.analytixinsight.com/news/morningstar-research-and-market-data-for-investopro-gemina-platform-now-utilized-by-two-european-banks (accessed 27 November 2026).
 
-Morningstar (2022, 16 June). *Morningstar Investor connects individual investors' portfolio management to Morningstar research*, press release. https://newsroom.morningstar.com/news/news-details/2022/Morningstar-Investor-Connects-Individual-Investors-Portfolio-Management-to-Morningstar-Research/default.aspx
+Morningstar (2022, 16 June). *Morningstar Investor connects individual investors' portfolio management to Morningstar research*, press release. https://newsroom.morningstar.com/news/news-details/2022/Morningstar-Investor-Connects-Individual-Investors-Portfolio-Management-to-Morningstar-Research/default.aspx (accessed 27 November 2026).
 
 Simply Wall St (n.d.-a). *Plans*. https://simplywall.st/plans (accessed 24 November 2026).
 
-Simply Wall St (n.d.-b). *Company analysis model*. https://github.com/SimplyWallSt/Company-Analysis-Model ; licence: https://github.com/SimplyWallSt/Company-Analysis-Model#license
+Simply Wall St (n.d.-b). *Company analysis model*. https://github.com/SimplyWallSt/Company-Analysis-Model ; licence: https://github.com/SimplyWallSt/Company-Analysis-Model#license (accessed 27 November 2026).

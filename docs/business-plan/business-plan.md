@@ -52,17 +52,11 @@ it, and whether a bank will pay for this particular feature is untested (see Bus
 
 ### How big the market is
 
-Example market: France.
-
-| Indicator | Figure | Source |
-|---|---|---|
-| French individuals who bought shares in Q2 2025 | 688,000 people, the highest level since 2020 | AMF (2025a) |
-| French individuals who bought or sold EU-listed shares in Q2 2025 | 834,000 people | AMF (2025a) |
-| French adults who say they are interested in investing in shares | 34% of 2,120 people surveyed (19 September–3 October 2025), the highest since the survey began in 2017 | AMF (2025b) |
-
-**What these figures show.** In France, several hundred thousand individuals bought shares in a single quarter
-of 2025, most active investors place their orders through a traditional bank, and the share of adults interested
-in shares is the highest since 2017. How many of these investors buy US shares is not known from these sources.
+**What the figures show.** In France, 688,000 individuals bought shares in the second quarter of 2025, the
+highest level since 2020, and 834,000 bought or sold EU-listed shares (AMF, 2025a); most active investors place
+their orders through a traditional bank; and 34% of adults say they are interested in investing in shares, the
+highest since the survey began in 2017 (AMF, 2025b). How many of these investors buy US shares is not known from
+these sources. The figures are listed in the annex.
 
 **Market size.** These figures count investors, but the buyer is a bank, so the market is counted in banks:
 
@@ -87,9 +81,6 @@ total.
 the bank's order screen, and every number links to its filing, reporting line and filing date, with a figure
 that cannot be read shown as "not assessed", never guessed (see Systems view and risks). It uses no forecasts and no AI
 model when it runs, so the same company always gets the same scorecard (see The solution).
-
-**Limit.** The prototype covers five large US companies. Before submission, six figures of each company are
-checked by hand against its 10-K, 30 in all (see Systems view and risks).
 
 <!-- from sections/E-bank-changes.md -->
 ## How the bank changes
@@ -127,12 +118,13 @@ For the bank, the main question is whether customers can trust the figures and u
 
 ### What the app depends on
 
-The app uses four main inputs:
+The app uses five main inputs:
 
 | Source | What we use | Freshness and fallback |
 |---|---|---|
-| SEC EDGAR | Five years of financial figures, share counts and filing dates | Updated when the company files its annual report. Saved copies are available, and the demonstration can run offline. |
+| SEC EDGAR | Five years of annual figures (10-K), the last twelve months and the latest balance sheet from the latest quarterly report (10-Q), share counts and filing dates | Updated when the company files its annual or quarterly report. Saved copies are available, and the demonstration can run offline. |
 | Damodaran’s industry tables | Industry betas, profitability, P/E, P/B and dividend-yield comparisons, plus market benchmarks | Updated each January; we use the January 2026 edition (Damodaran, 2026b). We save the tables with their date, but they can approach a year old between updates. |
+| Damodaran’s implied equity risk premium | The market premium in the cost of equity | Published monthly; we use 4.41% of 1 November 2026, saved with its date and link and refreshed before each release (Damodaran, 2026c). |
 | FRED | The ten-year US Treasury rate, averaged over five years for the discount rate | The underlying series is published daily. The app downloads the daily 10-year yields and computes the five-year average itself, kept in memory only, as FRED’s terms require (see Business model). If FRED cannot be reached, and in the demonstration, it uses a dated five-year average computed from the US Treasury’s own daily yield-curve rates (US Department of the Treasury, n.d.). |
 | Share price | The price used in valuation comparisons | Customers enter it themselves in the prototype. In a bank deployment, it would come from the bank’s quote. |
 
@@ -142,7 +134,7 @@ In a bank deployment, a wrong number or an outdated table reaches customers thro
 
 ### What can go wrong
 
-The app could select the wrong filing entry, reporting period, unit or sign, or handle a restated figure incorrectly. A company may not report a required figure, and annual reports or industry comparisons may become outdated. External sources can also become unavailable.
+The app could select the wrong filing entry, reporting period, unit or sign, or handle a restated figure incorrectly. A company may not report a required figure, and annual reports or industry comparisons may become outdated. External sources can also become unavailable. A quarterly report is not audited and can restate last year’s figures.
 
 There are risks beyond the data itself. The valuation model does not suit every company, customers can mistype a price, and a score shown beside an order screen may be mistaken for investment advice.
 
@@ -151,14 +143,14 @@ The most serious risk is an undetected error that makes a company appear financi
 ### How we control these risks
 
 - **Wrong figures:** The sources page identifies the filing, accession number and line item behind each financial input. Accounting checks help identify inconsistencies, including whether assets equal liabilities plus equity within a 1% tolerance.
-- **Missing figures:** Missing information stays missing and is never replaced with zero. Checks that require it show “not assessed”, with the reason.
+- **Missing figures:** Missing information stays missing and is never replaced with zero. Checks that require it show “not assessed”, with the reason. When a quarterly report restates last year’s figures, the twelve-month figure stays missing with the reason rather than mixing two bases.
 - **Limited verification:** Team members reconciled six figures for each of the five demonstration companies by hand against their annual reports, and all 30 match. Any other ticker displays “not fully checked”.
 - **Old information and outages:** Annual reports more than 15 months old display “Latest annual report is old”. Saved industry tables and rate fallbacks retain their dates. For bank deployment, these dates should be clearly visible wherever older inputs affect a result.
 - **Unsuitable companies:** The app does not produce an estimate when the cash flow model does not fit.
 - **Price errors:** Manual entry remains a weakness of the prototype. Using the bank’s quote and validating any remaining manual entries are proposed controls for deployment.
 - **Misinterpretation:** The app avoids trading recommendations and calls its valuation result “the estimate”, never “fair value”. A test keeps advice words such as “buy”, “sell”, “undervalued”, “cheap” and “expensive” out of every check text.
 
-Validation includes more than 1,000 automated tests, 727 cross-checks of figures against an independent route in the same filings for 30 large companies, and an independent spreadsheet model built by a team member (Filing Scorecard team, 2026a).
+Validation includes more than 1,500 automated tests, 727 cross-checks of figures against an independent route in the same filings for 30 large companies, and an independent spreadsheet model built by a team member (Filing Scorecard team, 2026a).
 
 The app uses no AI internally and no analyst forecasts. Its calculations are repeatable, but they still depend on correct inputs and appropriate assumptions. We built it with AI coding assistants, so we kept people in charge of the numbers: the expected result of every tested calculation comes from a team member’s own hand working or a cited source, never from the code’s output; every change is reviewed by a teammate before it is merged; and our AI-usage log in the repository records where the AI was wrong and how we caught it.
 
@@ -184,16 +176,16 @@ However, our contribution to SDG 9 is modest: the tool is a prototype, not resea
 
 Filing Scorecard shows how a retail investor could check a company’s accounts before placing an order. In our demo, the customer selects one of five US companies and enters the share price. Someone looking at a dividend can open the check, see the cash paid and follow the link to the annual filing. As of 23 November, the release plan lists 18 checks on past performance, financial health and dividend for the first release and six further checks on valuation for the second. The demo illustrates a workflow a bank could offer beside its order screen using its own share quote. (Filing Scorecard team, 2026b)
 
-A European retail bank is the buyer and its brokerage customers are the users; we use France as the example market. The appeal for the bank is that customers can inspect the evidence behind a score while they are considering a stock. In March 2022, AnalytixInsight announced that Morningstar research would be available on InvestoPro, the trading platform launched by MarketWall and Intesa Sanpaolo. That precedent supports the choice of distribution channel. A bank’s willingness to pay for this particular feature remains untested. (AnalytixInsight, 2022)
+A European retail bank is the buyer and its brokerage customers are the users; a bank platform has offered third-party research before (see Users, market and alternatives), but a bank’s willingness to pay for this particular feature remains untested.
 
 ### What a bank would need
 
-The five companies in our proof of concept give a bank enough scope to evaluate the workflow. Before a customer rollout, the bank would need a verified list of stocks relevant to its customers, a connection to its own quote feed, production hosting, security testing and compliance approval for displaying scores beside an order. Next steps covers implementation. The following data and licensing conditions affect the business case.
+Next steps covers implementation. The following data and licensing conditions affect the business case.
 
 - **Industry benchmarks.** Aswath Damodaran says his published data are openly available and users who acknowledge him as the source need no separate permission from him. Through his NYU affiliation, he has access to S&P Capital IQ and Bloomberg and explains that his providers protect their company-level data. For a commercial rollout, we would budget for a feed whose licence covers the industry figures and company classifications shown to customers. The commercial licence is not priced yet. (Damodaran, 2026a)
 - **Treasury rate.** FRED’s general licence is for personal, non-commercial use, and any commercial use needs the Federal Reserve Bank of St. Louis’s prior written consent (item (j) of its terms). Item (p) of its prohibitions also requires written consent to store or cache FRED content (FRED, n.d.). The design therefore does not cache the download: the app fetches the rate when needed, keeps the five-year average in memory only and falls back to a dated value saved with the app. That value comes from the US Treasury’s own public yield-curve data, not from FRED (US Department of the Treasury, n.d.). For commercial use we would seek FRED’s written clearance or take the rate from a source that permits it (Filing Scorecard team, 2026b).
 - **Access to filings.** SEC filing data is public and free to use under the SEC’s fair-access rules. The project limits requests for SEC filings to five per second, below the SEC’s published maximum of ten. (Filing Scorecard team, 2026b; SEC, n.d.)
-- **Scoring method.** Simply Wall St licenses its model document, `MODEL.markdown`, under CC BY-NC-SA 4.0. “NC” means non-commercial. A paid product would need Simply Wall St’s permission to reuse or adapt the licensed material, or it would need its own independently developed method. (Simply Wall St, n.d.-b)
+- **Scoring method.** Our scoring idea (a fixed set of pass/fail checks per area), the valuation method with growth that decays towards the long-run rate, and the rule that a cash flow model is not applied to a company without positive free cash flow follow Simply Wall St’s publicly documented analysis model. Simply Wall St licenses its model document, `MODEL.markdown`, under CC BY-NC-SA 4.0. “NC” means non-commercial. A paid product would need Simply Wall St’s permission to reuse or adapt the licensed material, or it would need its own independently developed method. (Simply Wall St, n.d.-b)
 
 ### Build or buy
 
@@ -205,15 +197,7 @@ If the bank buys, we propose a **one-off integration fee plus an annual licence 
 
 We price the pilot in euros for a European bank. The estimate covers one order screen and five companies for a year, assuming the bank supplies its quote feed and production hosting. We use **€600 per working day** as a planning rate, rounded from Malt France’s published **€594/day** average for experienced Python freelancers. Malt does not specify VAT treatment alongside that figure. Our estimates exclude VAT. The days are task-based planning assumptions for a prospective pilot. We have no measured bank integration times. (Malt France, 2026)
 
-| Work | How we estimated it | Supplier cost per pilot |
-|---|---|---:|
-| Connect and hand over the pilot | 4 days for the quote feed and order screen, 2 for branding, 4 for acceptance testing and handover | €6,000 once |
-| Verify and update the data | 1 day per company for its annual filing review, plus 7 days across the year for benchmark updates and discrepancies | €7,200/year |
-| Maintain the software and support the bank | An average of half a day per month for fixes and release tests, plus half a day a month for bank questions | €7,200/year |
-| Run a supplier test server | One OVHcloud VPS-1 from €3.81/month before VAT with a 12-month commitment paid upfront (€4.49/month without) × 12 months | From €46/year |
-| **Total identified costs** | **10 integration days, then 24 working days and one test server per year** | **About €20,450 in year one and €14,450 on renewal** |
-
-The server estimate uses the advertised entry price. The bank would budget its own hosting, security review and staff time separately. (OVHcloud France, 2026)
+The identified costs come to 10 integration days, then 24 working days and one test server per year: about €20,450 in year one and €14,450 on renewal (cost table in the annex).
 
 **Indicative price.** We would charge €6,000 for integration, which covers the ten setup days, and propose an annual licence of €24,000 per bank (€30,000 in year one). The identified recurring costs come to about €14,450 a year. As a planning judgement, we would reserve roughly 40% of the fee because we still need to price data rights, legal and security work, sales and overhead. That leaves 60% for the costs in the table. Dividing €14,450 by 60% gives roughly €24,000. At that price, about €9,550 remains each year to cover those unpriced items before any profit. An extra day of support per month would use €7,200 of that amount, leaving about €2,350. Supplier quotes and measured support time would determine whether the proposed fee is viable.
 
@@ -222,7 +206,7 @@ The server estimate uses the advertised entry price. The bank would budget its o
 
 For Filing Scorecard to become a real bank product, several steps are needed.
 
-**The product.** The demo covers five companies; a bank would need a verified list of the stocks its customers actually buy, checked again each year when new annual reports are filed. The tool should also assign each company to its industry group automatically: today this is done by hand for the five demo companies, so for any other company seven checks show "not assessed" (the four that compare with the industry, and the three that need the estimate). Two features planned but not built in the prototype could then be added: short texts on each company's strengths and points to watch, and an export of the figures to Excel.
+**The product.** The demo covers five companies; a bank would need a verified list of the stocks its customers actually trade, checked again each year when new annual reports are filed. The tool should also assign each company to its industry group automatically: today this is done by hand for the five demo companies, so for any other company seven checks show "not assessed" (the four that compare with the industry, and the three that need the estimate). Two features planned but not built in the prototype could then be added: short texts on each company's strengths and points to watch, and an export of the figures to Excel.
 
 **Integration in the bank.** The tool should use the bank's own share price instead of a price typed by hand. Before customers can use it, the bank needs production hosting, security testing and compliance approval for showing scores next to an order.
 
@@ -234,19 +218,21 @@ For Filing Scorecard to become a real bank product, several steps are needed.
 
 AMF (2024, October). "Nouveaux investisseurs, nouvelles pratiques d'investissement", *Lettre de l'Observatoire de l'épargne de l'AMF*, n° 58 (study "Les nouvelles pratiques d'investissement", Audirep for the AMF, July 2024). Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/publications/observatoire-de-lepargne/lettres-de-lobservatoire-de-lepargne/lettre-de-lobservatoire-de-lepargne-de-lamf-ndeg58-octobre-2024 ; PDF: https://www.amf-france.org/sites/institutionnel/files/private/2025-06/loe-58_juin-2025.pdf (accessed 21 November 2026).
 
-AMF (2025a, 22 July). *L'activité des investisseurs particuliers actifs sur les actions au plus haut depuis 2020*. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/actualites/lactivite-des-investisseurs-particuliers-actifs-sur-les-actions-au-plus-haut-depuis-2020
+AMF (2025a, 22 July). *L'activité des investisseurs particuliers actifs sur les actions au plus haut depuis 2020*. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/actualites/lactivite-des-investisseurs-particuliers-actifs-sur-les-actions-au-plus-haut-depuis-2020 (accessed 27 November 2026).
 
 AMF (2025b, 17 December). *Baromètre AMF 2025 : en quête d'autonomie, les Français sont nombreux à recourir à l'intelligence artificielle au moment d'investir*, press release. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/barometre-amf-2025-en-quete-dautonomie-les-francais-sont-nombreux-recourir-lintelligence (accessed 24 November 2026).
 
-AnalytixInsight (2022, 1 March). *Morningstar research and market data for InvestoPro, Gemina platform now utilized by two European banks*. https://www.analytixinsight.com/news/morningstar-research-and-market-data-for-investopro-gemina-platform-now-utilized-by-two-european-banks
+AnalytixInsight (2022, 1 March). *Morningstar research and market data for InvestoPro, Gemina platform now utilized by two European banks*. https://www.analytixinsight.com/news/morningstar-research-and-market-data-for-investopro-gemina-platform-now-utilized-by-two-european-banks (accessed 27 November 2026).
 
 Barber, B. M., Huang, X., Odean, T. and Schwarz, C. (2022). "Attention-Induced Trading and Returns: Evidence from Robinhood Users". *Journal of Finance*, 77(6), 3141–3190. DOI: 10.1111/jofi.13183. Abstract only. https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:6:p:3141-3190 (accessed 22 November 2026).
 
 Cohen, L., Malloy, C. and Nguyen, Q. (2020). "Lazy Prices". *Journal of Finance*, 75(3), 1371–1415. DOI: 10.1111/jofi.12885. Earlier version: NBER Working Paper No. 25084 (2018); the "more than six times longer" figure is from the NBER Digest summary, November 2018. https://www.nber.org/digest/nov18/are-investors-inattentive-sec-mandated-corporate-reports (accessed 21 November 2026).
 
-Damodaran, A. (2026a, January). *Data update 1 for 2026*. https://aswathdamodaran.substack.com/p/data-update-1-for-2026-the-push-and
+Damodaran, A. (2026a, January). *Data update 1 for 2026*. https://aswathdamodaran.substack.com/p/data-update-1-for-2026-the-push-and (accessed 28 November 2026).
 
 Damodaran, A. (2026b, January). *Industry datasets, January 2026 edition* (betas, margins, return on equity, P/E, P/B, dividend yields). https://pages.stern.nyu.edu/~adamodar/pc/datasets/ (accessed 22 November 2026).
+
+Damodaran, A. (2026c, November). *Implied equity risk premium, 1 November 2026*. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm, calculation at https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx (accessed 27 November 2026).
 
 European Commission (2023, 18 July). "Eurobarometer survey reveals low levels of financial literacy across the EU", press release. https://finance.ec.europa.eu/news/eurobarometer-survey-reveals-low-levels-financial-literacy-across-eu-2023-07-18_en (accessed 21 November 2026).
 
@@ -264,24 +250,24 @@ Loughran, T. and McDonald, B. (2017). "The Use of EDGAR Filings by Investors". *
 
 Malt France (2026, 23 November). *Baromètre des tarifs: développeur back-end Python*. https://www.malt.fr/t/barometre-tarifs/tech/developpeur-backend/developpeur-python
 
-Morningstar (2022, 16 June). *Morningstar Investor connects individual investors' portfolio management to Morningstar research*, press release. https://newsroom.morningstar.com/news/news-details/2022/Morningstar-Investor-Connects-Individual-Investors-Portfolio-Management-to-Morningstar-Research/default.aspx
+Morningstar (2022, 16 June). *Morningstar Investor connects individual investors' portfolio management to Morningstar research*, press release. https://newsroom.morningstar.com/news/news-details/2022/Morningstar-Investor-Connects-Individual-Investors-Portfolio-Management-to-Morningstar-Research/default.aspx (accessed 27 November 2026).
 
 OVHcloud France (2026, 23 November). *VPS*. https://www.ovhcloud.com/fr/vps/
 
-SEC (n.d.). *Webmaster frequently asked questions* (access policy). https://www.sec.gov/about/webmaster-frequently-asked-questions
+SEC (n.d.). *Webmaster frequently asked questions* (access policy). https://www.sec.gov/about/webmaster-frequently-asked-questions (accessed 28 November 2026).
 
 SEC (2012, August). *Study Regarding Financial Literacy Among Investors*, as required by Section 917 of the Dodd-Frank Act. U.S. Securities and Exchange Commission, Office of Investor Education and Advocacy. Press release 2012-172: https://www.sec.gov/news/press-release/2012-2012-172htm ; study: https://www.sec.gov/files/917-financial-literacy-study-part1.pdf (accessed 22 November 2026).
 
 Simply Wall St (n.d.-a). *Plans*. https://simplywall.st/plans (accessed 24 November 2026).
 
-Simply Wall St (n.d.-b). *Company analysis model*. https://github.com/SimplyWallSt/Company-Analysis-Model ; licence: https://github.com/SimplyWallSt/Company-Analysis-Model#license
+Simply Wall St (n.d.-b). *Company analysis model*. https://github.com/SimplyWallSt/Company-Analysis-Model ; licence: https://github.com/SimplyWallSt/Company-Analysis-Model#license (accessed 27 November 2026).
 
 United Nations General Assembly (2017, 6 July). *Work of the Statistical Commission pertaining to the 2030 Agenda for Sustainable Development*, resolution 71/313 (A/RES/71/313), annex: global indicator framework, targets 9.5 and 8.10. https://docs.un.org/en/A/RES/71/313
 
 US Department of the Treasury (n.d.). *Daily Treasury par yield curve rates*. https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve (accessed 24 November 2026).
 
 <!-- from sections/E-problem-sources.md -->
-## Annex: Sources for the problem and evidence section
+## Annex: Sources for the problem and evidence section, market figures and pilot costs
 
 Business plan, section "Problem and evidence". Every figure below was checked in the original document; pages accessed on 21 and 22 November 2026. Page numbers are the numbers printed on the page, not the PDF viewer's.
 
@@ -321,6 +307,28 @@ Do not write that investors "trust" the bank most: none of these sources measure
 - Source 3c is about documents on investment products, not annual reports.
 - Source 5 is a press release, not the full Baromètre. Its figures describe French adults, not investors only, and it does not say whether the shares are of everyone surveyed or of those who invest.
 - Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits a European bank offering US stocks; say so in the text.
+
+### Market figures (from "Users, market and alternatives")
+
+Example market: France.
+
+| Indicator | Figure | Source |
+|---|---|---|
+| French individuals who bought shares in Q2 2025 | 688,000 people, the highest level since 2020 | AMF (2025a) |
+| French individuals who bought or sold EU-listed shares in Q2 2025 | 834,000 people | AMF (2025a) |
+| French adults who say they are interested in investing in shares | 34% of 2,120 people surveyed (19 September–3 October 2025), the highest since the survey began in 2017 | AMF (2025b) |
+
+### Pilot cost table (from "Business model")
+
+| Work | How we estimated it | Supplier cost per pilot |
+|---|---|---:|
+| Connect and hand over the pilot | 4 days for the quote feed and order screen, 2 for branding, 4 for acceptance testing and handover | €6,000 once |
+| Verify and update the data | 1 day per company for its annual filing review, plus 7 days across the year for benchmark updates and discrepancies | €7,200/year |
+| Maintain the software and support the bank | An average of half a day per month for fixes and release tests, plus half a day a month for bank questions | €7,200/year |
+| Run a supplier test server | One OVHcloud VPS-1 from €3.81/month before VAT with a 12-month commitment paid upfront (€4.49/month without) × 12 months | From €46/year |
+| **Total identified costs** | **10 integration days, then 24 working days and one test server per year** | **About €20,450 in year one and €14,450 on renewal** |
+
+The server estimate uses the advertised entry price. The bank would budget its own hosting, security review and staff time separately. (OVHcloud France, 2026)
 
 ### References
 

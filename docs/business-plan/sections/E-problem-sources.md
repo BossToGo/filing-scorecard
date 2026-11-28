@@ -1,4 +1,4 @@
-# Sources for the problem and evidence section
+# Sources for the problem and evidence section, market figures and pilot costs
 
 Business plan, section "Problem and evidence". Every figure below was checked in the original document; pages accessed on 21 and 22 November 2026. Page numbers are the numbers printed on the page, not the PDF viewer's.
 
@@ -38,6 +38,28 @@ Do not write that investors "trust" the bank most: none of these sources measure
 - Source 3c is about documents on investment products, not annual reports.
 - Source 5 is a press release, not the full Baromètre. Its figures describe French adults, not investors only, and it does not say whether the shares are of everyone surveyed or of those who invest.
 - Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits a European bank offering US stocks; say so in the text.
+
+## Market figures (from "Users, market and alternatives")
+
+Example market: France.
+
+| Indicator | Figure | Source |
+|---|---|---|
+| French individuals who bought shares in Q2 2025 | 688,000 people, the highest level since 2020 | AMF (2025a) |
+| French individuals who bought or sold EU-listed shares in Q2 2025 | 834,000 people | AMF (2025a) |
+| French adults who say they are interested in investing in shares | 34% of 2,120 people surveyed (19 September–3 October 2025), the highest since the survey began in 2017 | AMF (2025b) |
+
+## Pilot cost table (from "Business model")
+
+| Work | How we estimated it | Supplier cost per pilot |
+|---|---|---:|
+| Connect and hand over the pilot | 4 days for the quote feed and order screen, 2 for branding, 4 for acceptance testing and handover | €6,000 once |
+| Verify and update the data | 1 day per company for its annual filing review, plus 7 days across the year for benchmark updates and discrepancies | €7,200/year |
+| Maintain the software and support the bank | An average of half a day per month for fixes and release tests, plus half a day a month for bank questions | €7,200/year |
+| Run a supplier test server | One OVHcloud VPS-1 from €3.81/month before VAT with a 12-month commitment paid upfront (€4.49/month without) × 12 months | From €46/year |
+| **Total identified costs** | **10 integration days, then 24 working days and one test server per year** | **About €20,450 in year one and €14,450 on renewal** |
+
+The server estimate uses the advertised entry price. The bank would budget its own hosting, security review and staff time separately. (OVHcloud France, 2026)
 
 ## References
 
