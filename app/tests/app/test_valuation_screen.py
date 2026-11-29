@@ -41,7 +41,7 @@ def valuation_tab(app: AppTest):
 
 
 def test_ac9_the_estimate_per_share_against_the_typed_price():
-    expected = synthetic.expected_valuation("fair_value_per_share")  # USD 20.13, signed off by C
+    expected = synthetic.expected_valuation("fair_value_per_share")  # USD 33.02, signed off by C on 28 November
     shown = tab_text(valuation_tab(run()))
     assert f"USD {expected['value']:.2f} per share" in shown
     assert "USD 30.00" in shown and "The estimate" in shown
@@ -49,7 +49,7 @@ def test_ac9_the_estimate_per_share_against_the_typed_price():
 
 def test_ac9_the_four_scores_on_the_chart():
     shown = "\n".join(str(m.value) for m in run().markdown)
-    for passed in synthetic.expected_scores().values():  # 5, 4, 6 and 3 of 6, signed off by E
+    for passed in synthetic.expected_scores().values():  # 5, 4, 6 and 4 of 6, signed off by E
         assert f"{passed} passed of 6 assessed" in shown
 
 
@@ -79,6 +79,75 @@ def test_the_cost_of_equity_build_up_shows_each_step_with_its_note_and_fred_noti
         assert step in steps
     assert "Risk-free rate of the synthetic company" in " ".join(build_up["Source"])  # the Fact's own note
     assert FRED_NOTICE in tab_text(tab)
+
+
+TWELVE_MONTHS = "Free cash flow, last twelve months"
+AVERAGE = "Free cash flow, three-year average (for comparison, not used in the estimate)"
+
+
+def starting_point(app: AppTest):
+    tables = [t.value for t in valuation_tab(app).table if "Step" in t.value.columns]
+    return next(t for t in tables if TWELVE_MONTHS in list(t["Step"]) or "Starting growth used by the model"
+                in list(t["Step"]))
+
+
+def test_the_starting_point_is_the_last_twelve_months_with_the_average_beside_it_and_no_margin_row():
+    """S8b (#71): the estimate starts from the last twelve months; the three-year average is shown only to compare."""
+    steps = list(starting_point(run())["Step"])
+    assert steps == [TWELVE_MONTHS, AVERAGE, "The company's actual revenue growth a year",
+                     "Starting growth used by the model"]
+    assert not any("margin" in s.lower() for s in steps)
+
+
+def test_the_premium_row_shows_damodarans_premium_with_the_engines_own_note():
+    """The date and source come from C's Fact note, never from the screen code."""
+    from tests.app import synthetic_market
+    from ui.results import run_checks
+
+    premium = run_checks(synthetic.company_data(), PRICE, demo=True, benchmarks=synthetic_market.benchmarks(),
+                         risk_free=synthetic_market.risk_free()).market.valuation.equity_risk_premium
+    build_up = next(t.value for t in valuation_tab(run()).table if "Step" in t.value.columns)
+    row = build_up[build_up["Step"] == "Equity risk premium"].iloc[0]
+    assert row["Source"] == premium.note
+    assert "Damodaran's implied premium" in row["Source"] and "1 November 2026" in row["Source"]
+
+
+def notes_page(note: str):
+    import dataclasses
+
+    from tests.app import synthetic_market
+    from tests.fixtures import synthetic
+    from ui.results import run_checks
+    from ui.scorecard import load_texts
+    from ui.valuation import render_detail
+
+    market = run_checks(synthetic.company_data(), 30.0, demo=True, benchmarks=synthetic_market.benchmarks(),
+                        risk_free=synthetic_market.risk_free()).market
+    v = dataclasses.replace(market.valuation, notes=market.valuation.notes + (note,))
+    render_detail(dataclasses.replace(market, valuation=v), load_texts())
+
+
+def test_flos_sentence_on_the_twelve_months_against_the_average_is_shown_with_the_notes():
+    # The synthetic company's twelve months (130) are within 25% of its average, so the engine writes no such line;
+    # the line is added to its notes here to check that the screen shows every note.
+    note = "The last twelve months' free cash flow is far from the three-year average (test line)."
+    app = AppTest.from_function(notes_page, kwargs={"note": note}).run(timeout=30)
+    assert f"- {note}" in [str(m.value) for m in app.markdown]
+
+
+def test_every_label_matches_a_field_of_flos_valuation_and_none_is_left_over():
+    import dataclasses
+    import typing
+
+    from src.contracts import Fact
+    from src.valuation.equity_method import Valuation
+    from ui.valuation import BENCHMARK_METRICS, LABELS
+
+    hints = typing.get_type_hints(Valuation)
+    fact_fields = {f.name for f in dataclasses.fields(Valuation) if hints[f.name] == Fact | None}
+    shown = fact_fields - {"free_cash_flow_margin"}  # always None since S8b
+    assert shown <= set(LABELS)
+    assert set(LABELS) - shown == {"risk_free_rate", *BENCHMARK_METRICS}
 
 
 def test_the_ten_year_table_has_ten_years():
