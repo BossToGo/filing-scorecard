@@ -127,3 +127,45 @@ is 60.3 (January 2026): it is an average of the P/Es of profitable companies, so
 high P/Es pull it up. We kept this column on purpose: its earnings period is documented as the latest fiscal year,
 the same basis as our own company P/E, and we did not change data after the feature freeze. So "below the market
 P/E" is a low bar in this edition, and we say so openly rather than hide it.
+
+## C: dividend checks (D1–D6), valuation checks (V1–V6) and the valuation engine (Flo)
+
+**1. Why does the estimate differ from the price, and why does it move with the typed price?**
+We start with free cash flow from the last twelve months, which is operating cash flow minus capital expenditure, and
+use historical revenue growth to project it. We use public filings and leave analyst forecasts out, so the market price
+can reflect expectations our model misses. The years after year 10 account for 66.3% of the synthetic company's
+estimated value, so long-term assumptions matter a lot. When you type a higher price, the market value of equity rises
+and debt looks smaller relative to equity. That lowers beta and the cost of equity, which brings the estimate up. You
+only see that effect when the company has debt and beta is inside the 0.8 to 2.0 range.
+
+**2. Did you fit the model to the result?**
+We applied one set of rules across companies, with no company-specific tuning to match the share price. Each change had
+a reason of its own. We used the last twelve months for a more current starting point, set long-run growth equal to the
+risk-free rate, the highest rate we would defend, and used Damodaran's published equity risk premium of 4.41% as of
+1 November 2026, a dated market figure, instead of the course's 5% convention. We had already seen estimates in issue
+#71 before the group decided. Under the new rules, Amazon loses its estimate, and we accepted that outcome.
+
+**3. How do you know the engine is right?**
+I built my Excel model independently from the formulas in the spec. For the new method, I updated and saved it before
+comparing it with the app, and every line compared matched. For the synthetic company, both gave USD 33.02 per share
+and USD 62.32 at the 30% growth cap. Coca-Cola matched too. On the old method, we deliberately broke the
+implementation 131 ways, the tests caught 119, and we added tests for the other 12; we have not repeated that round on
+the new formulas. The Excel comparison checks that the formulas are implemented correctly, while the assumptions still
+require judgment.
+
+**4. When is there no estimate?**
+If a required figure is missing, the app says "insufficient data" and names the missing figure. A missing figure is
+never counted as zero, and a missing twelve-month cash flow is never replaced by an older annual one. For debt,
+minority interests and shares, if the latest quarterly report has none, the year-end figure is used, with its own date.
+If free cash flow is zero or negative, or the model leaves no positive value for shareholders, it says "not
+applicable". Amazon is an example, because its 10-Q shows about USD 215 billion in capital expenditure against
+USD 168 billion in operating cash flow over twelve months. We still assess V3 to V5. Forcing an estimate would give a
+precise-looking number without a sound basis.
+
+**5. What do the dividend checks say?**
+D1 checks whether the company paid a dividend, and D2 checks whether its yield was above the US market yield. D3 checks
+for any year-over-year fall in total dividends paid of more than 10% within five years, and D4 checks whether the latest
+total was higher than four years earlier. D5 checks whether dividends were below 90% of net income, and D6 checks
+whether the latest fiscal year's free cash flow covered them. If the company paid no dividend, D2 to D6 are "not
+applicable". The 10% and 90% thresholds reflect the team's judgment and are recorded in the settings. The checks
+describe the company's dividend history and give neither a forecast of future payouts nor a buy recommendation.
