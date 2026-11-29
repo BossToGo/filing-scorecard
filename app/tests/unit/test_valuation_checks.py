@@ -474,3 +474,13 @@ def test_a_company_without_any_fiscal_year_is_insufficient_data_in_the_whole_are
                            items={"shares": {YEAR_END: figure("shares", 100, unit="shares")}})
     r = checks(Valuation("insufficient_data", "Insufficient data: no revenue (test).", ()), no_years)
     assert [(x.status, x.value) for x in r.values()] == [("insufficient_data", None)] * 6
+
+
+# S18, Greg's read-only review (PR #69): the sentence as a whole, so a minus sign cannot slip in before "below"
+
+
+def test_s18_v1_says_how_far_below_without_a_sign():
+    # The same case as S9-E1 (price 15, estimate 20: 25% below).
+    r = checks(estimate(20.0), price=15.0)
+    assert r["V1"].explanation == ("The share price you typed, USD 15.00, is 25.0% below the estimate of USD 20.00 "
+                                   "per share.")

@@ -619,3 +619,55 @@ def test_starting_growth_refuses_unusable_revenue(year, millions):
     # Break GE-g1-unusable. SPEC §8.6: revenue missing, or FY0 or FY-4 ≤ 0.
     with pytest.raises(ValueError, match="revenue"):
         starting_growth(changed("revenue", year, millions), SETTINGS)
+
+
+# --- S18, Greg's read-only review (PR #69, 28 November): a setting typed into the code instead of read ----------------
+# Expected values: the setting changed in the test, or the rule itself (SPEC §8.1, §8.2, §8.6). No worked numbers.
+
+
+def with_valuation_settings(**overrides):
+    return {**SETTINGS, "valuation": {**SETTINGS["valuation"], **overrides}}
+
+
+def test_s18_the_tax_rate_comes_from_the_settings():
+    # At a tax rate of 100% the debt term is zero, so the levered beta is the unlevered beta.
+    v = value(settings=with_valuation_settings(tax_rate=1.0))
+    assert v.levered_beta.value == pytest.approx(BETA.value)
+
+
+@pytest.mark.parametrize("setting, limit", [("beta_min", 1.5), ("beta_max", 0.85)])
+def test_s18_the_beta_limits_come_from_the_settings(setting, limit):
+    v = value(settings=with_valuation_settings(**{setting: limit}))
+    assert v.levered_beta.value == limit
+    assert f"({limit})" in v.levered_beta.note
+
+
+def test_s18_the_number_of_forecast_years_comes_from_the_settings():
+    v = value(settings=with_valuation_settings(forecast_years=5))
+    assert len(v.forecast.years) == 5
+
+
+def test_s18_the_growth_half_life_comes_from_the_settings():
+    # With a half-life of one year, year 2 is halfway between the starting growth and the long-run growth.
+    v = value(settings=with_valuation_settings(growth_half_life_years=1))
+    halfway = (v.starting_growth.value + v.terminal_growth.value) / 2
+    assert v.forecast.years[1].growth == pytest.approx(halfway)
+
+
+def test_s18_the_years_of_the_comparison_average_come_from_the_settings():
+    v = value(settings=with_valuation_settings(fcf_base_years=2))
+    assert len(v.base_free_cash_flows) == 2
+    assert v.average_free_cash_flow.value == pytest.approx(sum(f.value for f in v.base_free_cash_flows) / 2)
+    assert "last two fiscal years" in v.average_free_cash_flow.note
+
+
+def test_s18_the_growth_floor_comes_from_the_settings():
+    # Revenue 3,000 four years ago against 1,300 now: a fall steeper than a 5% floor.
+    v = value(changed("revenue", 2021, 3000), settings=with_valuation_settings(growth_floor=-0.05))
+    assert v.starting_growth.value == -0.05
+
+
+def test_s18_the_estimate_at_the_cap_uses_the_cap_from_the_settings():
+    # With the cap below the company's own growth, the estimate already starts at the cap: V6 gets the same number.
+    v = value(settings=with_valuation_settings(growth_cap=0.05))
+    assert v.fair_value_at_growth_cap.value == pytest.approx(v.fair_value.value)
