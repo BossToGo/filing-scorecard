@@ -4,7 +4,7 @@ For Filing Scorecard to become a real bank product, several steps are needed.
 
 **The product.** The demo covers five companies; a bank would need a verified list of the stocks its customers actually trade, checked again each year when new annual reports are filed. The tool should also assign each company to its industry group automatically: today this is done by hand for the five demo companies, so for any other company seven checks show "not assessed" (the four that compare with the industry, and the three that need the estimate). Two features planned but not built in the prototype could then be added: short texts on each company's strengths and points to watch, and an export of the figures to Excel.
 
-**A change of method before submission.** On 27 November the team changed how the estimate is calculated: it now starts from the last twelve months' free cash flow instead of a margin averaged over the past three years, assumes long-run growth equal to the risk-free rate, and uses Damodaran's published equity risk premium of 4.41% (1 November 2026) instead of 5%. For Coca-Cola, the estimate per share changes as follows:
+**A change of method.** Before submission, the team changed how the estimate is calculated: it now starts from the last twelve months' free cash flow instead of a margin averaged over the past three years, assumes long-run growth equal to the risk-free rate, and uses Damodaran's published equity risk premium of 4.41% (1 November 2026) instead of 5%. For Coca-Cola, the estimate per share changes as follows:
 
 | Method | Estimate per share (USD) |
 |---|---|
