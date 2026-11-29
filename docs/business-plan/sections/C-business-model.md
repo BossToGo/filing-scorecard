@@ -2,7 +2,7 @@
 
 ### What our demo proves
 
-Filing Scorecard shows how a retail investor could check a company’s accounts before placing an order. In our demo, the customer selects one of five US companies and enters the share price. Someone looking at a dividend can open the check, see the cash paid and follow the link to the annual filing. As of 29 November, the first release has 18 checks on past performance, financial health and dividend, and the second adds six checks on valuation, with the method changed on 27 November (see Next steps). The demo illustrates a workflow a bank could offer beside its order screen using its own share quote. (Filing Scorecard team, 2026b)
+Filing Scorecard shows how a retail investor could check a company’s accounts before placing an order. In our demo, the customer selects one of five US companies and enters the share price. Someone looking at a dividend can open the check, see the cash paid and follow the link to the annual filing. As of 29 November, the first release has 18 checks on past performance, financial health and dividend, and the second release is to add six checks on valuation, with the method changed on 27 November (see Next steps). The demo illustrates a workflow a bank could offer beside its order screen using its own share quote. (Filing Scorecard team, 2026b)
 
 A European retail bank is the buyer and its brokerage customers are the users; a bank platform has offered third-party research before (see Users, market and alternatives), but a bank’s willingness to pay for this particular feature remains untested.
 
