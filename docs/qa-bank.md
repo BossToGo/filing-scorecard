@@ -169,3 +169,15 @@ total was higher than four years earlier. D5 checks whether dividends were below
 whether the latest fiscal year's free cash flow covered them. If the company paid no dividend, D2 to D6 are "not
 applicable". The 10% and 90% thresholds reflect the team's judgment and are recorded in the settings. The checks
 describe the company's dividend history and give neither a forecast of future payouts nor a buy recommendation.
+
+## E: why this method (Emma)
+
+**1. Why did you change the valuation method just before submission?**
+Because the old method gave a misleading picture for some companies. It averaged a margin over the past three years,
+so one-off payments pulled the estimate down: Coca-Cola paid a USD 6.0 bn tax deposit in 2024 and USD 6.2 bn in 2025
+as the final payment for its purchase of fairlife. Starting from the last twelve months shows the company's cash
+generation today. We also set long-run growth equal to the risk-free rate instead of 2.5%: that is the usual ceiling,
+because no company can grow faster than the economy forever, and we replaced the course's fixed 5% premium with
+Damodaran's published, dated 4.41%. The trade-off is that twelve months can also be unusual, and quarterly reports are
+not audited. So the app shows a warning when the last twelve months differ from the three-year average by more than
+25%.
