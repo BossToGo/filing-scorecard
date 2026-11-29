@@ -81,7 +81,7 @@ def test_the_other_inputs_settings_and_benchmarks_match_appendix_a():
     assert settings["equity_risk_premium"] == pytest.approx(found(r"equity risk premium ([\d.]+)%") / 100)
     assert settings["tax_rate"] == pytest.approx(found(r"tax rate ([\d.]+)%") / 100)
     assert settings["terminal_growth"] == pytest.approx(found(r"terminal growth ([\d.]+)%") / 100)
-    assert settings["fcf_base_years"] == 3 and "free cash flow margin over the last three fiscal years" in text
+    assert settings["fcf_base_years"] == 3 and "the average of the last three fiscal years" in text
     limits = r"starting growth limited to (-?[\d.]+)% to \+([\d.]+)%"
     assert settings["growth_floor"] == pytest.approx(found(limits) / 100)
     assert settings["growth_cap"] == pytest.approx(found(limits, 2) / 100)
@@ -168,7 +168,7 @@ def test_the_valuation_rows_agree_with_each_other():
     checks, valuation = FIXTURE["expected_checks"], FIXTURE["expected_valuation"]
     fair_value = valuation["fair_value_per_share"]["value"]
     assert checks["V1"]["compared_with"] == fair_value
-    assert checks["V2"]["compared_with"] == pytest.approx(0.8 * fair_value, abs=0.005)
+    assert checks["V2"]["compared_with"] == pytest.approx(0.8 * fair_value, abs=0.01)  # both shown rounded
     assert checks["V6"]["compared_with"] == valuation["fair_value_at_growth_cap"]["value"]
     assert checks["V3"]["value"] == checks["V4"]["value"]  # the same price to earnings, two benchmarks
     shares = FIXTURE["other_inputs"]["shares_millions"]
@@ -226,6 +226,25 @@ def test_the_loader_adds_shares_and_current_debt_for_the_latest_year():
     assert data.fact("shares", date(2025, 12, 31)).value == 100_000_000.0
     assert data.fact("shares", date(2025, 12, 31)).unit == "shares"
     assert data.fact("current_financial_debt", date(2025, 12, 31)).value == 50_000_000.0
+
+
+LATEST_FIGURES = ("revenue", "net_income", "operating_cash_flow", "capital_expenditure", "financial_debt",
+                  "minority_interest")
+
+
+def test_the_latest_figures_are_the_fy2025_figures_written_out():
+    # Issue #71 item 6 and Flo's request on PR #72 (27 November): the synthetic company has annual data only, so its
+    # `recent` holds its FY2025 figures explicitly; the valuation never falls back to the annual figures by itself.
+    # No new value: each is the FY2025 figure of Appendix A already in `items` (e.g. revenue 1,300 m).
+    data = synthetic.company_data()
+    fy2025 = date(2025, 12, 31)
+    assert set(data.recent) == {*LATEST_FIGURES, "shares"}
+    for metric in LATEST_FIGURES:
+        fact, annual = data.recent[metric], data.fact(metric, fy2025)
+        assert (fact.value, fact.period_start, fact.period_end) == (annual.value, annual.period_start, fy2025), metric
+        assert "FY2025" in fact.note and "SPEC Appendix A" in fact.note, metric
+    assert data.recent["revenue"].value == 1_300_000_000.0 and data.recent["minority_interest"].value == 0
+    assert data.recent["shares"].value == data.latest("shares").value == 100_000_000.0
 
 
 def test_every_synthetic_fact_says_where_it_comes_from():
@@ -313,5 +332,7 @@ def test_the_statements_are_handed_out_after_b_signs_off(monkeypatch):
     monkeypatch.setitem(FIXTURE["sign_off"], "B_statements", "Test Person, 2026-11-22")
     monkeypatch.setattr(synthetic, "_load", lambda: FIXTURE)
     statements = synthetic.expected_statements()
-    assert statements["W8"] == {"shown": True, "value": 49.0, "unit": "%", "decimals": 1}
-    assert statements["overview"]["points_to_watch"] == ["W3", "W4", "W8"]
+    # rule 14.6, agreed by Igor on 28 November (#82): with the estimate of issue #71 (USD 33.02) V1 passes, so G7 is
+    # shown and W8 is not (Greg's values; before: W8 shown at 49.0% above, and in the points to watch)
+    assert statements["W8"] == {"shown": False}
+    assert statements["overview"]["points_to_watch"] == ["W3", "W4"]

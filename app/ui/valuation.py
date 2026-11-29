@@ -31,8 +31,8 @@ LABELS = {
     "levered_beta": "Levered beta (with the company's own debt)",
     "cost_of_equity": "Cost of equity",
     "terminal_growth": "Long-run growth after year 10",
-    "free_cash_flow_margin": "Free cash flow margin (last three years)",
-    "starting_free_cash_flow": "Starting free cash flow",
+    "starting_free_cash_flow": "Free cash flow, last twelve months",  # the starting point since S8b (#71)
+    "average_free_cash_flow": "Free cash flow, three-year average (for comparison, not used in the estimate)",
     "past_revenue_growth": "The company's actual revenue growth a year",
     "starting_growth": "Starting growth used by the model",
     "minority_interest": "Minority interests",
@@ -45,8 +45,8 @@ LABELS = {
     "pb": "Price to book",
     "dividend_yield": "Dividend yield",
 }
-RATES = {"risk_free_rate", "equity_risk_premium", "cost_of_equity", "terminal_growth", "free_cash_flow_margin",
-         "past_revenue_growth", "starting_growth", "roe", "operating_margin", "dividend_yield"}
+RATES = {"risk_free_rate", "equity_risk_premium", "cost_of_equity", "terminal_growth", "past_revenue_growth",
+         "starting_growth", "roe", "operating_margin", "dividend_yield"}
 BETAS = {"unlevered_beta", "levered_beta"}
 # Figures that do not come from a filing (Igor's review of #63, point 1): B's six benchmarks and A's risk-free rate,
 # recognised by their metric, never by their kind or a missing accession (a missing company figure has neither).
@@ -119,12 +119,16 @@ def render_detail(market: Market, texts: Mapping) -> None:
 
     if v is not None and v.starting_free_cash_flow is not None:
         st.markdown("**Starting point**")
-        st.table(_rows((v.free_cash_flow_margin, v.starting_free_cash_flow, v.past_revenue_growth,
+        st.table(_rows((v.starting_free_cash_flow, v.average_free_cash_flow, v.past_revenue_growth,
                         v.starting_growth)))
     if v is not None and v.forecast is not None:
         st.markdown("**Free cash flow, the next ten years**")
+        # The valuation date is the starting free cash flow's end: no other field of the Valuation holds it
+        # (the end of fiscal year 0 before S8b, the end of the last twelve months since #82)
+        day = v.starting_free_cash_flow.period_end
+        discounted_to = f"Discounted to {day.day} {day:%B %Y}"
         st.table(pd.DataFrame([{"Year": y.year, "Growth": rate(y.growth), "Free cash flow": usd_m(y.free_cash_flow),
-                                "Discounted to the end of the latest year": usd_m(y.discounted)}
+                                discounted_to: usd_m(y.discounted)}
                                for y in v.forecast.years]))
         f = v.forecast
         lines = [("Ten years, discounted", usd_m(f.sum_of_discounted)), ("Value after year 10", usd_m(f.terminal_value)),

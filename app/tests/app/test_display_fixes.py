@@ -69,7 +69,8 @@ def test_figures_have_the_overview_s_names():
 
 def test_the_share_count_reads_as_of_its_date():
     table = open_table("V3")
-    shares = table[table["Figure"] == "shares"]
+    # Emma's name since S8b-screen (#80); only the lookup changed, the expected period did not (Simon, rule 14.6)
+    shares = table[table["Figure"] == "Shares outstanding"]
     assert list(shares["Period"]) == ["as of 18 February 2026"]
     net_income = table[table["Figure"] == "Net income"]
     assert list(net_income["Period"]) == ["fiscal year ended 31 December 2025"]
