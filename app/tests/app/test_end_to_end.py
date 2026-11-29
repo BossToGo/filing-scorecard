@@ -9,7 +9,11 @@ scorecard. Expected values come from people, never from running the code (rule 1
   P5 is assessed for McDonald's (Greg's check on #63: "MCD P4 fail / P5 pass").
 - Known score: Amazon's dividend row reads "No dividend paid" and "0 passed of 1 assessed" (Simon's hand check of
   25 November 2026: D1 failed, the five other dividend checks do not apply).
-- Known estimate: added in a second commit, once the group has decided #71 and C has signed an estimate for KO.
+- Known estimate: Coca-Cola at a typed share price of USD 97.59 shows the estimate USD 102.05 per share (method of
+  #71, premium 4.41%, risk-free rate 3.93%), recalculated by Flo (C) in his own Excel model: posted on #71 on
+  28 November 2026, 14:03 UTC (https://github.com/BossToGo/filing-scorecard/issues/71#issuecomment-7240383442),
+  confirmed by Igor (A) at 14:59 UTC (#issuecomment-7241099836), and again on #81 on 29 November
+  (https://github.com/BossToGo/filing-scorecard/pull/81#issuecomment-7259709034).
 
 The helpers below are copied from `show()` in `test_valuation_screen.py` and A's `open_in_demo_mode()` in
 `tests/integration/test_demo_mode_ac7.py`, not imported, so this file depends on no other member's test file.
@@ -25,12 +29,12 @@ MAIN = str(Path(__file__).resolve().parents[2] / "main.py")
 TEXT_ELEMENTS = ("title", "header", "subheader", "markdown", "caption")
 
 
-def open_as_a_user(ticker: str) -> AppTest:
-    """Pick the company, leave the price empty, press Show scorecard: demo mode on, the network blocked."""
+def open_as_a_user(ticker: str, price: str = "") -> AppTest:
+    """Pick the company, type the price (empty by default), press Show scorecard: demo mode on, the network blocked."""
     app = AppTest.from_file(MAIN).run(timeout=30)
     app.toggle(key="demo").set_value(True)
     app.selectbox(key="company").set_value(ticker)
-    app.text_input(key="price").set_value("")
+    app.text_input(key="price").set_value(price)
     app.button(key="show").click()
     return app.run(timeout=60)
 
@@ -71,3 +75,17 @@ def test_amazon_dividend_row_reads_no_dividend_paid_0_passed_of_1_assessed():
     chart = next(m.value for m in app.markdown if "fs-row" in m.value)
     dividend = re.search(r'<div class="fs-row"><span class="fs-area">Dividend</span>.*?</div>', chart).group(0)
     assert "No dividend paid" in dividend and "0 passed of 1 assessed" in dividend, dividend
+
+
+KO_PRICE, KO_ESTIMATE = "97.59", "USD 102.05 per share"  # Flo's Excel model, #71 and #81 (see the top of this file)
+
+
+def test_coca_cola_at_usd_97_59_shows_the_estimate_usd_102_05_per_share():
+    attempts_before = len(network_guard.ATTEMPTS)
+    app = open_as_a_user("KO", KO_PRICE)
+    assert_a_clean_page(app, attempts_before)
+
+    valuation = next(t for t in app.tabs if t.label == "Valuation")
+    shown = [str(m.value) for m in valuation.markdown]
+    assert f"**The estimate:** {KO_ESTIMATE}" in shown, shown
+    assert "**Share price you typed:** USD 97.59" in shown, shown
