@@ -22,6 +22,9 @@ does not pass the checks is shown as "not assessed" with the reason, never as ze
 
 The app uses its own environment in `app/.venv` and never changes your Anaconda or system Python.
 
+On Windows, clone into a short folder, e.g. `C:\Users\<you>\filing-scorecard`, to avoid the 260-character path
+limit.
+
 **Windows (PowerShell):**
 
 ```powershell
@@ -164,6 +167,9 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 - **Not modelled:** net borrowing, cash beyond the interest it earns, stock-based pay, preferred dividends, minority
   interests that are not tagged as such, and state taxes.
 - **Dated data:** the demo snapshot, the benchmarks and the fallback rate are not refreshed automatically.
+- **Amazon gets no estimate:** its free cash flow over the last twelve months is negative.
+- **Quarterly reports are not audited:** the last twelve months and the latest balance sheet come from them.
+- **Break-it rounds** were not repeated on the valuation formulas changed in #82.
 
 ## How it was checked
 
