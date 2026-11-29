@@ -1,7 +1,8 @@
 # Filing Scorecard
 
-A one-page first look at a US company, built only from its annual reports filed with the SEC (Form 10-K). It is
-made for a retail bank to show its customers next to the order screen, when they are about to buy a US stock. You
+A one-page first look at a US company, built only from the reports it files with the SEC: its annual reports
+(Form 10-K), and its latest quarterly report (Form 10-Q) for the last twelve months and the latest balance sheet. It
+is made for a retail bank to show its customers next to the order screen, when they are about to buy a US stock. You
 pick a company and type the share price, and you get 24 pass/fail checks in four areas (past performance,
 financial health, dividend, valuation). Every figure can be traced to its source.
 
@@ -88,7 +89,8 @@ type the current share price in USD, and press **Show scorecard**.
    next to it.
 5. **One tab per area:** each check opens to its rule in plain words, the formula, the input figures with their
    fiscal years, and a link to the filing. The Valuation tab shows the estimate per share against the typed
-   price, and how the estimate was built.
+   price, and how the estimate was built from the free cash flow of the last twelve months; one sentence says
+   when that differs by more than 25% from the average of the last three fiscal years.
 6. **Sources tab:** every figure with its SEC tag, form, accession number, filing date, retrieval time and kind
    (reported, derived, assumption, missing).
 
@@ -104,8 +106,9 @@ Switch it off to fetch the latest filings live, or to look up another ticker (th
 
 ## Data used and their terms
 
-- **SEC EDGAR** (`company_tickers.json`, `submissions`, `companyfacts`; 10-K and 10-K/A only): public data under
-  the SEC's fair-access rules. The app declares a User-Agent and stays at 5 requests per second (the limit is 10).
+- **SEC EDGAR** (`company_tickers.json`, `submissions`, `companyfacts`; 10-K and 10-K/A for the fiscal years, 10-Q
+  and 10-Q/A only for the last twelve months and the latest balance sheet): public data under the SEC's
+  fair-access rules. The app declares a User-Agent and stays at 5 requests per second (the limit is 10).
 - **FRED**, series DGS10 (10-year Treasury yield): the risk-free rate is the average of the last five years. The
   key is optional and personal, and use is personal and non-commercial only: a bank would need FRED's written
   consent. *This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St.
@@ -114,7 +117,8 @@ Switch it off to fetch the latest filings live, or to look up another ticker (th
   terms forbid storing FRED data.
 - **Aswath Damodaran**, NYU Stern, US industry datasets, January 2026 edition: industry benchmarks and unlevered
   beta. Their use was allowed by the instructor. Each value in `app/data/benchmarks_us_2026.csv` names its source
-  file, sheet, row and column.
+  file, sheet, row and column. His implied equity risk premium, 4.41% on 1 November 2026, published on his
+  website, is recorded with its date and links in `app/settings.yaml`.
 
 Full citations and links: `app/README.md`, "Data sources".
 
@@ -132,13 +136,13 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 | Units | Amounts stored in USD and shown in USD m (or bn); ratios stored as decimals and shown as % |
 | Fiscal year | FY0 is the latest fiscal year in the latest 10-K; checks use FY-4 to FY0; a year lasts 350 to 380 days, so 53-week years count |
 | Risk-free rate | Five-year average of daily DGS10 values; without FRED, 3.93% (Treasury, 2021-11-24 to 2026-11-20) |
-| Equity risk premium | 5.0%, the course's session 5 convention. **To revisit after #71** |
-| Beta | Industry unlevered beta, re-levered with the company's debt and market value, limited to 0.8 to 2.0 |
+| Equity risk premium | 4.41%, Damodaran's implied premium of 1 November 2026 (`equity_risk_premium`, with its date and links), refreshed before each release |
+| Beta | Industry unlevered beta, re-levered with the company's latest debt and market value, limited to 0.8 to 2.0 |
 | Tax rate | 21% US federal rate, used only to re-lever the beta |
-| Starting free cash flow | (Operating cash flow − capital expenditure) as a margin of revenue over the last three fiscal years, × FY0 revenue. **To revisit after #71** |
+| Starting free cash flow | Operating cash flow − capital expenditure over the last twelve months (to the latest 10-Q; the latest fiscal year when the 10-K is the latest report). A missing figure gives "insufficient data", never the annual figure. One sentence on screen when it is more than 25% above or below the average free cash flow of the last three fiscal years (`fcf_difference_warning`, `fcf_base_years`) |
 | Growth | Starts at the revenue growth FY-4 to FY0, limited to −10% to +30%; its gap to long-run growth halves every 2 years over 10 years |
-| Long-run growth | The lower of the risk-free rate and 2.5%. **To revisit after #71** |
-| Equity value | Discounted cash flows and terminal value, minus reported minority interests, ÷ shares; valuation date the end of FY0 |
+| Long-run growth | Equal to the risk-free rate (`SPEC.md` §8.3; no separate setting) |
+| Equity value | Discounted cash flows and terminal value, minus minority interests, ÷ shares, both from the latest balance sheet (the year-end figure if the latest 10-Q has none); valuation date the end of the twelve months |
 
 ## Limitations
 
@@ -163,7 +167,7 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 
 ## How it was checked
 
-- **Automated tests** (pytest and Hypothesis): 1,382 pass on `main` (27 November). They run on every pull request on
+- **Automated tests** (pytest and Hypothesis): 1,648 pass on `main` (29 November). They run on every pull request on
   Linux and Windows with Python 3.11 and 3.14, with the network blocked. Run them with
   `.venv\Scripts\python -m pytest` (Windows) or `.venv/bin/python -m pytest` (Mac) from `app`.
 - **Expected values worked out by hand**, never taken from the app: each check's owner recalculated their rows of
@@ -195,8 +199,9 @@ tested against McDonald's balance sheets. All entries are in [`AI-USAGE.md`](AI-
 **Method:** the pass/fail checks per area and parts of the valuation (ten years of growth slowing towards the
 long-run rate, the beta limits, no estimate without positive free cash flow) are adapted from the publicly documented
 Simply Wall St Company Analysis Model, https://github.com/SimplyWallSt/Company-Analysis-Model (its model document is
-licensed CC BY-NC-SA 4.0). The cost of equity follows the conventions of the course's session 5 (the build-up and
-the 5% equity risk premium). The thresholds, the texts, the screen and the code are the team's own.
+licensed CC BY-NC-SA 4.0). The cost of equity follows the build-up of the course's session 5 (risk-free rate + beta ×
+equity risk premium), with Damodaran's implied premium in place of the course's 5%. The thresholds, the texts, the
+screen and the code are the team's own.
 
 **Data:** SEC EDGAR; FRED, Federal Reserve Bank of St. Louis; US Department of the Treasury; Aswath Damodaran, NYU
 Stern.
