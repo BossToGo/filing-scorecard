@@ -245,8 +245,11 @@ def test_benchmark_values_and_dates_in_the_open_checks():
     expected = {  # check: (figure, value, period)
         "P4": ("Return on equity", "30.9%", "as of 5 January 2026"),   # 0.30916
         "D2": ("Dividend yield", "1.1%", "as of 5 January 2026"),      # market 0.01104
-        "V3": ("Price to earnings", "37.1 times", "as of 5 January 2026"),   # industry 37.113
-        "V4": ("Price to earnings", "60.3 times", "as of 5 January 2026"),   # market 60.258
+        # V3 and V4: Damodaran's aggregate P/E, column H of pedata.html (rule 14.6, issue #94, Igor's decision of
+        # 29 November 2026, pending Simon's agreement; was 37.113 and 60.258, column D). The table gives 26.25 with two
+        # decimals; one decimal rounds half to even (Python's format), so 26.2.
+        "V3": ("Price to earnings", "26.2 times", "as of 5 January 2026"),   # industry 26.25
+        "V4": ("Price to earnings", "28.9 times", "as of 5 January 2026"),   # market 28.86, column H (#94)
         "V5": ("Price to book", "6.9 times", "as of 5 January 2026"),        # 6.869
         "V1": ("Industry unlevered beta", "0.56", "as of 5 January 2026"),   # 0.55567
     }
@@ -278,9 +281,9 @@ def test_the_valuation_tab_benchmark_table_uses_the_same_format():
     bench = next(t for t in tables if "Benchmark" in t.columns)
     shown = dict(zip(bench["Benchmark"] + " / " + bench["Group"], bench["Value"]))
     assert shown["Operating margin / Beverage (Soft)"] == "20.5%"
-    assert shown["Price to earnings / Beverage (Soft)"] == "37.1 times"
+    assert shown["Price to earnings / Beverage (Soft)"] == "26.2 times"  # 26.25, column H (#94); half to even
     assert shown["Industry unlevered beta / Beverage (Soft)"] == "0.56"
-    assert shown["Price to earnings / Whole US market"] == "60.3 times"
+    assert shown["Price to earnings / Whole US market"] == "28.9 times"  # 28.86, column H (#94; was 60.3, column D)
 
 
 def test_the_typed_price_is_not_an_input_of_any_check():

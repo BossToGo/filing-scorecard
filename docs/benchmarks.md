@@ -34,18 +34,19 @@ All metric cells come from the workbook's `Industry Averages` sheet.
 | `unlevered_beta` | [betas.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/betas.xls) | Unlevered beta | Ordinary unlevered beta for cost of equity, not the cash-corrected column |
 | `roe` | [roe.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/roe.xls) | ROE (unadjusted) | P4; stated net income/book equity, without capitalising R&D |
 | `operating_margin` | [margin.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/margin.xls) | Pre-tax Unadjusted Operating Margin | P5; stated operating income/revenue before tax, including stock compensation |
-| `pe` | [pedata.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/pedata.xls) | Current PE (D) | V3/V4; latest fiscal-year EPS, not forward earnings; column G checked and not used (see below) |
+| `pe` | [pedata.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/pedata.xls) | Aggregate Mkt Cap/ Trailing Net Income (only money making firms) (H) | V3/V4; total market value ÷ total profit of the profitable firms, trailing twelve months, not forward earnings; since 29 November 2026 (#94), was Current PE (D) (see below) |
 | `pb` | [pbvdata.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/pbvdata.xls) | PBV | V5; market equity/stated book equity |
 | `dividend_yield` | [divfund.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfund.xls) | Dividend Yield | D2; dividends/market equity, not dividend payout/earnings |
 
-**V4 uses `Total Market (without financials)`, `pedata.xls!D104`:**
-60.258294591721196, 4,822 firms. **D2 uses `Total Market`, `divfund.xls!F103`:**
+**V4 uses `Total Market (without financials)`, `pedata.xls` column H, row 104:**
+28.86, 4,822 firms (was D104, 60.258294591721196). **D2 uses `Total Market`, `divfund.xls!F103`:**
 0.011040267773068387, 5,994 firms, including non-payers. The other market metrics
 also use `Total Market`; market group selection is metric-specific. Only the market P/E (V4) and the
 market dividend yield (D2) are used by a check (SPEC §9.1). The market beta, ROE, operating margin and P/B rows
 are kept for reference only: **they are not a fallback** for a missing industry figure (SPEC §8.6).
 
-Current PE is an equal-weight average over profitable firms; industry ROE and margins
+Column D (Current PE) is an equal-weight average over profitable firms, so firms with tiny profits pull it up; column
+H, now used, sums market value and profit over the profitable firms. Industry ROE and margins
 are used as published by Damodaran. Company P4 uses average opening/closing equity, so its comparison
 with the source's book-equity definition is approximate. Retain source definitions and
 dates in the display. **ROE limitation:** Computers/Peripherals is about **−0.17%**
@@ -106,3 +107,15 @@ Greg checked G in the original `pedata.xls` on 23 November; the workbook does no
 Column D ("Current PE") was kept for V3 and V4 because its period is documented (`Variables & FAQ!B6`: latest
 fiscal-year EPS) and matches the company P/E, which uses the latest fiscal year's net income (SPEC §7 V4).
 Decided by Igor (A) with Greg (B) on 24 November 2026, PR #27.
+
+## P/E column: H since 29 November 2026 (issue #94)
+
+Igor's look at v0.2: D gives 60.26 for the US market and 37.11 to 80.95 for the five industries, so V3 and V4 passed
+for all five companies at almost any price, and no finance reader takes 60 as the market P/E. V3 and V4 now use column
+H, "Aggregate Mkt Cap/ Trailing Net Income (only money making firms)": total market value ÷ total profit of the profitable firms, which is how Damodaran computes sector ratios
+(his definitions page: the sector P/E "is not a simple average of the PE ratios of individual firms"). It counts only
+profitable firms, as our checks give no P/E for a loss, and its period is in its name: the trailing twelve months.
+Our company P/E uses the latest fiscal year's net income, which is close but not the same period. Column G (all firms,
+38.63 for the market) was not chosen: losses shrink total profit and inflate the ratio. Values read from pedata.html
+(January 2026 edition, accessed 29 November 2026): market 28.86; Beverage (Soft) 26.25, Computers/Peripherals 34.33,
+Restaurant/Dining 32.79, Retail (General) 33.49, Semiconductor 48.81.
