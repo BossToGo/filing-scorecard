@@ -99,7 +99,7 @@ expected_scores:  # passes out of 6, tier 2 (benchmarks and share price present)
   past_performance: 5
   financial_health: 4
   dividend: 6
-  valuation: 3
+  valuation: 4
 
 expected_valuation:  # Appendix A, "Valuation working" (equity method, growth decaying over ten years); owner C
   levered_beta: {value: 1.00665, unit: x, decimals: 5}
@@ -130,7 +130,7 @@ expected_statements:
   G4: {shown: false}
   G5: {shown: true}
   G6: {shown: true}
-  G7: {shown: false}
+  G7: {shown: true}
   W1: {shown: false}
   W2: {shown: false}
   W3: {shown: true}
@@ -138,8 +138,8 @@ expected_statements:
   W5: {shown: false}
   W6: {shown: false}
   W7: {shown: false}
-  W8: {shown: true, value: 49.0, unit: "%", decimals: 1}   # share price above the estimate
-  overview: {strengths: [G1, G2, G3, G5, G6], points_to_watch: [W3, W4, W8]}
+  W8: {shown: false}
+  overview: {strengths: [G1, G2, G3, G5, G6, G7], points_to_watch: [W3, W4]}
 
 # Not in Appendix A: docs/acceptance.md AC3 (tier 1 build: no benchmarks, no share price); owner D.
 # "Not assessed" checks have the status insufficient_data (docs/plan.md Q9).
@@ -157,4 +157,4 @@ sign_off:
   B_statements: null  # CALC-G, the strengths and points to watch (also B's): a separate record, locked until B checks them
   C: "Florian Spitzer, 2026-11-21, https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6005138344; re-signed 2026-11-28 for the method of #71 (CALC-W2, CALC-F1–F4, CALC-V1, V2, V6, S8-e, S8-f, S9-W8, from his own Excel model, docs/crosscheck/valuation-crosscheck.xlsx), https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693"  # CALC-D1–D6, CALC-V1–V6, CALC-W1–W2, CALC-F1–F4, from his own Excel model (PR #14)
   D: "Simon Armengaud, 2026-11-19 (confirmed for the lean version 2026-11-21), https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-5977120036"  # AC3 (tier 1 scores)
-  E: "Emma Riggi, 2026-11-21, https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6008385452"  # CALC-S (the four area scores, tier 2)
+  E: "Emma Riggi, 2026-11-21 (valuation score signed off again on 2026-11-28 for the method of #71: 4 of 6, https://github.com/BossToGo/filing-scorecard/pull/82#issuecomment-7242325907), https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6008385452"  # CALC-S (the four area scores, tier 2)

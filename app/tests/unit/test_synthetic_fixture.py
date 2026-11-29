@@ -332,5 +332,7 @@ def test_the_statements_are_handed_out_after_b_signs_off(monkeypatch):
     monkeypatch.setitem(FIXTURE["sign_off"], "B_statements", "Test Person, 2026-11-22")
     monkeypatch.setattr(synthetic, "_load", lambda: FIXTURE)
     statements = synthetic.expected_statements()
-    assert statements["W8"] == {"shown": True, "value": 49.0, "unit": "%", "decimals": 1}
-    assert statements["overview"]["points_to_watch"] == ["W3", "W4", "W8"]
+    # rule 14.6, agreed by Igor on 28 November (#82): with the estimate of issue #71 (USD 33.02) V1 passes, so G7 is
+    # shown and W8 is not (Greg's values; before: W8 shown at 49.0% above, and in the points to watch)
+    assert statements["W8"] == {"shown": False}
+    assert statements["overview"]["points_to_watch"] == ["W3", "W4"]

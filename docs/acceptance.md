@@ -76,19 +76,19 @@ terminal value 1,101.7463.
 | CALC-D4 | Dividend grew | 56 > 40 | pass | C | passing (test: test_appendix_a_synthetic_company[D4]); signed off by C on PR #5 |
 | CALC-D5 | Dividend covered by profit | 56 ÷ 140 | 40% < 90% → pass | C | passing (test: test_appendix_a_synthetic_company[D5]); signed off by C on PR #5 |
 | CALC-D6 | Dividend covered by cash | 56 ≤ 215 − 85 = 130 | pass | C | passing (test: test_appendix_a_synthetic_company[D6]); signed off by C on PR #5 |
-| CALC-V1 | Price below the cash-flow estimate (SPEC §7 wording of 24 November; was "Below fair value") | 30.00 against 33.02 | pass | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
-| CALC-V2 | Price at or below 80% of the estimate (SPEC §7 wording of 24 November; was "Well below fair value") | 30.00 against 0.80 × 33.02 = 26.41 | fail | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
+| CALC-V1 | Price below the cash-flow estimate (SPEC §7 wording of 24 November; was "Below fair value") | 30.00 against 33.02 | pass | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
+| CALC-V2 | Price at or below 80% of the estimate (SPEC §7 wording of 24 November; was "Well below fair value") | 30.00 against 0.80 × 33.02 = 26.41 | fail | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
 | CALC-V3 | P/E vs industry | 3,000 ÷ 140 | 21.43 > 20.0 → fail | C | passing on branch `c/S9-valuation-checks` (test: test_appendix_a_synthetic_company[V3]); signed off by C (Flo, 21 November 2026, review comment on pull request #5; his Excel model in #14) |
 | CALC-V4 | P/E vs the whole US market (v2.3) | 3,000 ÷ 140 = 21.43 against the synthetic market P/E 24.0 | 21.43 < 24.0 → pass | C | passing on branch `c/S9-valuation-checks` (test: test_appendix_a_synthetic_company[V4]); signed off by C (Flo, 21 November 2026, review comment on pull request #5; his Excel model in #14) |
 | CALC-V5 | P/B vs industry | 3,000 ÷ 820 | 3.66 < 4.0 → pass | C | passing on branch `c/S9-valuation-checks` (test: test_appendix_a_synthetic_company[V5]); signed off by C (Flo, 21 November 2026, review comment on pull request #5; his Excel model in #14) |
-| CALC-V6 | Price against the fair value at the growth cap (§7 V6) | Same valuation with g1 = 30% (growth 30%, 22.38%, 17.00%, 13.19%, 10.50%, 8.60%, 7.25%, 6.30%, 5.62%, 5.15%): USD 62.32; 30.00 ≤ 62.32 | pass | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
+| CALC-V6 | Price against the fair value at the growth cap (§7 V6) | Same valuation with g1 = 30% (growth 30%, 22.38%, 17.00%, 13.19%, 10.50%, 8.60%, 7.25%, 6.30%, 5.62%, 5.15%): USD 62.32; 30.00 ≤ 62.32 | pass | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
 | CALC-W1 | Levered beta | 0.90 × (1 + 0.79 × 450 ÷ 3,000) = 0.90 × 1.1185; inside the 0.8–2.0 limits | 1.00665 | C | signed off by C (Flo, 21 November 2026, review comment on pull request #5; his Excel model in #14); passes on branch `c/S8-valuation-engine` (test_w1_levered_beta) |
-| CALC-W2 | Cost of equity | 4.0% + 1.00665 × 4.41% | 8.43933% | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
-| CALC-F1 | Starting free cash flow | Last twelve months = FY2025: operating cash flow 215 − capital expenditure 85 | 130.00 | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
-| CALC-F2 | Free cash flows, years 1–10 | g(t) = 4.0% + (g1 − 4.0%) × 0.5^((t − 1) ÷ 2) with g1 = 6.7790%; discounted at 8.43933% | 138.81, 147.09, 155.02, 162.74, 170.38, 178.04, 185.78, 193.66, 201.75, 210.07; discounted 128.01, 125.09, 121.57, 117.70, 113.63, 109.49, 105.36, 101.29, 97.30, 93.43 (sum 1,112.87) | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
-| CALC-F3 | Terminal value | FCF(10) × 1.04 ÷ (0.0843933 − 0.04) | 4,921.20; discounted 2,188.78 (66.3% of the total, `Valuation!I13`) | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
-| CALC-F4 | Fair value per share | Equity value 1,112.87 + 2,188.78 − minority interests 0 = 3,301.65; ÷ 100 | USD 33.02 | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; sign-off comment pending |
-| CALC-S | Area scores (tier 2) | Passes per area from the rows above | 5 of 6, 4 of 6, 6 of 6, 3 of 6 (v2.3: V6 now passes) | E (counts the passes of B's and C's rows; the fixture's `expected_scores()` waits for E) | signed off by E (Emma, 21 November 2026, review comment on pull request #5: 5, 4, 6, 3); valuation 3 of 6 passing on branch `c/S9-valuation-checks` (test: test_appendix_a_valuation_area_score) |
+| CALC-W2 | Cost of equity | 4.0% + 1.00665 × 4.41% | 8.43933% | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
+| CALC-F1 | Starting free cash flow | Last twelve months = FY2025: operating cash flow 215 − capital expenditure 85 | 130.00 | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
+| CALC-F2 | Free cash flows, years 1–10 | g(t) = 4.0% + (g1 − 4.0%) × 0.5^((t − 1) ÷ 2) with g1 = 6.7790%; discounted at 8.43933% | 138.81, 147.09, 155.02, 162.74, 170.38, 178.04, 185.78, 193.66, 201.75, 210.07; discounted 128.01, 125.09, 121.57, 117.70, 113.63, 109.49, 105.36, 101.29, 97.30, 93.43 (sum 1,112.87) | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
+| CALC-F3 | Terminal value | FCF(10) × 1.04 ÷ (0.0843933 − 0.04) | 4,921.20; discounted 2,188.78 (66.3% of the total, `Valuation!I13`) | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
+| CALC-F4 | Fair value per share | Equity value 1,112.87 + 2,188.78 − minority interests 0 = 3,301.65; ÷ 100 | USD 33.02 | C | recalculated by Flo on 28 November 2026 for the method of issue #71, in his Excel model (`docs/crosscheck/valuation-crosscheck.xlsx`), copied values confirmed by Flo; signed off by Flo on 28 November (https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) |
+| CALC-S | Area scores (tier 2) | Passes per area from the rows above (valuation: V1, V4, V5, V6 pass) | 5 of 6, 4 of 6, 6 of 6, 4 of 6 | E (counts the passes of B's and C's rows; the fixture's `expected_scores()` waits for E) | valuation 4 of 6 signed off by E (Emma, 28 November 2026, method of #71, https://github.com/BossToGo/filing-scorecard/pull/82#issuecomment-7242325907); the other three scores signed off on 21 November (pull request #5) and unchanged; test: test_appendix_a_valuation_area_score |
 | CALC-G | Strengths and points to watch (tier 3) | SPEC v2.3 §9 rules on the rows above; SPEC Appendix A table | Shown: G1, G2 (8.78% a year), G3 (17.83% against 15%), G5 (8.0 times), G6; W3 (H2: 540 against 570), W4 (40.24%), W8 (49.0% above the estimate; V6 passes, so no second clause) | B | open, v2.3 value (assistant), B's recalculation pending |
 
 ### S7 edge cases (test companies)
@@ -322,7 +322,7 @@ planted bug that ignored the share count passed every other test).
 ### S8b: the method of issue #71 (owner C)
 
 Agreed on issue #71 on 27 November 2026. Rules decided by Flo the same day; the cases below follow from the rules and
-use round test figures (proposed by Claude Code, to be confirmed by Flo). Tests in
+use round test figures (proposed by Claude Code, confirmed by Flo on 28 November). Tests in
 `app/tests/unit/test_valuation_latest.py`.
 
 | Id | Case | Rule | Expected | Test |
@@ -339,7 +339,26 @@ use round test figures (proposed by Claude Code, to be confirmed by Flo). Tests 
 
 **Values of the new method (rule 14.5):** CALC-W2, CALC-F1 to F4, CALC-V1, V2, V6, S8-e, S8-f and S9-W8 above are from Flo's own
 Excel model, saved on 28 November 2026 before being compared with the app; the app agrees on every line compared. Flo confirmed on 28 November that the copied
-headline values match his model. Still open: Flo's sign-off. CALC-W1, V3 to V5, S8-a to S8-d and S8-g do not change.
+headline values match his model. Flo signed off these values and the cases S8b-1 to S8b-9 on 28 November
+(https://github.com/BossToGo/filing-scorecard/pull/5#pullrequestreview-6097543693) CALC-W1, V3 to V5, S8-a to S8-d and S8-g do not change.
+
+### S8b cross-check on a real company: Coca-Cola (owner C; SPEC §15)
+
+Flo's own Excel model, 28 November 2026 (copies `valuation-crosscheck_v2.2.xlsx`, old formulas, and `_v3.2.xlsx`, new
+formulas; not yet in the repository), inputs typed from the saved filings: price USD 97.59, risk-free rate 3.93%,
+industry unlevered beta 0.5557, revenue FY2021 to FY2025, and the cash flows and balance sheet of each method (S2c-KO).
+The app, run on its own saved data, agrees with all three on beta, cost of equity, starting free cash flow and estimate
+(the old method on `main` at 233761c).
+
+| Case | Estimate per share (Flo) | Table on #71 |
+|---|---|---|
+| Today's method (three-year margin, long-run growth at most 2.5%, premium 5%) | USD 31.80 | 31.80 |
+| New method, premium 5% | USD 89.91 | 88.00 |
+| New method, premium 4.41% | USD 102.05 | 99.86 |
+
+The difference from the table is probably this (to be confirmed by A): the table (`docs/plan.md` Q14) ran the engine on
+rolling twelve-month figures, so past revenue growth was measured over rolled periods too; the agreed method keeps
+SPEC §8.2, fiscal years FY2021 to FY2025. A run with rolled growth comes within 0.1% of both table figures.
 
 ## Edge cases and errors
 

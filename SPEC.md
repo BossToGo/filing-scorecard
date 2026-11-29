@@ -721,7 +721,7 @@ Other inputs: current financial debt FY2025 = 50 (not used since version 2.3); s
 | V5 | 3,000 ÷ 820 = 3.66 against 4.0 | pass |
 | V6 | USD 30.00 against fair value with g1 at the 30% cap, USD 62.32 | pass |
 
-Scores: past performance 5 of 6, financial health 4 of 6, dividend 6 of 6, valuation 3 of 6.
+Scores: past performance 5 of 6, financial health 4 of 6, dividend 6 of 6, valuation 4 of 6.
 
 **Valuation working (equity method with exponential decay, method of issue #71; recalculated by C in his Excel model on 28 November 2026).**
 
@@ -758,15 +758,15 @@ Scores: past performance 5 of 6, financial health 4 of 6, dividend 6 of 6, valua
 | G4 | no | P5 fails |
 | G5 | yes | H6 passes, 8.0 times, interest 26 > 0 |
 | G6 | yes | D1, D5 and D6 pass |
-| G7 | no | V1 fails |
+| G7 | yes | V1 passes: (33.02 − 30.00) ÷ 33.02 = 9.1% below the estimate |
 | W1 | no | No loss in any year |
 | W2 | no | Operating margin 16.00% FY2025 against 15.70% FY2024 (190 ÷ 1,210) |
 | W3 | yes | H2 fails (540 against 570); H1 passes |
 | W4 | yes | H3 fails, 40.24% |
 | W5, W6, W7 | no | H5, H6, D5 and D6 pass |
-| W8 | yes | V1 fails: (30.00 − 20.13) ÷ 20.13 = 49.0% above the estimate; V6 passes, so the second clause is not shown |
+| W8 | no | V1 passes |
 
-Overview: strengths G1, G2, G3, G5, G6; points to watch W3, W4, W8 (all minor).
+Overview: strengths G1, G2, G3, G5, G6, G7; points to watch W3, W4 (all minor).
 
 ---
 
