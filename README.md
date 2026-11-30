@@ -1,5 +1,7 @@
 # Filing Scorecard
 
+[![tests](https://github.com/BossToGo/filing-scorecard/actions/workflows/tests.yml/badge.svg)](https://github.com/BossToGo/filing-scorecard/actions/workflows/tests.yml)
+
 A one-page first look at a US company, built only from the reports it files with the SEC: its annual reports
 (Form 10-K), and its latest quarterly report (Form 10-Q) for the last twelve months and the latest balance sheet. It
 is made for a retail bank to show its customers next to the order screen, when they are about to buy a US stock. You
@@ -7,8 +9,30 @@ pick a company and type the share price, and you get 24 pass/fail checks in four
 financial health, dividend, valuation). Every figure can be traced to its source.
 
 **Information, not advice.** The app gives no recommendation. It uses no analyst forecasts, no live prices and no AI:
-every number comes from tested Python code. The scores are not a rating of the share. A figure that cannot be read or
-does not pass the checks is shown as "not assessed" with the reason, never as zero and never guessed.
+every number comes from tested Python code. The scores are not a rating of the share. When a figure cannot be read,
+or fails the data-quality rules, the checks that need it say "not assessed" with the reason: a figure is never set to
+zero and never guessed.
+
+![Filing Scorecard: Coca-Cola in demo mode at a typed share price of USD 97.59](docs/images/scorecard-coca-cola.png)
+
+*Coca-Cola in demo mode, share price USD 97.59 typed in (release v0.2.1).*
+
+## Quick start (demo mode, no keys needed)
+
+With Git and Python 3.11 to 3.14 installed (Mac shown; the Windows commands are under Install below):
+
+```bash
+git clone https://github.com/BossToGo/filing-scorecard.git
+cd filing-scorecard/app
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run main.py
+```
+
+Open http://localhost:8501, pick **KO** (Coca-Cola), type **97.59** and press **Show scorecard**.
+
+The version presented on 2 December 2026 is the tag **v0.2.1**: run `git checkout v0.2.1` after cloning to get exactly
+that version (`main` may have later documentation changes).
 
 ## Install (once)
 
@@ -34,8 +58,11 @@ cd filing-scorecard\app
 py -0p                     # lists your Pythons; pick one from 3.11 to 3.14
 py -3.14 -m venv .venv     # replace 3.14 with the version you picked
 .venv\Scripts\python -m pip install -r requirements.txt
-copy .env.example .env
+copy .env.example .env     # optional: only needed for live SEC data
 ```
+
+If PowerShell says `py` (or `python`) is not recognised, your Python probably comes from Anaconda: use its full path
+in the `venv` line, as shown under "Python too old, but you have Anaconda?" below.
 
 **Mac (Terminal):**
 
@@ -45,7 +72,7 @@ cd filing-scorecard/app
 python3 --version          # must be 3.11 to 3.14; if it is older, use python3.14 (or your version) below
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-cp .env.example .env
+cp .env.example .env       # optional: only needed for live SEC data
 ```
 
 If pip ends with "A new release of pip is available", you can ignore it: the install worked.
@@ -108,7 +135,9 @@ They are in the business plan's next steps (`docs/business-plan/sections/E-next-
 
 Demo mode is on by default. It reads saved SEC data for the five demo companies (`app/evidence/demo/`, downloaded
 on 2026-11-18), so it needs no network and no `.env`. It uses the saved risk-free rate, labelled as an assumption.
-Switch it off to fetch the latest filings live, or to look up another ticker (this needs `SEC_USER_AGENT`).
+Switch it off to fetch a company's filings live from the SEC, or to look up another ticker (this needs
+`SEC_USER_AGENT`). Each download is saved in `app/.cache/sec/` (not in Git) and reused afterwards; delete a company's
+files there to download its latest filings again.
 
 ## Data used and their terms
 
@@ -145,6 +174,7 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 | Equity risk premium | 4.41%, Damodaran's implied premium of 1 November 2026 (`equity_risk_premium`, with its date and links), refreshed before each release |
 | Beta | Industry unlevered beta, re-levered with the company's latest debt and market value, limited to 0.8 to 2.0 |
 | Tax rate | 21% US federal rate, used only to re-lever the beta |
+| Industry and market benchmarks | Damodaran's US industry datasets, January 2026 edition. For price to earnings (V3, V4): his aggregate P/E of the profitable firms, total market value ÷ total profit over the trailing twelve months (US market without financials 28.86, Beverage (Soft) 26.25), not the plain average of the firms' own P/Es; our company P/E uses the latest fiscal year's net income (#94, #95) |
 | Starting free cash flow | Operating cash flow − capital expenditure over the last twelve months (to the latest 10-Q; the latest fiscal year when the 10-K is the latest report). A missing figure gives "insufficient data", never the annual figure. One sentence on screen when it is more than 25% above or below the average free cash flow of the last three fiscal years (`fcf_difference_warning`, `fcf_base_years`) |
 | Growth | Starts at the revenue growth FY-4 to FY0, limited to −10% to +30%; its gap to long-run growth halves every 2 years over 10 years |
 | Long-run growth | Equal to the risk-free rate (`SPEC.md` §8.3; no separate setting) |
@@ -172,11 +202,10 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 - **Dated data:** the demo snapshot, the benchmarks and the fallback rate are not refreshed automatically.
 - **Amazon gets no estimate:** its free cash flow over the last twelve months is negative.
 - **Quarterly reports are not audited:** the last twelve months and the latest balance sheet come from them.
-- **Break-it rounds** were not repeated on the valuation formulas changed in #82.
 
 ## How it was checked
 
-- **Automated tests** (pytest and Hypothesis): 1,673 pass on `main` (30 November). They run on every pull request on
+- **Automated tests** (pytest and Hypothesis): more than 1,600 pass on `main`. They run on every pull request on
   Linux and Windows with Python 3.11 and 3.14, with the network blocked. Run them with
   `.venv\Scripts\python -m pytest` (Windows) or `.venv/bin/python -m pytest` (Mac) from `app`.
 - **Expected values worked out by hand**, never taken from the app: each check's owner recalculated their rows of
@@ -199,7 +228,8 @@ tested against McDonald's balance sheets. All entries are in [`AI-USAGE.md`](AI-
 
 **Team** (`docs/team.md`):
 
-- A, Igor Willms: repository, CI, SEC data layer, demo snapshot.
+- A, Igor Willms: repository and CI, SEC data layer and demo snapshot, FRED risk-free rate, last-twelve-months
+  figures from the 10-Qs, overview and its charts, release checks.
 - B, Gregorio Bini: industry benchmarks, past-performance and financial-health checks.
 - C, Florian Spitzer: dividend and valuation checks, valuation engine.
 - D, Simon Armengaud: interface, theme, data-quality gates, app tests.
@@ -218,5 +248,5 @@ Stern.
 ## Repository
 
 `app/` is the application (developer notes in `app/README.md`). `SPEC.md` is the specification. `docs/` holds the
-product, architecture, plan, acceptance and testing documents, and the business plan.
-`AI-USAGE.md` is the AI disclosure.
+product, architecture, plan, acceptance and testing documents, the business plan (`docs/business-plan/`) and the
+question bank (`docs/qa-bank.md`). `AI-USAGE.md` is the AI disclosure.
