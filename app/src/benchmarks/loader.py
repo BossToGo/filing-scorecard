@@ -26,7 +26,7 @@ SOURCE_COLUMNS = {
     "unlevered_beta": ("betas.xls", "Unlevered beta"),
     "roe": ("roe.xls", "ROE (unadjusted)"),
     "operating_margin": ("margin.xls", "Pre-tax Unadjusted Operating Margin"),
-    "pe": ("pedata.xls", "Current PE"),
+    "pe": ("pedata.xls", "Aggregate Mkt Cap/ Trailing Net Income (only money making firms)"),  # column H (#94)
     "pb": ("pbvdata.xls", "PBV"),
     "dividend_yield": ("divfund.xls", "Dividend Yield"),
 }

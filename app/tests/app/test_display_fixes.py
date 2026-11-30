@@ -48,7 +48,9 @@ def test_closed_rows_show_the_check_s_own_sentence_not_two_numbers():
               "USD 21,281 million. Assets must be higher to pass.",
         "D1": "Passed. Dividends paid in the fiscal year ended 31 December 2025: USD 8,779 million.",
         "V3": "Passed. Price to earnings 21.46 (share price USD 65.40 × 4,300,723,069 shares = USD 281,267.3 million, "
-              "÷ net income USD 13,107 million, fiscal year ended 31 December 2025) against 37.11 for the industry.",
+              "÷ net income USD 13,107 million, fiscal year ended 31 December 2025) against 26.25 for the industry.",
+        # 26.25: Damodaran's aggregate P/E for Beverage (Soft), column H of pedata.html (was 37.11, column D;
+        # rule 14.6, issue #94, Igor's decision of 29 November 2026, pending Simon's agreement)
     }
     for check_id, sentence in expected.items():
         assert row(check_id).endswith(sentence), check_id
