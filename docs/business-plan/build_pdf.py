@@ -33,7 +33,8 @@ h1 { font-size: 20pt; margin: 0 0 12pt 0; }
 h2 { font-size: 15pt; margin: 14pt 0 6pt 0; break-after: avoid; }
 h3 { font-size: 12pt; margin: 10pt 0 4pt 0; break-after: avoid; }
 h2.newpage { break-before: page; }
-table { border-collapse: collapse; width: 100%; margin: 0 0 8pt 0; font-size: 11pt; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 8pt 0; font-size: 11pt; break-inside: avoid; }
+table.long { break-inside: auto; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; vertical-align: top; text-align: left; }
 blockquote { margin: 0 0 6pt 1.2em; }
 .figure { break-inside: avoid; }
@@ -55,6 +56,9 @@ def html_page(text: str) -> str:
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     body = body.replace("<h2>References</h2>", '<h2 class="newpage">References</h2>', 1)
     body = re.sub(r"<h2>Annex:", '<h2 class="newpage">Annex:', body, count=1)
+    # Tables stay on one page, except the annex's evidence table, which is longer than a page
+    plan, annex_mark, annex = body.partition('<h2 class="newpage">Annex:')
+    body = plan + annex_mark + annex.replace("<table>", '<table class="long">')
     # An image and its "Figure n." caption stay on the same page
     body = re.sub(r"(<p><img [^>]*></p>\s*<p><em>Figure \d+\..*?</p>)", r'<div class="figure">\1</div>', body,
                   flags=re.DOTALL)
