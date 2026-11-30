@@ -461,13 +461,13 @@ class Comparison:
 
 @dataclass(frozen=True)
 class PriceCheck:
-    """The share price against the estimate, on one scale with the estimate's zones (from V1, V2 and V6)."""
+    """The share price against the estimate, on one scale with the estimate's zones (from V1 and V2). The estimate at
+    the growth cap (V6) is not drawn: it confused readers (Igor, 29 November 2026); V6 stays in the checks."""
 
     status: str
     text: str
     bars: tuple[Bar, ...] = ()  # share price, estimate (USD per share)
     zones: tuple[tuple[str, float, float], ...] = ()  # (label, from, to) in USD per share
-    marks: tuple[Bar, ...] = ()  # the estimate at the growth cap
     axis_max: float = 0.0
 
 
@@ -762,15 +762,13 @@ def _assessed(check: CheckResult | None) -> bool:
 
 
 def _price(checks: dict[str, CheckResult]) -> PriceCheck:
-    v1, v2, v6 = checks.get("V1"), checks.get("V2"), checks.get("V6")
+    v1, v2 = checks.get("V1"), checks.get("V2")
     if v1 is None:
         return PriceCheck("none", NOT_IN_THIS_VERSION)
     if not _assessed(v1) or v1.threshold is None or v1.threshold <= 0:
         return PriceCheck("none", v1.explanation)
     price, estimate = v1.value, v1.threshold
-    marks = (Bar("Estimate at the growth cap", v6.threshold, _per_share(v6.threshold)),) \
-        if _assessed(v6) and v6.threshold is not None else ()
-    top = max([price, estimate] + [m.value for m in marks]) * 1.15
+    top = max(price, estimate) * 1.15
     if _assessed(v2) and v2.threshold is not None:
         zones = (("80% of the estimate or less", 0.0, v2.threshold),
                  ("80% to 100% of the estimate", v2.threshold, estimate), ("Above the estimate", estimate, top))
@@ -781,7 +779,7 @@ def _price(checks: dict[str, CheckResult]) -> PriceCheck:
     return PriceCheck("ok", f"The share price you typed, {_per_share(price)}, {where} the estimate of "
                             f"{_per_share(estimate)}.",
                       (Bar("Share price", price, _per_share(price)), Bar("Estimate", estimate, _per_share(estimate))),
-                      zones, marks, top)
+                      zones, top)
 
 
 def _against(title: str, ticker: str, checks: dict[str, CheckResult], pairs, write, scale: float = 1.0) -> Comparison:
