@@ -36,7 +36,7 @@ The most serious risk is an undetected error that makes a company appear financi
 - **Price errors:** Manual entry remains a weakness of the prototype. Using the bank’s quote and validating any remaining manual entries are proposed controls for deployment.
 - **Misinterpretation:** The app avoids trading recommendations and calls its valuation result “the estimate”, never “fair value”. A test keeps advice words such as “buy”, “sell”, “undervalued”, “cheap” and “expensive” out of every check text.
 
-Validation includes more than 1,500 automated tests, 727 cross-checks of figures against an independent route in the same filings for 30 large companies, and an independent spreadsheet model built by a team member (Filing Scorecard team, 2026a).
+Validation includes more than 1,600 automated tests, 727 cross-checks of figures against an independent route in the same filings for 30 large companies, and an independent spreadsheet model built by a team member (Filing Scorecard team, 2026a).
 
 The app uses no AI internally and no analyst forecasts. Its calculations are repeatable, but they still depend on correct inputs and appropriate assumptions. We built it with AI coding assistants, so we kept people in charge of the numbers: the expected result of every tested calculation comes from a team member’s own hand working or a cited source, never from the code’s output; every change is reviewed by a teammate before it is merged; and our AI-usage log in the repository records where the AI was wrong and how we caught it.
 

@@ -2,7 +2,8 @@
 
     python -I docs/business-plan/assemble.py
 
-Section text is copied unchanged. Each section's own "### References" list is removed and merged into one list in
+Section text is copied unchanged, except that image paths written from sections/ (../../images/) are rewritten for
+business-plan.md (../images/). Each section's own "### References" list is removed and merged into one list in
 author-year order: identical entries appear once, and two different entries with the same author and year stop the
 script (give them 2026a and 2026b in their sections). Edit the section files, then run this again.
 """
@@ -11,18 +12,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SECTIONS = HERE / "sections"
-ORDER = ["E-summary.md", "E-problem.md", "D", "B-market.md", "E-bank-changes.md", "A-data-and-controls.md", "E-sdg.md",
-         "C-business-model.md", "E-next-steps.md"]
+ORDER = ["E-summary.md", "E-problem.md", "D-solution.md", "B-market.md", "E-bank-changes.md", "A-data-and-controls.md",
+         "E-sdg.md", "C-business-model.md", "E-next-steps.md"]
 ANNEX = "E-problem-sources.md"
 REFERENCES = "### References\n"
-
-D_PLACEHOLDER = ("## The solution\n\n*Placeholder: Simon's section (the solution with screenshots, SPEC §17) is not "
-                 "on `main` yet.*\n")
 
 
 def split(name: str) -> tuple[str, list[str]]:
     """The section's text without its reference list, and the list's entries."""
-    text = (SECTIONS / name).read_text(encoding="utf-8")
+    text = (SECTIONS / name).read_text(encoding="utf-8").replace("](../../images/", "](../images/")
     if REFERENCES not in text:
         return text.rstrip() + "\n", []
     body, refs = text.split(REFERENCES, 1)
@@ -57,9 +55,6 @@ parts = ["# Filing Scorecard: business plan\n",
          "     change the section files and run the script again. -->\n"]
 entries: list[str] = []
 for name in ORDER:
-    if name == "D":
-        parts.append("<!-- D: placeholder -->\n" + D_PLACEHOLDER)
-        continue
     body, refs = split(name)
     parts.append(f"<!-- from sections/{name} -->\n" + body)
     entries += refs

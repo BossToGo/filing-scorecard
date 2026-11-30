@@ -16,7 +16,7 @@ their orders through a traditional bank, and 47% said they look for information 
 launched by MarketWall and Intesa Sanpaolo (AnalytixInsight, 2022). The announcement does not say who pays for
 it, and whether a bank will pay for this particular feature is untested (see Business model).
 
-**Out of scope.** The product covers no banks, insurers or real estate investment trusts (REITs; see The solution).
+**Out of scope.** The product covers no banks, insurers or real estate investment trusts (REITs; see Systems view and risks).
 
 ### How big the market is
 
@@ -48,7 +48,7 @@ total.
 **How we differ.** Filing Scorecard combines three things: it is free for the user (see Business model), it is shown in
 the bank's order screen, and every number links to its filing, reporting line and filing date, with a figure
 that cannot be read shown as "not assessed", never guessed (see Systems view and risks). It uses no forecasts and no AI
-model when it runs, so the same company always gets the same scorecard (see The solution).
+model when it runs, so the same company and price always get the same scorecard (see The solution).
 
 ### References
 

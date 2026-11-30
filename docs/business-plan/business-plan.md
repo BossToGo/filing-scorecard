@@ -14,7 +14,7 @@
 
 **Business model.** We propose a €6,000 integration fee and a €24,000 annual licence per bank. This price is untested: supplier quotes and measured support time would decide whether it is viable.
 
-**Checks.** More than 1,500 automated tests, 727 cross-checks of figures for 30 large companies, and 30 figures reconciled by hand.
+**Checks.** More than 1,600 automated tests, 727 cross-checks of figures for 30 large companies, and 30 figures reconciled by hand.
 
 **SDG 9.** A small piece of financial infrastructure, but a modest contribution: a prototype whose impact has not been measured.
 
@@ -37,10 +37,51 @@ The customer therefore needs a simple, sourced view of a company's accounts at t
 
 These studies show that the problem exists, not that customers will use Filing Scorecard; most of them describe US investors and some are more than a decade old (see the sources annex).
 
-<!-- D: placeholder -->
+<!-- from sections/D-solution.md -->
 ## The solution
 
-*Placeholder: Simon's section (the solution with screenshots, SPEC §17) is not on `main` yet.*
+Filing Scorecard is a financial decision-support tool designed to help retail investors better understand a US-listed company before placing a stock order. By transforming complex financial statements into a clear, interactive and transparent one-page scorecard, the solution makes fundamental financial analysis accessible without requiring advanced financial expertise.
+
+The customer selects one of five demonstration companies (Coca-Cola, Apple, Nvidia, McDonald's and Amazon) or enters another US stock ticker, provides the share price and clicks **Show scorecard**. The application automatically retrieves financial data from the SEC's EDGAR database in live mode or reads previously saved SEC data in demo mode, and applies predefined analytical rules. No manual adjustment of financial statement data is required, ensuring a consistent assessment.
+
+![Coca-Cola valuation overview](../images/D1-valuation-ko.png)
+
+*Figure 1. Coca-Cola's estimated value per share compared with the share price entered by the customer. Screenshot of the prototype, 30 November 2026.*
+
+### One page, four questions
+
+The scorecard provides a structured assessment of the company through 24 checks across four key financial areas:
+
+- **Past performance:** Has the company demonstrated strong financial performance over time?
+- **Financial health:** Is the company financially sound?
+- **Dividend:** Is the company's dividend sustainable?
+- **Valuation:** How does the current share price compare with the company's financial fundamentals and estimated value?
+
+The application first presents the estimated value per share alongside the price entered by the customer. A radar chart, financial graphs and individual check results then provide a visual overview of the company's fundamentals.
+
+![Coca-Cola financial scorecard](../images/D2-radar-ko.png)
+
+*Figure 2. Assessment of Coca-Cola across the four financial areas, showing the proportion of assessed checks passed. Screenshot of the prototype, 30 November 2026.*
+
+Each check is classified as passed, failed, not assessed or not applicable. Only assessable checks contribute to the results, preventing missing information from being counted as failed checks. The application deliberately avoids providing an overall stock rating or investment recommendation, allowing customers to form their own conclusions.
+
+### Transparency and traceability
+
+A key differentiating feature of Filing Scorecard is its ability to explain and trace its financial analysis back to its original sources.
+
+Each check provides a plain-English explanation supported by the company's financial figures. For example: “On 31 December 2025, short-term assets were USD 31,044 million, above short-term liabilities of USD 21,281 million.”
+
+Customers can expand each check to access the underlying calculation rule, financial data, reporting periods and direct links to the relevant SEC filings.
+
+![Expanded financial health check and SEC source](../images/D3-open-check-sources.png)
+
+*Figure 3. An expanded financial health check showing the rule, underlying figures, reporting periods, data type and direct link to the SEC filing. Screenshot of the prototype, 30 November 2026.*
+
+The valuation is based on a discounted cash flow approach using free cash flow over the last twelve months, projected over a ten-year period and discounted at the cost of equity. The methodology combines company financial data with publicly available market and industry inputs, including Damodaran's datasets.
+
+The application uses no artificial intelligence when it runs and no analyst forecasts: its results come from deterministic financial rules.
+
+The Sources tab provides a detailed record of the underlying data, including SEC tags, filing references and the distinction between reported figures, derived figures and assumptions.
 
 <!-- from sections/B-market.md -->
 ## Users, market and alternatives
@@ -61,7 +102,7 @@ their orders through a traditional bank, and 47% said they look for information 
 launched by MarketWall and Intesa Sanpaolo (AnalytixInsight, 2022). The announcement does not say who pays for
 it, and whether a bank will pay for this particular feature is untested (see Business model).
 
-**Out of scope.** The product covers no banks, insurers or real estate investment trusts (REITs; see The solution).
+**Out of scope.** The product covers no banks, insurers or real estate investment trusts (REITs; see Systems view and risks).
 
 ### How big the market is
 
@@ -93,7 +134,7 @@ total.
 **How we differ.** Filing Scorecard combines three things: it is free for the user (see Business model), it is shown in
 the bank's order screen, and every number links to its filing, reporting line and filing date, with a figure
 that cannot be read shown as "not assessed", never guessed (see Systems view and risks). It uses no forecasts and no AI
-model when it runs, so the same company always gets the same scorecard (see The solution).
+model when it runs, so the same company and price always get the same scorecard (see The solution).
 
 <!-- from sections/E-bank-changes.md -->
 ## How the bank changes
@@ -163,7 +204,7 @@ The most serious risk is an undetected error that makes a company appear financi
 - **Price errors:** Manual entry remains a weakness of the prototype. Using the bank’s quote and validating any remaining manual entries are proposed controls for deployment.
 - **Misinterpretation:** The app avoids trading recommendations and calls its valuation result “the estimate”, never “fair value”. A test keeps advice words such as “buy”, “sell”, “undervalued”, “cheap” and “expensive” out of every check text.
 
-Validation includes more than 1,500 automated tests, 727 cross-checks of figures against an independent route in the same filings for 30 large companies, and an independent spreadsheet model built by a team member (Filing Scorecard team, 2026a).
+Validation includes more than 1,600 automated tests, 727 cross-checks of figures against an independent route in the same filings for 30 large companies, and an independent spreadsheet model built by a team member (Filing Scorecard team, 2026a).
 
 The app uses no AI internally and no analyst forecasts. Its calculations are repeatable, but they still depend on correct inputs and appropriate assumptions. We built it with AI coding assistants, so we kept people in charge of the numbers: the expected result of every tested calculation comes from a team member’s own hand working or a cited source, never from the code’s output; every change is reviewed by a teammate before it is merged; and our AI-usage log in the repository records where the AI was wrong and how we caught it.
 
@@ -187,7 +228,7 @@ However, our contribution to SDG 9 is modest: the tool is a prototype, not resea
 
 ### What our demo proves
 
-Filing Scorecard shows how a retail investor could check a company’s accounts before placing an order. In our demo, the customer selects one of five US companies and enters the share price. Someone looking at a dividend can open the check, see the cash paid and follow the link to the annual filing. As of 29 November, the first release has 18 checks on past performance, financial health and dividends, and the second release (v0.2, 29 November) adds the six valuation checks, with the new method (see Next steps). The demo illustrates a workflow a bank could offer beside its order screen using its own share quote. (Filing Scorecard team, 2026b)
+Filing Scorecard shows how a retail investor could check a company’s accounts before placing an order. In our demo, the customer selects one of five US companies and enters the share price. Someone looking at a dividend can open the check, see the cash paid and follow the link to the annual filing. The first release has 18 checks on past performance, financial health and dividends, and the second release (v0.2, 29 November) adds the six valuation checks, with the new method (see Next steps). The demo illustrates a workflow a bank could offer beside its order screen using its own share quote. (Filing Scorecard team, 2026b)
 
 A European retail bank is the buyer and its brokerage customers are the users; a bank platform has offered third-party research before (see Users, market and alternatives), but a bank’s willingness to pay for this particular feature remains untested.
 

@@ -5,6 +5,8 @@
 
 Page settings (decided by Emma on 29 November 2026): A4, 2.5 cm margins, Calibri 11 pt for all text (tables
 included), line spacing 1.25, 6 pt after paragraphs; the references and the annex each start on a new page.
+Screenshots (30 November 2026): Figure 1 at 80% of the text width, Figure 2 at 65%, Figure 3 at full width, each
+on the same page as its caption.
 Markdown is turned into HTML with the `markdown` package (requirements-pdf.txt), then Edge or Chrome prints it
 headless. The output is business-plan.pdf next to this file, or the path given with --out.
 """
@@ -34,7 +36,10 @@ h2.newpage { break-before: page; }
 table { border-collapse: collapse; width: 100%; margin: 0 0 8pt 0; font-size: 11pt; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; vertical-align: top; text-align: left; }
 blockquote { margin: 0 0 6pt 1.2em; }
-img { max-width: 100%; }
+.figure { break-inside: avoid; }
+img { max-width: 100%; display: block; margin: 0 auto; }
+img[src$="D1-valuation-ko.png"] { max-width: 80%; }
+img[src$="D2-radar-ko.png"] { max-width: 65%; }
 """
 
 BROWSERS = [
@@ -50,6 +55,9 @@ def html_page(text: str) -> str:
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     body = body.replace("<h2>References</h2>", '<h2 class="newpage">References</h2>', 1)
     body = re.sub(r"<h2>Annex:", '<h2 class="newpage">Annex:', body, count=1)
+    # An image and its "Figure n." caption stay on the same page
+    body = re.sub(r"(<p><img [^>]*></p>\s*<p><em>Figure \d+\..*?</p>)", r'<div class="figure">\1</div>', body,
+                  flags=re.DOTALL)
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Filing Scorecard: business plan"
             f"</title><style>{CSS}</style></head><body>{body}</body></html>")
 

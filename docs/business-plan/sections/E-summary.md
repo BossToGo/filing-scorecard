@@ -8,7 +8,7 @@
 
 **Business model.** We propose a €6,000 integration fee and a €24,000 annual licence per bank. This price is untested: supplier quotes and measured support time would decide whether it is viable.
 
-**Checks.** More than 1,500 automated tests, 727 cross-checks of figures for 30 large companies, and 30 figures reconciled by hand.
+**Checks.** More than 1,600 automated tests, 727 cross-checks of figures for 30 large companies, and 30 figures reconciled by hand.
 
 **SDG 9.** A small piece of financial infrastructure, but a modest contribution: a prototype whose impact has not been measured.
 
