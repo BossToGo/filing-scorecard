@@ -288,6 +288,23 @@ def test_the_valuation_comes_first_with_the_price_against_the_estimate():
     assert "Price to earnings 32.02× against 37.11× for the industry and 60.26× for the US market." in seen
 
 
+def test_the_price_chart_draws_no_estimate_at_the_growth_cap():
+    # Igor's decision of 29 November 2026 (his look at v0.2): the dotted "Estimate at the growth cap" line and its row
+    # in the figures table confused readers. V6 stays in the valuation checks; only this chart and its table drop it.
+    at = run_at_price("KO", 97.59)
+    assert "Estimate at the growth cap" not in shown(at)  # the figures table under the chart
+    price = next(chart for chart in at.get("plotly_chart") if chart.key == "chart_price")
+    assert "growth cap" not in str(price.proto)  # the chart itself: no dotted line, no label
+
+
+def test_the_balance_sheet_has_no_legend_under_its_blocks():
+    # Igor's decision of 29 November 2026: the legend repeated all seven blocks over four lines. The figures table
+    # under the chart lists every block with its amount and share, and a small block shows its name on hover.
+    at = run_at_price("KO", 97.59)
+    assert 'fs-ov-zones"><b>Assets</b>' not in shown(at)  # the legend's first row
+    assert "Receivables USD 3.04 bn · 2.9%" in visible(at)  # a small block, still in the figures table
+
+
 def test_without_a_price_the_valuation_says_how_to_get_it():
     at = run_at_price("KO", None)
     seen = visible(at)
