@@ -123,8 +123,12 @@ def render_detail(market: Market, texts: Mapping) -> None:
                         v.starting_growth)))
     if v is not None and v.forecast is not None:
         st.markdown("**Free cash flow, the next ten years**")
+        # The valuation date is the starting free cash flow's end: no other field of the Valuation holds it
+        # (the end of fiscal year 0 before S8b, the end of the last twelve months since #82)
+        day = v.starting_free_cash_flow.period_end
+        discounted_to = f"Discounted to {day.day} {day:%B %Y}"
         st.table(pd.DataFrame([{"Year": y.year, "Growth": rate(y.growth), "Free cash flow": usd_m(y.free_cash_flow),
-                                "Discounted to the end of the latest year": usd_m(y.discounted)}
+                                discounted_to: usd_m(y.discounted)}
                                for y in v.forecast.years]))
         f = v.forecast
         lines = [("Ten years, discounted", usd_m(f.sum_of_discounted)), ("Value after year 10", usd_m(f.terminal_value)),
