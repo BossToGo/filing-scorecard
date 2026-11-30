@@ -6,15 +6,17 @@ completes the summary before hand-in.
 ## Summary (complete before hand-in)
 
 - **Tools:** Claude Code, used by all five members (mostly Claude Opus 5.5; Flo also used Claude Sonnet 5.5).
-  Greg (B) also used OpenAI Codex. Emma (E) used Claude in the chat app to correct the English of her screen texts
-  and business-plan sections, which she drafted herself; Flo (C) used ChatGPT to find sources, re-check the
-  benchmark workbooks and word review comments, and Simon (D) used it for his business-plan section. The app itself
-  uses no AI when it runs (SPEC §5).
+  Greg (B) and Igor (A) also used OpenAI Codex. Emma (E) used Claude in the chat app to correct and translate her
+  texts, propose wording and some passages (e.g. her question-bank answer and the before/after paragraph in Next
+  steps) and check facts such as a publication date; she chose and reviewed every text. Claude Code made her edits,
+  checked figures against the filings, and wrote the business-plan assembly and PDF scripts and the first slides.
+  Flo (C) used ChatGPT to find sources, re-check the benchmark workbooks and word review comments, and Simon (D)
+  used it for his business-plan section. The app itself uses no AI when it runs (SPEC §5).
 - **What AI did:** drafted `SPEC.md` from the handout and the session slides; wrote most of the code and tests at
   each member's request, tests first; wrote scripts that recalculate expected values, audit the SEC data (727
   cross-checks of figures for 30 companies) and plant deliberate bugs for the break-it rounds; ran read-only
   reviewer agents; searched for sources; drafted documents (README, business-plan sections, slides, question bank)
-  and pull-request texts. The log below has about 200 rows: Igor 68, Greg 47, Flo 30, Simon 30, Emma 25.
+  and pull-request texts. The log below has about 200 rows.
 - **What we decided ourselves:** who the product is for (a European retail bank's customer, before an order) and
   what is left out; the 24 checks and their thresholds; the change of valuation method (#71: last twelve months'
   free cash flow, long-run growth equal to the risk-free rate, Damodaran's published premium); the P/E benchmark
@@ -22,10 +24,11 @@ completes the summary before hand-in.
   `docs/acceptance.md` (each owner's hand working or a cited source, never the app's output); every change to
   `main` (approved by its author and by a teammate in a pull request); the Explain-backs, written by each member in
   their own words.
-- **How we checked AI output:** tests written first and seen failing before the code (more than 1,600 tests, run
-  by CI on Linux and Windows with Python 3.11 and 3.14); 30 figures read by hand from the five companies' 10-Ks;
-  Flo's own Excel model of the valuation; a break-it round per area (each planted bug caught by a test or dismissed
-  in writing in `docs/testing.md`); read-only reviewer agents; a teammate's review of every pull request; the app
+- **How we checked AI output:** plan first (each slice planned and agreed before it was built); tests written
+  first and seen failing before the code (more than 1,600 tests, run by CI on Linux and Windows with Python 3.11 and
+  3.14); 30 figures checked by hand against the five companies' 10-Ks; Flo's own Excel model of the valuation; a
+  break-it round for the data, check and valuation code (A, B, C), each planted bug caught by a test or dismissed in
+  writing in `docs/testing.md`; read-only reviewer agents; a teammate's review of every pull request; the app
   opened and looked at (screenshots, Simon's fresh clone on Windows). About 60 rows of the log record an AI mistake
   that one of these checks caught.
 - **One example where the AI was wrong or misleading, and how we caught it:** the first debt rule Claude Code wrote
@@ -241,4 +244,4 @@ completes the summary before hand-in.
 | 2026-11-29 | Greg (B) | Claude Code (Claude Opus 5.5), keeping B's work under Greg's instruction, planted hard-coded thresholds in B's checks, found that H3's and H6's settings were not covered, and wrote the two test cases and the record in `docs/testing.md` | Each case seen failing with its break and passing on the unchanged code; expected results are SPEC §7 with the changed setting; full suite 1,670 passed; no app code changed | pending review |
 | 2026-11-30 | Igor (A) | README review and fixes, at Igor's request: Claude Code (Claude Opus 5.5) reviewed the root README against SPEC §17 and the code on `main`, found five outdated or misleading statements (test count, break-it limitation, the missing P/E benchmark of #95, the "not assessed" wording, live mode's cache) and drafted the fixes, a screenshot, a quick start and the presented version, as a pull request for Emma | Statements checked against `main` and the full test suite | pending Emma's review |
 | 2026-11-30 | Simon (D) | S20, business plan solution section: ChatGPT assisted with reviewing and refining the text, selecting relevant screenshots, Markdown formatting, image paths and Git commands. Simon manually captured the three screenshots from the application. The assistant initially suggested a different image directory before checking the existing repository structure; the paths were corrected to use `docs/images/`. | Simon checked Coca-Cola in demo mode at USD 97.59, the estimate of USD 102.05, the financial area scores and the expanded financial health check. Markdown preview checked in VS Code. No application code changed. | accepted by Simon; pending Emma's review and PDF integration |
-| 2026-11-30 | Igor (A) | AI-USAGE summary, at Igor's request, as a proposal for Emma (E coordinates the file): Claude Code (Claude Opus 5.5) read the whole log, counted the rows by member and the tools named, and drafted the five summary points; the examples are taken from rows already in the log (18 and 29 November) | Each point checked against the log rows and `docs/team.md` (tools per member); the counts by script (68, 47, 30, 30, 25 rows; 60 rows that record an AI mistake caught). **AI slip caught before posting:** the first draft said Emma used the chat app "for the business plan and slides"; her rows show she drafted the texts herself and used it to correct the English, so the line was rewritten | pending Emma's review; Greg's correction on #101 applied (the #95 cells were read by Claude Code in his review, not by hand), also in the row of 29 November |
+| 2026-11-30 | Igor (A) | AI-USAGE summary, at Igor's request, as a proposal for Emma (E coordinates the file): Claude Code (Claude Opus 5.5) read the whole log, counted the rows by member and the tools named, and drafted the five summary points; the examples are taken from rows already in the log (18 and 29 November) | Each point checked against the log rows and `docs/team.md` (tools per member); the counts by script (68, 47, 30, 30, 25 rows; 60 rows that record an AI mistake caught). **AI slip caught before posting:** the first draft said Emma used the chat app "for the business plan and slides"; her rows show she drafted the texts herself and used it to correct the English, so the line was rewritten | pending Emma's review; Greg's correction on #101 applied (the #95 cells were read by Claude Code in his review, not by hand), also in the row of 29 November; Emma's six changes on #101 applied (her own line in her words, Codex for Igor too, no per-member counts, A, B, C for the break-it round, 30 figures checked by hand, plan first) |
