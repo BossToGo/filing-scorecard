@@ -366,7 +366,7 @@ Every figure in the "Problem and evidence" section comes from this table. All it
 3. Many people lack the financial knowledge to read accounts themselves (4).
 4. The bank remains the main channel through which investors place orders (7), and advisers are an important source of information for French adults (5) and investors (6). The bank is therefore well placed to offer a plain, sourced reading of the accounts next to its order screen, without giving advice.
 
-Do not write that investors "trust" the bank most: none of these sources measures trust.
+None of these sources measures whether investors trust their bank more than other sources, so the plan does not claim it.
 
 ### Limits to state honestly
 
@@ -374,7 +374,7 @@ Do not write that investors "trust" the bank most: none of these sources measure
 - Source 2's figure is taken from the NBER Digest summary.
 - Source 3c is about documents on investment products, not annual reports.
 - Source 5 is a press release, not the full Baromètre. Its figures describe French adults, not investors only, and it does not say whether the shares are of everyone surveyed or of those who invest.
-- Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits a European bank offering US stocks; say so in the text.
+- Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits our case: a European bank offering its customers US stocks.
 
 ### Market figures (from "Users, market and alternatives")
 
