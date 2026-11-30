@@ -80,8 +80,8 @@ benchmarks:  # owner B: fixed source selections, recorded per SPEC §7; changes 
     value: "Pre-tax Unadjusted Operating Margin"
     reason: "P5 uses stated operating income before tax, with stock compensation included"
   pe_column:
-    value: "Current PE"
-    reason: "V3 and V4 both use latest-fiscal-year earnings, never forward estimates (SPEC §7)"
+    value: "Aggregate Mkt Cap/ Trailing Net Income (only money making firms)"
+    reason: "V3 and V4 compare with the total market value ÷ total profit of the profitable firms (column H, trailing twelve months), as Damodaran computes sector ratios; column D (Current PE) is a plain average of the firms' own P/Es, pulled up by firms with tiny profits (60.26 for the market). Never forward estimates (SPEC §7; issue #94, 29 November 2026)"
   pb_column:
     value: "PBV"
     reason: "V5 compares market equity with stated book equity"
@@ -93,7 +93,7 @@ benchmarks:  # owner B: fixed source selections, recorded per SPEC §7; changes 
     reason: "V4 excludes financial companies, matching the app's universe (SPEC §7)"
   market_pe_source_row:
     value: 104
-    reason: "pedata.xls, Industry Averages, January 2026, Current PE in cell D104 (SPEC §7)"
+    reason: "pedata.xls, Industry Averages, January 2026, column H (aggregate P/E of the profitable firms) in row 104 (SPEC §7; issue #94)"
   market_dividend_yield_group:
     value: "Total Market"
     reason: "D2 uses US market dividend yield, including non-dividend payers"

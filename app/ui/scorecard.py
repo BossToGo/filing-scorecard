@@ -248,27 +248,38 @@ def filing_link(data: CompanyData, fact: Fact) -> str | None:
     return f"https://www.sec.gov/Archives/edgar/data/{int(data.cik)}/{fact.accession.replace('-', '')}/"
 
 
-# Plain names of company figures, taken from A's overview (src/overview.py), so the same figure has the same name
-# everywhere (Igor's review of #47; Simon, 26 November 2026). Figures without a name there keep their code name until
-# Emma names them (listed in the S10d pull request); none is invented here.
+# Plain names of company figures: A's overview names first (src/overview.py), so the same figure has the same name
+# everywhere (Igor's review of #47; Simon, 26 November 2026), then the valuation's labels, then Emma's `figures:` in
+# texts.yaml (#80). A figure named nowhere keeps its code name; none is invented here.
 OVERVIEW_NAMES = {"revenue": "Revenue", "net_income": "Net income", "cash": "Cash and equivalents",
                   "financial_debt": "Financial debt", "total_assets": "Total assets"}
 FIGURE_NAMES = {**OVERVIEW_NAMES, **LABELS}
-# Figures read at a date that is not a fiscal year end: the share count, from the cover of the annual report
-# (Igor's review of #47). Balance-sheet figures are at the fiscal year end and keep "fiscal year ended".
-DATED = {"shares"}
 
 
 def figure_name(metric: str) -> str:
-    return FIGURE_NAMES.get(metric, metric)
+    if metric in FIGURE_NAMES:
+        return FIGURE_NAMES[metric]
+    figures = load_texts().get("figures")
+    return figures.get(metric, metric) if isinstance(figures, dict) else metric
 
 
-def _period(fact: Fact) -> str:
-    """A company figure's fiscal year; a benchmark, the risk-free rate or the share count is dated, not a fiscal year
-    (Igor's reviews of #63 and #47)."""
-    if fact.metric in NOT_FROM_A_FILING or fact.metric in DATED:
+def fiscal_year_ends(data: CompanyData) -> set[date]:
+    """The company's fiscal-year ends: the end dates of its annual flows in `items` (a flow has a start). Never
+    `recent`, and never a balance's own date (the share count is filed at the 10-K's cover date)."""
+    return {f.period_end for by_date in data.items.values() for f in by_date.values() if f.period_start is not None}
+
+
+def _period(fact: Fact, data: CompanyData) -> str:
+    """Read from the Fact and the company's fiscal-year ends, never from the figure's name (Flo's finding, S8b):
+    a benchmark or the risk-free rate is dated (Igor's review of #63); a figure at a fiscal-year end keeps "fiscal year
+    ended"; otherwise a flow is the twelve months to its end and a balance or share count is "as of" its date."""
+    if fact.metric in NOT_FROM_A_FILING:
         return f"as of {_day(fact.period_end)}"
-    return f"fiscal year ended {_day(fact.period_end)}"
+    if fact.period_end in fiscal_year_ends(data):
+        return f"fiscal year ended {_day(fact.period_end)}"
+    if fact.period_start is not None:
+        return f"twelve months to {_day(fact.period_end)}"
+    return f"as of {_day(fact.period_end)}"
 
 
 def _input_value(fact: Fact) -> str:
@@ -294,7 +305,7 @@ def render_check(data: CompanyData, result: CheckResult, texts: Mapping) -> None
             shown, against = check_value(result.check_id, result.value, result.threshold)
             st.markdown(f"**Value:** {shown}" + (f" · **compared with:** {against}" if against else ""))
         if result.inputs:
-            st.table(pd.DataFrame([{"Figure": figure_name(f.metric), "Period": _period(f), "Value": _input_value(f), "Kind": f.kind}
+            st.table(pd.DataFrame([{"Figure": figure_name(f.metric), "Period": _period(f, data), "Value": _input_value(f), "Kind": f.kind}
                                    for f in result.inputs]))
             # Filing number with its dashes, as on the sources page (e.g. 0000063908-26-000035)
             links = sorted({(f.accession, link) for f in result.inputs if (link := filing_link(data, f))})

@@ -42,27 +42,43 @@ def _price_row(price: float) -> dict:
             "Note": PRICE_NOTE, "Blocks checks": ""}
 
 
+def _row(fact: Fact, results: Mapping[str, Sequence[CheckResult] | None]) -> dict:
+    return {
+        "Metric": fact.metric, "Value": fact_value(fact), "Unit": fact.unit, "Period": _period(fact),
+        "Kind": fact.kind, "Tag": fact.tag or "", "Form": fact.form or "", "Accession": fact.accession or "",
+        "Filed": fact.filed.isoformat() if fact.filed else "",
+        "Retrieved": fact.retrieved.isoformat(timespec="minutes") if fact.retrieved else "",
+        "Note": fact.note, "Blocks checks": _blocks(fact, results),
+    }
+
+
 def source_rows(data: CompanyData, results: Mapping[str, Sequence[CheckResult] | None],
                 price: float | None = None) -> pd.DataFrame:
-    rows = [
-        {
-            "Metric": fact.metric, "Value": fact_value(fact), "Unit": fact.unit, "Period": _period(fact),
-            "Kind": fact.kind, "Tag": fact.tag or "", "Form": fact.form or "", "Accession": fact.accession or "",
-            "Filed": fact.filed.isoformat() if fact.filed else "",
-            "Retrieved": fact.retrieved.isoformat(timespec="minutes") if fact.retrieved else "",
-            "Note": fact.note, "Blocks checks": _blocks(fact, results),
-        }
-        for metric in sorted(data.items) for _, fact in sorted(data.items[metric].items())
-    ]
+    rows = [_row(fact, results) for metric in sorted(data.items) for _, fact in sorted(data.items[metric].items())]
     if price is not None:
         rows.append(_price_row(price))
     return pd.DataFrame(rows, columns=list(COLUMNS))
+
+
+LATEST_TITLE = "Latest figures (from the 10-Qs)"
+FISCAL_YEARS_TITLE = "Fiscal years"
+
+
+def latest_rows(data: CompanyData, results: Mapping[str, Sequence[CheckResult] | None]) -> pd.DataFrame:
+    """`CompanyData.recent` (S2c, #72): twelve-month flows and balances of the latest 10-Q, one row per line item. A
+    twelve-month figure is derived, so its form and accession are empty and its three sources are in the note."""
+    return pd.DataFrame([_row(data.recent[metric], results) for metric in sorted(data.recent)], columns=list(COLUMNS))
 
 
 def render_sources(data: CompanyData, results: Mapping[str, Sequence[CheckResult] | None],
                    price: float | None = None, records: Sequence[str] = ()) -> None:
     st.subheader("Sources: every figure and where it comes from")
     kinds = st.multiselect("Kind of figure", KINDS, default=list(KINDS), key="sources_kinds")
+    if data.recent:  # their own group, never mixed with the fiscal years (S8b-screen); the fiscal years stay last
+        st.markdown(f"**{LATEST_TITLE}**")
+        latest = latest_rows(data, results)
+        st.dataframe(latest[latest["Kind"].isin(kinds)], hide_index=True, width="stretch")
+        st.markdown(f"**{FISCAL_YEARS_TITLE}**")
     table = source_rows(data, results, price)
     st.dataframe(table[table["Kind"].isin(kinds)], hide_index=True, width="stretch")
     if data.warnings:

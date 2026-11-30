@@ -60,27 +60,29 @@ the five companies and the test company from the raw 10-K entries. It found thre
 wrong unit in two subtitles, a note that was not true for McDonald's), all fixed with tests.
 
 **5. Why does the app read annual reports, and what do the quarterly reports change?**
-*(Status on 27 November, after the group's decision on #71; Flo's new figures are due on Sunday 29 November.)*
+*(Status on 29 November, after pull request #82.)*
 The checks compare five full fiscal years, so the data layer takes figures only from the 10-K annual reports, and a
 yearly figure must cover 350 to 380 days; a nine-month figure is never read as a year. A report filed more than 15
 months before the data was read shows "Latest annual report is old" in the header. The cost is that an annual report
 can be almost a year old, and one unusual year weighs heavily. Coca-Cola's free cash flow was USD 4.7 bn in 2024 and
 USD 5.3 bn in 2025. 2024 was lowered by the USD 6.0 bn IRS tax litigation deposit (2024 10-K, MD&A, p. 54), and 2025
 by the final fairlife milestone payment of USD 6.2 bn, paid in March 2025, of which USD 6.1 bn went through operating
-cash flow (2025 10-K, MD&A, pp. 47, 53 and 55). Today's method starts from a three-year average and gives Coca-Cola an
+cash flow (2025 10-K, MD&A, pp. 47, 53 and 55). The old method started from a three-year average and gave Coca-Cola an
 estimate of USD 31.80 at the 25 November price of USD 97.59. So the data layer now also reads the quarterly reports
 (10-Q) and gives the last twelve months: the last annual figure + this year's year to date − last year's year to date,
 both from the same 10-Q (pull request #72, merged on 27 November). Coca-Cola, twelve months to 2 October 2026:
 operating cash flow USD 16,227 m − capital expenditure USD 1,945 m = free cash flow USD 14,282 m. Amazon's 10-Q prints
 its own twelve-month totals, and they match the formula to the million; I checked the hand working with a calculator.
-These figures are kept apart, so no existing figure, check or warning changes, and a part that cannot be trusted (for
-example last year's figure restated) makes the figure missing, never zero. **Decided on 27 November (issue #71):**
-v0.2 starts the valuation from the last twelve months' free cash flow, sets long-run growth equal to the risk-free
-rate, and uses Damodaran's implied equity risk premium (4.41% on 1 November 2026) instead of the fixed 5%. Flo builds
-it and recalculates the expected values, with his own Excel model as an independent check, by Sunday 29 November at
-12:00, so we quote no new estimate before then. Amazon will get no estimate: over the last twelve months it spent USD
-215 bn on equipment against USD 168 bn of operating cash flow, so the app says the model does not fit. Why the group
-chose this method is Emma's answer in this bank.
+A part that cannot be trusted (for example last year's figure restated) makes the figure missing, never zero. Since
+pull request #82 (merged on 29 November, as the group decided in issue #71), the valuation starts from these twelve
+months' free cash flow, sets long-run growth equal to the risk-free rate, and uses Damodaran's implied equity risk
+premium (4.41% on 1 November 2026) instead of the fixed 5%; the checks on past performance, financial health and
+dividends still read only the annual reports. Coca-Cola's estimate is now USD 102.05 per share, so the 25 November
+price of USD 97.59 is 4.4% below it. Because twelve months can be unusual too, the app says when they differ from the
+three-year average by more than 25%: for Coca-Cola, USD 14,282 m is 116.6% above USD 6,594.7 m. Flo recalculated the
+method for the test company in his own Excel model (USD 33.02), and the engine gives the same. Amazon gets no
+estimate: over the last twelve months it spent USD 215 bn on equipment against USD 168 bn of operating cash flow, so
+the app says the model does not fit. Why the group chose this method is Emma's answer in section E.
 
 ## B: benchmarks, past performance (P1–P6) and financial health (H1–H6) (Greg)
 
@@ -121,12 +123,14 @@ tried to break my checks independently; every case he raised is now covered by a
 pinned to Damodaran's published tables, and no result changed. Fifth, I checked six of Apple's figures by hand
 against its printed 10-K: all six match the app.
 
-**6. Why do V3 and V4 (price to earnings below the industry and below the US market) pass for all five companies?**
-Because the comparison figures are high in this edition. Damodaran's US market P/E, excluding financial companies,
-is 60.3 (January 2026): it is an average of the P/Es of profitable companies, so many small companies with very
-high P/Es pull it up. We kept this column on purpose: its earnings period is documented as the latest fiscal year,
-the same basis as our own company P/E, and we did not change data after the feature freeze. So "below the market
-P/E" is a low bar in this edition, and we say so openly rather than hide it.
+**6. Which P/E do V3 and V4 compare the company with?**
+With Damodaran's aggregate P/E (January 2026): the total market value of the profitable companies in the industry,
+or in the US market without financial companies, divided by their total profit over the last twelve months. That is
+26.25 for soft drinks and 28.86 for the market. Until 30 November we used his "Current PE", a plain average of the
+companies' own P/Es; small companies with tiny profits pull it up to 60.3 for the market, so "below the market" passed
+for every company. Damodaran computes his own sector ratios the aggregate way, and a market P/E near 29 is the figure
+investors quote. The one difference we accept: his figure uses the last twelve months, our company P/E the latest
+fiscal year. Coca-Cola at USD 97.59 has a P/E of 32.0, above both, so V3 and V4 fail (issue #94).
 
 ## C: dividend checks (D1–D6), valuation checks (V1–V6) and the valuation engine (Flo)
 
@@ -170,6 +174,28 @@ whether the latest fiscal year's free cash flow covered them. If the company pai
 applicable". The 10% and 90% thresholds reflect the team's judgment and are recorded in the settings. The checks
 describe the company's dividend history and give neither a forecast of future payouts nor a buy recommendation.
 
+## D: the solution, user interface and customer experience (Simon)
+
+**1. How did you design the application to make financial analysis accessible to investors without a financial background?**
+
+We designed a simple customer journey with minimal input: the customer selects a company and enters its share price. The application automatically performs the financial analysis and presents the results across four areas using visual charts and plain-English explanations. Customers can access more detailed information if they wish, without having to understand complex financial formulas or read an entire annual report. Our objective is to simplify access to financial information without hiding its complexity or limitations.
+
+**2. Why does the application not provide an overall score or use the term "fair value"?**
+
+An overall score would require assigning subjective weights to different financial criteria and could hide important weaknesses. A company could perform well historically while facing significant financial difficulties today. We therefore present the four areas separately. Similarly, we use the term "estimate" rather than "fair value" because the valuation depends on assumptions and should not be interpreted as the company's objectively correct price. The application provides information, not personalised investment advice.
+
+**3. Could the scorecard give a misleading impression when some checks cannot be assessed?**
+
+Yes, if the results were presented without sufficient context. For example, passing three out of three assessed checks is not equivalent to passing six out of six. This is why we explicitly display both the number of passed checks and the number of assessed checks. We also distinguish between failed, not assessed and not applicable checks using symbols and text rather than colour alone. This allows customers to understand both the results and the completeness of the analysis.
+
+**4. Why did you choose a fully automated application instead of allowing customers to adjust financial assumptions?**
+
+Our target users are retail bank customers rather than professional financial analysts. Allowing them to modify financial figures, growth assumptions or valuation parameters would increase complexity and could produce inconsistent or misleading results. By applying the same documented rules to every company, we ensure that the analysis remains consistent and reproducible. Customers can examine the underlying assumptions and sources without having to configure the model themselves.
+
+**5. Why did you prioritise a one-page scorecard over a more comprehensive financial analysis platform?**
+
+Our application is designed to support customers at a specific moment: before placing a stock order. At that stage, they need a quick and structured overview rather than an exhaustive financial report. We therefore prioritised 24 financial checks, clear visualisations and access to underlying sources. Customers can explore the details when necessary, but the main information remains immediately accessible. The objective is to complement, not replace, a comprehensive investment analysis.
+
 ## E: why this method (Emma)
 
 **1. Why did you change the valuation method just before submission?**
@@ -180,4 +206,5 @@ generation today. We also set long-run growth equal to the risk-free rate instea
 because no company can grow faster than the economy forever, and we replaced the course's fixed 5% premium with
 Damodaran's published, dated 4.41%. The trade-off is that twelve months can also be unusual, and quarterly reports are
 not audited. So the app shows a warning when the last twelve months differ from the three-year average by more than
-25%.
+25%. Coca-Cola itself shows this warning: its last twelve months (USD 14,282 million) are 116.6% above the three-year
+average (USD 6,594.7 million), because that average still contains the two one-off payments.
