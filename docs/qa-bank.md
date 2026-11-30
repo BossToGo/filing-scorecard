@@ -60,27 +60,29 @@ the five companies and the test company from the raw 10-K entries. It found thre
 wrong unit in two subtitles, a note that was not true for McDonald's), all fixed with tests.
 
 **5. Why does the app read annual reports, and what do the quarterly reports change?**
-*(Status on 27 November, after the group's decision on #71; Flo's new figures are due on Sunday 29 November.)*
+*(Status on 29 November, after pull request #82.)*
 The checks compare five full fiscal years, so the data layer takes figures only from the 10-K annual reports, and a
 yearly figure must cover 350 to 380 days; a nine-month figure is never read as a year. A report filed more than 15
 months before the data was read shows "Latest annual report is old" in the header. The cost is that an annual report
 can be almost a year old, and one unusual year weighs heavily. Coca-Cola's free cash flow was USD 4.7 bn in 2024 and
 USD 5.3 bn in 2025. 2024 was lowered by the USD 6.0 bn IRS tax litigation deposit (2024 10-K, MD&A, p. 54), and 2025
 by the final fairlife milestone payment of USD 6.2 bn, paid in March 2025, of which USD 6.1 bn went through operating
-cash flow (2025 10-K, MD&A, pp. 47, 53 and 55). Today's method starts from a three-year average and gives Coca-Cola an
+cash flow (2025 10-K, MD&A, pp. 47, 53 and 55). The old method started from a three-year average and gave Coca-Cola an
 estimate of USD 31.80 at the 25 November price of USD 97.59. So the data layer now also reads the quarterly reports
 (10-Q) and gives the last twelve months: the last annual figure + this year's year to date − last year's year to date,
 both from the same 10-Q (pull request #72, merged on 27 November). Coca-Cola, twelve months to 2 October 2026:
 operating cash flow USD 16,227 m − capital expenditure USD 1,945 m = free cash flow USD 14,282 m. Amazon's 10-Q prints
 its own twelve-month totals, and they match the formula to the million; I checked the hand working with a calculator.
-These figures are kept apart, so no existing figure, check or warning changes, and a part that cannot be trusted (for
-example last year's figure restated) makes the figure missing, never zero. **Decided on 27 November (issue #71):**
-v0.2 starts the valuation from the last twelve months' free cash flow, sets long-run growth equal to the risk-free
-rate, and uses Damodaran's implied equity risk premium (4.41% on 1 November 2026) instead of the fixed 5%. Flo builds
-it and recalculates the expected values, with his own Excel model as an independent check, by Sunday 29 November at
-12:00, so we quote no new estimate before then. Amazon will get no estimate: over the last twelve months it spent USD
-215 bn on equipment against USD 168 bn of operating cash flow, so the app says the model does not fit. Why the group
-chose this method is Emma's answer in this bank.
+A part that cannot be trusted (for example last year's figure restated) makes the figure missing, never zero. Since
+pull request #82 (merged on 29 November, as the group decided in issue #71), the valuation starts from these twelve
+months' free cash flow, sets long-run growth equal to the risk-free rate, and uses Damodaran's implied equity risk
+premium (4.41% on 1 November 2026) instead of the fixed 5%; the checks on past performance, financial health and
+dividends still read only the annual reports. Coca-Cola's estimate is now USD 102.05 per share, so the 25 November
+price of USD 97.59 is 4.4% below it. Because twelve months can be unusual too, the app says when they differ from the
+three-year average by more than 25%: for Coca-Cola, USD 14,282 m is 116.6% above USD 6,594.7 m. Flo recalculated the
+method for the test company in his own Excel model (USD 33.02), and the engine gives the same. Amazon gets no
+estimate: over the last twelve months it spent USD 215 bn on equipment against USD 168 bn of operating cash flow, so
+the app says the model does not fit. Why the group chose this method is Emma's answer in section E.
 
 ## B: benchmarks, past performance (P1–P6) and financial health (H1–H6) (Greg)
 
