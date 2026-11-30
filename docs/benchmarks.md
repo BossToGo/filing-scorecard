@@ -39,7 +39,7 @@ All metric cells come from the workbook's `Industry Averages` sheet.
 | `dividend_yield` | [divfund.xls](https://pages.stern.nyu.edu/~adamodar/pc/datasets/divfund.xls) | Dividend Yield | D2; dividends/market equity, not dividend payout/earnings |
 
 **V4 uses `Total Market (without financials)`, `pedata.xls` column H, row 104:**
-28.86, 4,822 firms (was D104, 60.258294591721196). **D2 uses `Total Market`, `divfund.xls!F103`:**
+28.859634284925868, 4,822 firms (was D104, 60.258294591721196). **D2 uses `Total Market`, `divfund.xls!F103`:**
 0.011040267773068387, 5,994 firms, including non-payers. The other market metrics
 also use `Total Market`; market group selection is metric-specific. Only the market P/E (V4) and the
 market dividend yield (D2) are used by a check (SPEC §9.1). The market beta, ROE, operating margin and P/B rows
@@ -116,6 +116,8 @@ H, "Aggregate Mkt Cap/ Trailing Net Income (only money making firms)": total mar
 (his definitions page: the sector P/E "is not a simple average of the PE ratios of individual firms"). It counts only
 profitable firms, as our checks give no P/E for a loss, and its period is in its name: the trailing twelve months.
 Our company P/E uses the latest fiscal year's net income, which is close but not the same period. Column G (all firms,
-38.63 for the market) was not chosen: losses shrink total profit and inflate the ratio. Values read from pedata.html
-(January 2026 edition, accessed 29 November 2026): market 28.86; Beverage (Soft) 26.25, Computers/Peripherals 34.33,
-Restaurant/Dining 32.79, Retail (General) 33.49, Semiconductor 48.81.
+38.63 for the market) was not chosen: losses shrink total profit and inflate the ratio. The values are the cells of
+`pedata.xls`, column H, in the rows recorded in the file (read by Greg on 30 November, #95; the workbook's SHA-256 is the
+`e9b839c0…e04f` recorded in the benchmark file, and column D of the same rows equals the earlier values), checked
+against pedata.html to two decimals: market 28.86; Beverage (Soft) 26.25, Computers/Peripherals 34.33, Restaurant/Dining
+32.79, Retail (General) 33.49, Semiconductor 48.81.
