@@ -272,9 +272,13 @@ def test_a_loss_makes_the_payout_not_meaningful():
     assert payout.text == "Net income was a loss in FY2025, so a payout ratio is not meaningful."
 
 
-# --- the share price against the estimate (from V1, V2 and V6) -----------------------------------------------------
-# Built by hand: price USD 30.00, estimate 20.13, 80% mark 0.8 × 20.13 = 16.104, estimate at the growth cap 37.37.
-# 30 ÷ 20.13 − 1 = 0.49031 → 49.0% above; axis to 37.37 × 1.15 = 42.9755.
+# --- the share price against the estimate (from V1 and V2) ----------------------------------------------------------
+# Built by hand: price USD 30.00, estimate 20.13, 80% mark 0.8 × 20.13 = 16.104.
+# 30 ÷ 20.13 − 1 = 0.49031 → 49.0% above; axis to the larger of the two, 30.00 × 1.15 = 34.5.
+# Test change (rule 14.6, Igor's decision of 29 November 2026, his look at v0.2): the estimate at the growth cap (V6,
+# 37.37 here) is no longer drawn on this chart, because the dotted line confused readers. The axis used to end at
+# 37.37 × 1.15 = 42.9755; it now ends 15% beyond the larger of the price and the estimate. V6 is unchanged and stays
+# in the valuation checks; the helper below still passes it, so the test shows the chart ignores it.
 
 
 def valuation(price: float, estimate: float = 20.13, at_cap: float = 37.37) -> dict:
@@ -291,8 +295,8 @@ def test_the_share_price_against_the_estimate_with_its_zones():
     assert [(label, start, end) for label, start, end in price.zones] == [
         ("80% of the estimate or less", 0.0, pytest.approx(16.104)),
         ("80% to 100% of the estimate", pytest.approx(16.104), 20.13),
-        ("Above the estimate", 20.13, pytest.approx(42.9755))]
-    assert [(m.label, m.text) for m in price.marks] == [("Estimate at the growth cap", "USD 37.37")]
+        ("Above the estimate", 20.13, pytest.approx(34.5))]
+    assert price.axis_max == pytest.approx(34.5)
     assert price.text == "The share price you typed, USD 30.00, is 49.0% above the estimate of USD 20.13."
 
 
