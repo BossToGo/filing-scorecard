@@ -319,10 +319,6 @@ def _price_chart(price: PriceCheck) -> go.Figure:
                          textfont={"size": 15}, marker={"color": [accent if b.label == "Estimate" else text
                                                                    for b in bars]},
                          hovertemplate="%{y}: %{text}<extra></extra>"))
-    for mark in price.marks:
-        fig.add_vline(x=mark.value, line={"dash": "dot", "width": 2, "color": text},
-                      annotation_text=f"{mark.label}: {mark.text}", annotation_position="top",
-                      annotation_font_size=12)
     return _plain(fig, 240, margin={"l": 0, "r": 16, "t": 30, "b": 0}, bargap=0.3,
                   xaxis={"range": [0, price.axis_max], "tickprefix": "USD ", "showgrid": False, "zeroline": False},
                   yaxis={"showgrid": False, "ticksuffix": "  "})
@@ -427,16 +423,6 @@ def _wrap(label: str, width: int = 16) -> str:
     return "<br>".join(_e(part) for part in lines + [line])
 
 
-def _split_legend(split: Split) -> str:
-    """Every block's colour, name, amount and share under the chart, for the blocks too small to carry them."""
-    rows = []
-    for title, parts, owed in (("Assets", split.assets, False), (split.claims_title, split.claims, True)):
-        items = "".join(f'<span><i style="background:{colour}"></i>{_e(part.label)} {_e(part.text)} · '
-                        f"{_e(part.share)}</span>" for part, colour in zip(parts, _block_colours(parts, owed)))
-        rows.append(f'<div class="fs-ov-zones"><b>{_e(title)}</b>{items}</div>')
-    return '<div class="fs-ov">' + "".join(rows) + "</div>"
-
-
 def _block_colours(parts, owed: bool) -> list[str | None]:
     """Largest first: owned parts (assets, equity) in tints of the accent, owed parts (liabilities) in greys."""
     accent, text = _ink()
@@ -528,7 +514,7 @@ def render_valuation(ch: Charts) -> None:
             st.plotly_chart(_price_chart(ch.price), theme="streamlit", config=CHART_CONFIG, key="chart_price")
         st.markdown(_says(ch.price.text), unsafe_allow_html=True)
         if ch.price.bars:
-            rows = [(b.label, b.text) for b in ch.price.bars + ch.price.marks]
+            rows = [(b.label, b.text) for b in ch.price.bars]
             st.markdown(_figures(rows), unsafe_allow_html=True)
     for column, key, comparison in zip(st.columns(2, gap="medium"), ("ratio_pe", "ratio_pb"), ch.ratios):
         with column:
@@ -695,7 +681,6 @@ def render_overview(data: CompanyData, results=None) -> Overview:
             split = ch.split
             if split.status == "ok":
                 st.plotly_chart(_split_chart(split), theme="streamlit", config=CHART_CONFIG, key="chart_split")
-                st.markdown(_split_legend(split), unsafe_allow_html=True)
             st.markdown(_says(split.text, split.note), unsafe_allow_html=True)
             if split.assets or split.claims:
                 st.markdown(_figures([("Total assets", split.total)] +

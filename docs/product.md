@@ -74,11 +74,11 @@ Agreed visuals:
    shows the same figures as a table; a missing year is a gap, never 0. Colours never mean good or bad.
 5. **Overview charts** (S10d, Igor, 26 November: "the usual chart for each question", our own design and words).
    The valuation first: the typed share price against the estimate (horizontal bars on one scale, zones at 80% and
-   100% of the estimate, the estimate at the growth cap dotted) and price to earnings and price to book against the
+   100% of the estimate; since 29 November no growth-cap line, Igor's decision after his look at v0.2) and price to earnings and price to book against the
    industry and the market (bars, the company in the accent). Then one section per area: where the revenue goes
    (a flow from revenue to net income), the balance sheet (two block charts side by side, assets against liabilities
    and equity, each block sized by its amount and labelled with its name, amount and share of total assets, largest
-   first; owned parts in tints of the accent, owed parts in greys; a legend lists every block), short-term assets against short- and long-term liabilities (bars), debt, equity and cash over
+   first; owned parts in tints of the accent, owed parts in greys; no legend since 29 November: the figures table under the chart lists every block, and a small block shows its name on hover), short-term assets against short- and long-term liabilities (bars), debt, equity and cash over
    five years (lines), dividends against free cash flow (bars and a dashed line), the earnings payout (a ring) and
    the dividend yield against the market (bars). Each chart has one sentence and its figures as a table; tints of
    the theme's accent and text colour only; no background of its own (it follows the theme).
