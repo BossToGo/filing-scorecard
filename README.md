@@ -32,7 +32,7 @@ python3 -m venv .venv
 Open http://localhost:8501, pick **KO** (Coca-Cola), type **97.59** and press **Show scorecard**.
 
 The version presented on 2 December 2026 is the tag **v0.2.1**: run `git checkout v0.2.1` after cloning to get exactly
-that version (`main` may have later documentation changes).
+that version (`main` may have later documentation and test changes).
 
 ## Install (once)
 
@@ -174,7 +174,7 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 | Equity risk premium | 4.41%, Damodaran's implied premium of 1 November 2026 (`equity_risk_premium`, with its date and links), refreshed before each release |
 | Beta | Industry unlevered beta, re-levered with the company's latest debt and market value, limited to 0.8 to 2.0 |
 | Tax rate | 21% US federal rate, used only to re-lever the beta |
-| Industry and market benchmarks | Damodaran's US industry datasets, January 2026 edition. For price to earnings (V3, V4): his aggregate P/E of the profitable firms, total market value ÷ total profit over the trailing twelve months (US market without financials 28.86, Beverage (Soft) 26.25), not the plain average of the firms' own P/Es; our company P/E uses the latest fiscal year's net income (#94, #95) |
+| Industry and market benchmarks | Damodaran's US industry datasets, January 2026 edition. For price to earnings (V3, V4): his aggregate P/E of the profitable firms, total market value ÷ total profit over the trailing twelve months (US market without financials 28.86, Beverage (Soft) 26.25), not the plain average of the firms' own P/Es; our company P/E uses the latest fiscal year's net income |
 | Starting free cash flow | Operating cash flow − capital expenditure over the last twelve months (to the latest 10-Q; the latest fiscal year when the 10-K is the latest report). A missing figure gives "insufficient data", never the annual figure. One sentence on screen when it is more than 25% above or below the average free cash flow of the last three fiscal years (`fcf_difference_warning`, `fcf_base_years`) |
 | Growth | Starts at the revenue growth FY-4 to FY0, limited to −10% to +30%; its gap to long-run growth halves every 2 years over 10 years |
 | Long-run growth | Equal to the risk-free rate (`SPEC.md` §8.3; no separate setting) |
@@ -202,6 +202,8 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 - **Dated data:** the demo snapshot, the benchmarks and the fallback rate are not refreshed automatically.
 - **Amazon gets no estimate:** its free cash flow over the last twelve months is negative.
 - **Quarterly reports are not audited:** the last twelve months and the latest balance sheet come from them.
+- **Break-it on the new valuation formulas:** only the earlier review's findings were planted again, each with a new
+  test; the full round was not repeated.
 
 ## How it was checked
 
@@ -232,7 +234,9 @@ tested against McDonald's balance sheets. All entries are in [`AI-USAGE.md`](AI-
   figures from the 10-Qs, overview and its charts, release checks.
 - B, Gregorio Bini: industry benchmarks, past-performance and financial-health checks.
 - C, Florian Spitzer: dividend and valuation checks, valuation engine.
-- D, Simon Armengaud: interface, theme, data-quality gates, app tests.
+- D, Simon Armengaud: Streamlit user interface, visual theme, interactive scorecard, area scoring logic, data-quality
+  gates and error handling, valuation interface, source traceability, demo-mode integration, interface and
+  end-to-end testing, McDonald's financial reconciliation and Windows fresh-clone validation.
 - E, Emma Riggi: plain-language texts, README, business plan, slides, `AI-USAGE.md`.
 
 **Method:** the pass/fail checks per area and parts of the valuation (ten years of growth slowing towards the
