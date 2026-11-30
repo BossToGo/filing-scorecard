@@ -123,12 +123,14 @@ tried to break my checks independently; every case he raised is now covered by a
 pinned to Damodaran's published tables, and no result changed. Fifth, I checked six of Apple's figures by hand
 against its printed 10-K: all six match the app.
 
-**6. Why do V3 and V4 (price to earnings below the industry and below the US market) pass for all five companies?**
-Because the comparison figures are high in this edition. Damodaran's US market P/E, excluding financial companies,
-is 60.3 (January 2026): it is an average of the P/Es of profitable companies, so many small companies with very
-high P/Es pull it up. We kept this column on purpose: its earnings period is documented as the latest fiscal year,
-the same basis as our own company P/E, and we did not change data after the feature freeze. So "below the market
-P/E" is a low bar in this edition, and we say so openly rather than hide it.
+**6. Which P/E do V3 and V4 compare the company with?**
+With Damodaran's aggregate P/E (January 2026): the total market value of the profitable companies in the industry,
+or in the US market without financial companies, divided by their total profit over the last twelve months. That is
+26.25 for soft drinks and 28.86 for the market. Until 30 November we used his "Current PE", a plain average of the
+companies' own P/Es; small companies with tiny profits pull it up to 60.3 for the market, so "below the market" passed
+for every company. Damodaran computes his own sector ratios the aggregate way, and a market P/E near 29 is the figure
+investors quote. The one difference we accept: his figure uses the last twelve months, our company P/E the latest
+fiscal year. Coca-Cola at USD 97.59 has a P/E of 32.0, above both, so V3 and V4 fail (issue #94).
 
 ## C: dividend checks (D1–D6), valuation checks (V1–V6) and the valuation engine (Flo)
 
@@ -171,3 +173,25 @@ total was higher than four years earlier. D5 checks whether dividends were below
 whether the latest fiscal year's free cash flow covered them. If the company paid no dividend, D2 to D6 are "not
 applicable". The 10% and 90% thresholds reflect the team's judgment and are recorded in the settings. The checks
 describe the company's dividend history and give neither a forecast of future payouts nor a buy recommendation.
+
+## D: the solution, user interface and customer experience (Simon)
+
+**1. How did you design the application to make financial analysis accessible to investors without a financial background?**
+
+We designed a simple customer journey with minimal input: the customer selects a company and enters its share price. The application automatically performs the financial analysis and presents the results across four areas using visual charts and plain-English explanations. Customers can access more detailed information if they wish, without having to understand complex financial formulas or read an entire annual report. Our objective is to simplify access to financial information without hiding its complexity or limitations.
+
+**2. Why does the application not provide an overall score or use the term "fair value"?**
+
+An overall score would require assigning subjective weights to different financial criteria and could hide important weaknesses. A company could perform well historically while facing significant financial difficulties today. We therefore present the four areas separately. Similarly, we use the term "estimate" rather than "fair value" because the valuation depends on assumptions and should not be interpreted as the company's objectively correct price. The application provides information, not personalised investment advice.
+
+**3. Could the scorecard give a misleading impression when some checks cannot be assessed?**
+
+Yes, if the results were presented without sufficient context. For example, passing three out of three assessed checks is not equivalent to passing six out of six. This is why we explicitly display both the number of passed checks and the number of assessed checks. We also distinguish between failed, not assessed and not applicable checks using symbols and text rather than colour alone. This allows customers to understand both the results and the completeness of the analysis.
+
+**4. Why did you choose a fully automated application instead of allowing customers to adjust financial assumptions?**
+
+Our target users are retail bank customers rather than professional financial analysts. Allowing them to modify financial figures, growth assumptions or valuation parameters would increase complexity and could produce inconsistent or misleading results. By applying the same documented rules to every company, we ensure that the analysis remains consistent and reproducible. Customers can examine the underlying assumptions and sources without having to configure the model themselves.
+
+**5. Why did you prioritise a one-page scorecard over a more comprehensive financial analysis platform?**
+
+Our application is designed to support customers at a specific moment: before placing a stock order. At that stage, they need a quick and structured overview rather than an exhaustive financial report. We therefore prioritised 24 financial checks, clear visualisations and access to underlying sources. Customers can explore the details when necessary, but the main information remains immediately accessible. The objective is to complement, not replace, a comprehensive investment analysis.
