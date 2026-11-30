@@ -232,7 +232,11 @@ tested against McDonald's balance sheets. All entries are in [`AI-USAGE.md`](AI-
 
 - A, Igor Willms: repository and CI, SEC data layer and demo snapshot, FRED risk-free rate, last-twelve-months
   figures from the 10-Qs, overview and its charts, release checks.
-- B, Gregorio Bini: industry benchmarks, past-performance and financial-health checks.
+- B, Gregorio Bini: industry benchmarks from Damodaran's January 2026 datasets (each value traced to its cell and the
+  file's checksum), past-performance (P1–P6) and financial-health (H1–H6) checks with exact comparisons at the
+  thresholds, Apple's hand reconciliation, B's break-it round, the read-only review of C's code, the P/E benchmark
+  check against the source workbook, the business plan section "Users, market and alternatives" and section B of the
+  question bank.
 - C, Florian Spitzer: dividend and valuation checks, valuation engine.
 - D, Simon Armengaud: Streamlit user interface, visual theme, interactive scorecard, area scoring logic, data-quality
   gates and error handling, valuation interface, source traceability, demo-mode integration, interface and
