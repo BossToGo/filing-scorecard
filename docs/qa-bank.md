@@ -123,12 +123,14 @@ tried to break my checks independently; every case he raised is now covered by a
 pinned to Damodaran's published tables, and no result changed. Fifth, I checked six of Apple's figures by hand
 against its printed 10-K: all six match the app.
 
-**6. Why do V3 and V4 (price to earnings below the industry and below the US market) pass for all five companies?**
-Because the comparison figures are high in this edition. Damodaran's US market P/E, excluding financial companies,
-is 60.3 (January 2026): it is an average of the P/Es of profitable companies, so many small companies with very
-high P/Es pull it up. We kept this column on purpose: its earnings period is documented as the latest fiscal year,
-the same basis as our own company P/E, and we did not change data after the feature freeze. So "below the market
-P/E" is a low bar in this edition, and we say so openly rather than hide it.
+**6. Which P/E do V3 and V4 compare the company with?**
+With Damodaran's aggregate P/E (January 2026): the total market value of the profitable companies in the industry,
+or in the US market without financial companies, divided by their total profit over the last twelve months. That is
+26.25 for soft drinks and 28.86 for the market. Until 30 November we used his "Current PE", a plain average of the
+companies' own P/Es; small companies with tiny profits pull it up to 60.3 for the market, so "below the market" passed
+for every company. Damodaran computes his own sector ratios the aggregate way, and a market P/E near 29 is the figure
+investors quote. The one difference we accept: his figure uses the last twelve months, our company P/E the latest
+fiscal year. Coca-Cola at USD 97.59 has a P/E of 32.0, above both, so V3 and V4 fail (issue #94).
 
 ## C: dividend checks (D1–D6), valuation checks (V1–V6) and the valuation engine (Flo)
 

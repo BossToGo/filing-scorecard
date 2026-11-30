@@ -285,7 +285,9 @@ def test_the_valuation_comes_first_with_the_price_against_the_estimate():
     assert "80% of the estimate or less" in seen
     keys = [chart.key for chart in at.get("plotly_chart")]
     assert {"chart_price", "chart_ratio_pe", "chart_ratio_pb"} <= set(keys)
-    assert "Price to earnings 32.02× against 37.11× for the industry and 60.26× for the US market." in seen
+    # 26.25× and 28.86×: Damodaran's aggregate P/E, column H of pedata.html, January 2026 (was column D, 37.11× and
+    # 60.26×; rule 14.6, issue #94, Igor's decision of 29 November 2026)
+    assert "Price to earnings 32.02× against 26.25× for the industry and 28.86× for the US market." in seen
 
 
 def test_the_price_chart_draws_no_estimate_at_the_growth_cap():
