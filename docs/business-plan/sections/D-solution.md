@@ -47,7 +47,7 @@ Filing Scorecard is designed to communicate its limitations clearly rather than 
 
 - **Unsupported companies:** Banks, insurers and real estate investment trusts are excluded because they require different financial assessment methodologies.
 - **Missing information:** Unavailable financial figures are explicitly identified rather than automatically replaced with zero.
-- **Non-dividend-paying companies:** Companies such as Amazon are assessed without being penalised across dividend criteria that do not apply.
+- **Non-dividend-paying companies:** Companies that pay no dividend, such as Amazon, fail only the check "pays a dividend"; the other five dividend checks show "does not apply" rather than failed.
 - **Missing share price:** Price-dependent checks are not assessed until a share price is provided.
 - **Coverage limitations:** Companies outside the five demonstration stocks carry a warning indicating that their data has not been fully verified.
 - **Technical availability:** An offline demonstration mode enables the five demonstration companies to be analysed using saved SEC data.
