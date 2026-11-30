@@ -96,6 +96,20 @@ answer (SPEC §15).
 
 No P or H result changed for the five companies or Appendix A (72 of 72 identical); only sentences did.
 
+### Settings typed into B's checks (29 November)
+
+The read-only review of C's code (#69) found settings that no test tied to `settings.yaml`. The same four breaks were
+run on B's own checks, one at a time on `main` after #85, the full suite after each, the code restored after each.
+
+| Break | Before | Now |
+|---|---|---|
+| P1: `p1_min_profitable_years` typed in as 4 | already caught (`test_profitability_requires_four_strictly_positive_years_and_all_inputs`) | unchanged |
+| H5: `min_operating_cash_flow_to_debt` typed in as 0.20 | already caught (`test_h5_preserves_a_configured_minimum_when_the_ratio_rounds_up`) | unchanged |
+| H3: `max_net_debt_to_equity` typed in as 0.40 | **no test failed** | `test_the_debt_limit_and_the_interest_minimum_come_from_the_settings[H3-...]` fails |
+| H6: `min_interest_cover` typed in as 5.0 | **no test failed** | `test_the_debt_limit_and_the_interest_minimum_come_from_the_settings[H6-...]` fails |
+
+Tests only, no app code changed. Expected results are the rules of SPEC §7 with the setting changed in the test.
+
 # Part C verification
 
 ## Break-it round (S18), part C: deliberate breaks

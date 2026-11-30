@@ -297,6 +297,18 @@ def test_h5_preserves_a_configured_minimum_when_the_ratio_rounds_up():
     assert run(data, settings)["H5"].status == "fail"
 
 
+@pytest.mark.parametrize("check, setting, limit, before, after", [
+    # The constructed company has net debt at exactly 40% of equity and interest covered exactly 5 times (SPEC §7).
+    ("H3", "max_net_debt_to_equity", 0.50, "fail", "pass"),
+    ("H6", "min_interest_cover", 6.0, "pass", "fail"),
+])
+def test_the_debt_limit_and_the_interest_minimum_come_from_the_settings(check, setting, limit, before, after):
+    assert run(company())[check].status == before
+    changed = run(company(), dict(SETTINGS, **{setting: limit}))[check]
+    assert changed.status == after
+    assert changed.threshold == pytest.approx(limit)
+
+
 @pytest.mark.parametrize("days,expected", [
     (349, "insufficient_data"), (350, "pass"), (379, "pass"),
     (380, "pass"), (381, "insufficient_data"),
