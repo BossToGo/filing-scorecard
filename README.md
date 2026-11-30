@@ -16,7 +16,8 @@ does not pass the checks is shown as "not assessed" with the reason, never as ze
 
 - **Python 3.11 to 3.14** (3.14 or 3.11 recommended: the tests run on those two; newer versions are not tested). If
   you don't have it, install it from https://www.python.org/downloads/ and open a new terminal afterwards. On a
-  Mac, the `python3` that comes with macOS is usually too old (3.9).
+  Mac, the `python3` that comes with macOS is too old (3.9); if you installed Python or Anaconda, `python3` may
+  already be a newer one. Check the version it prints.
 - **Git:** on Windows, from https://git-scm.com/downloads. On a Mac, the first `git` command offers to install
   Apple's command-line developer tools: accept, wait for the installation, and run the command again.
 
@@ -46,6 +47,8 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 cp .env.example .env
 ```
+
+If pip ends with "A new release of pip is available", you can ignore it: the install worked.
 
 **Python too old, but you have Anaconda?** Use Anaconda's Python by its full path in the `venv` line, for example
 `/opt/anaconda3/bin/python -m venv .venv` (Mac) or `& "$env:USERPROFILE\anaconda3\python.exe" -m venv .venv`
@@ -173,7 +176,7 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 
 ## How it was checked
 
-- **Automated tests** (pytest and Hypothesis): 1,648 pass on `main` (29 November). They run on every pull request on
+- **Automated tests** (pytest and Hypothesis): 1,673 pass on `main` (30 November). They run on every pull request on
   Linux and Windows with Python 3.11 and 3.14, with the network blocked. Run them with
   `.venv\Scripts\python -m pytest` (Windows) or `.venv/bin/python -m pytest` (Mac) from `app`.
 - **Expected values worked out by hand**, never taken from the app: each check's owner recalculated their rows of
