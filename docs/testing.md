@@ -72,7 +72,7 @@ All 4 caught: a percent read as a decimal, a blank cell turned into zero, a comp
 industry, and V4's market row with financial companies.
 
 **Summary:** 28 deliberate breaks in B's area, 28 caught, 1 test added. The independent read-only review of B's
-code by a member of another area (SPEC §15) is still to come.
+code by a member of another area (SPEC §15) followed: Flo's review, next section.
 
 ## Break-it round (S18), part B: Flo's read-only review and what was done
 
@@ -293,6 +293,8 @@ tests expect only what the rule itself says (a status, the years used, an error)
 figure's unit, so there was no such guard to remove. Units are fixed where the data enters: the resolver reads US
 dollar figures (SPEC §5.3.5) and the benchmark loader refuses a row whose unit is not `pure`. A later change there
 that handed over a wrong unit would not be noticed by C's code.
+
+**Note (1 December 2026, red-flag review, added by A for C):** this round ran on `main` f7b46c9, before #82 changed the valuation method (commit fe64db5). Three tests cited above were removed in fe64db5 and no longer exist: `test_terminal_growth_is_the_risk_free_rate_when_that_is_below_2_5_percent` (GT-b; long-run growth is now the risk-free rate itself, tested by `test_long_run_growth_is_the_risk_free_rate`), `test_e19_no_free_cash_flow_over_three_years_means_not_applicable` (FIT-a and FIT-b; the case is now `test_no_free_cash_flow_in_the_last_twelve_months_means_not_applicable`) and `test_a_free_cash_flow_of_exactly_zero_in_fy0_is_not_called_negative` (GE-fy0-note). The full round was not repeated on the new engine; only the findings of Greg's review were planted again (next section; README, Limitations).
 
 ## Break-it round (S18), part C: Greg's read-only review and what was done
 

@@ -29,6 +29,7 @@ CSS = """
 @page { size: A4; margin: 2.5cm; }
 body { font-family: Calibri, Carlito, sans-serif; font-size: 11pt; line-height: 1.25; color: #000; }
 p, li { margin: 0 0 6pt 0; }
+p, li { overflow-wrap: break-word; }
 ul, ol { margin: 0 0 6pt 0; padding-left: 1.4em; }
 h1 { font-size: 20pt; margin: 0 0 12pt 0; }
 h2 { font-size: 15pt; margin: 14pt 0 6pt 0; break-after: avoid; }

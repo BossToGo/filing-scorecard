@@ -31,7 +31,7 @@ through the pull request that adds that folder.
 4. They open a check to see the rule in plain words, the formula, the input figures with fiscal years and the
    link to the filing. Nothing is corrected by hand: a figure that cannot be read is "not assessed" (§1).
 5. They read the valuation detail: the estimate per share against the price and how it was built (and, when the
-   growth limit applies, a factual growth note). They can check the sources page and download the Excel file. The share price is the only input
+   growth limit applies, a factual growth note). They can check the sources page. The share price is the only input
    (§1, §8.7).
 
 ## Screens and visuals
@@ -52,7 +52,7 @@ advice: never "buy", "sell" or "undervalued" (§3).
 | Valuation detail (tier 2, on the main page) | Show how the fair value was built | Fair value per share against the share price (USD) | Tables: cost of equity build-up (%), 10-year free cash flow forecast (USD m), actual revenue growth (%); the growth note when the growth limit applies | Nothing to type: the share price in the input bar is the only input | No share price: the whole area shows "insufficient data, enter a share price". Model does not fit (§8.6): no fair value, the reason in plain words |
 | Strengths and points to watch (tier 3, next to the score chart) | Say in plain words what the numbers mean | Up to five strengths and five points to watch, important ones first | List of short statements with the company's numbers, each linked to its check or figures (§9) | Open the check behind a statement | Inputs missing: the statement is not shown (never guessed) |
 | Sources page | Trace every number | One row per figure | Table: metric, value, unit, period, kind, tag, form, accession, filed, retrieved, note | Filter by kind; follow the link to the filing | Missing figures listed with the reason and the checks they block |
-| Export (tier 2) | Take the work away | Download button | Excel file, two sheets: scorecard; figures and sources | Download | Disabled until a company is loaded |
+| Export (tier 2; not built in this version, see `docs/plan.md` S13) | Take the work away | Download button | Excel file, two sheets: scorecard; figures and sources | Download | Disabled until a company is loaded |
 
 Agreed visuals:
 
@@ -102,7 +102,7 @@ v0.2 is released before the feature freeze.
 | F5 | Offline demo mode on saved data for five companies | 1 | Reliable demo; no network needed |
 | F6 | Benchmarks for the industry groups of the five demo companies and for the whole US market; P4, P5, D2 switch on (§4, §9.1) | 2 | Company compared with its industry |
 | F7 | Valuation: 6 checks, equity-method DCF (operating cash flow − capex of the last twelve months from the 10-Qs, cost of equity with Damodaran's implied premium) with growth limited to 30% and decaying over 10 years towards the risk-free rate (#71), "model does not fit" rules; V4 compares the P/E with the whole US market (§7, §8) | 2 | Is the price demanding? |
-| F8 | Excel export, two sheets: scorecard; figures and sources | 2, only if v0.2 is released before the freeze | Take the result away |
+| F8 | Excel export, two sheets: scorecard; figures and sources (not built in this version: tier 3 was not reached, `docs/plan.md` S13) | 2, only if v0.2 is released before the freeze | Take the result away |
 | F9 | Strengths and points to watch: plain-language statements from fixed rules (§9) | 3, only if v0.2 is released before the freeze | What the numbers mean, in words a retail customer understands |
 
 Cut list if time runs short, in this order (§2): strengths and points to watch → Excel export.
@@ -137,7 +137,7 @@ F1 to F3 are never cut.
 | Number the app shows | Formula | Units | Source of inputs |
 |---|---|---|---|
 | The 24 checks P1–V6 | §7, one rule each, thresholds in `settings.yaml` | Ratios stored as decimals, shown as %; amounts stored in USD, shown in USD m | Resolved SEC figures (§5, §6), benchmarks, typed price |
-| Cost of equity | §8.1: risk-free + industry beta re-levered with the company's debt (limits 0.8–2.0) × 5.0% premium | % | FRED or setting, benchmarks, SEC figures, price |
+| Cost of equity | §8.1: risk-free + industry beta re-levered with the company's debt (limits 0.8–2.0) × equity risk premium (4.41%, Damodaran, 1 November 2026) | % | FRED or setting, benchmarks, SEC figures, price |
 | Fair value per share | §8.2–8.3 (equity method): starting free cash flow = operating cash flow − capex of the last twelve months (to the latest 10-Q; a sentence when it differs by more than 25% from the three-year average); 10-year forecast with starting growth = past revenue growth FY-4 to FY0 limited to −10%..+30%, its gap to terminal growth (the risk-free rate) halving every 2 years; cost of equity with Damodaran's implied premium (4.41%, 1 November 2026); terminal value; − minority interests on the latest balance sheet; ÷ latest shares (#71, #82). Not shown when the model does not fit (§8.6) | USD per share | SEC figures from the 10-K and the latest 10-Q (operating cash flow, capex, revenue, minority interests, shares), cost of equity |
 | Strengths and points to watch | §9: 15 statements (G1–G7, W1–W8) from the checks, threshold in `settings.yaml` | Statements with the company's numbers | Check results, SEC figures |
 | Area scores | Number of passes, always with the number assessed | "x passed of y assessed" | Check results |
