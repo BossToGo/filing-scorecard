@@ -202,6 +202,10 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 - **Dated data:** the demo snapshot, the benchmarks and the fallback rate are not refreshed automatically.
 - **Amazon gets no estimate:** its free cash flow over the last twelve months is negative.
 - **Quarterly reports are not audited:** the last twelve months and the latest balance sheet come from them.
+- **Two share counts:** the price-ratio checks (V3 to V5) and the dividend yield (D2) use the share count on the
+  cover of the last annual report; the estimate uses the latest one, from the last quarterly report. For Coca-Cola
+  they barely differ (4,300.7 million against 4,301.9 million), but after a share split these checks would be off
+  until the next annual report.
 - **Break-it on the new valuation formulas:** only the earlier review's findings were planted again, each with a new
   test; the full round was not repeated.
 
