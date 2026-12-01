@@ -39,25 +39,6 @@ Customers can expand each check to access the underlying calculation rule, finan
 
 The valuation is based on a discounted cash flow approach using free cash flow over the last twelve months, projected over a ten-year period and discounted at the cost of equity. The methodology combines company financial data with publicly available market and industry inputs, including Damodaran's datasets.
 
-The Sources tab provides a detailed record of the underlying data, including SEC tags, filing references and the distinction between reported figures, derived figures and assumptions.
-
-### Honest about its limits
-
-Filing Scorecard is designed to communicate its limitations clearly rather than produce potentially misleading results.
-
-- **Unsupported companies:** Banks, insurers and real estate investment trusts are excluded because they require different financial assessment methodologies.
-- **Missing information:** Unavailable financial figures are explicitly identified rather than automatically replaced with zero.
-- **Non-dividend-paying companies:** Companies that pay no dividend, such as Amazon, fail only the check "pays a dividend"; the other five dividend checks show "does not apply" rather than failed.
-- **Missing share price:** Price-dependent checks are not assessed until a share price is provided.
-- **Coverage limitations:** Companies outside the five demonstration stocks carry a warning indicating that their data has not been fully verified.
-- **Technical availability:** An offline demonstration mode enables the five demonstration companies to be analysed using saved SEC data.
-
-### Reliability and banking integration
-
 The application uses no artificial intelligence when it runs and no analyst forecasts: its results come from deterministic financial rules.
 
-Its reliability is supported by more than 1,600 automated tests and the manual reconciliation of 30 key financial figures against the five demonstration companies' official annual reports. The valuation methodology has also been independently cross-checked using a separate Excel model.
-
-Filing Scorecard is designed as an add-on to a bank's existing investment platform. In a banking environment, the manually entered share price would be replaced by the bank's own market quote, allowing customers to access the scorecard directly alongside the order screen.
-
-By combining accessibility, financial transparency and a consistent analytical framework, Filing Scorecard aims to improve the retail investment experience while supporting more informed and independent investment decisions.
+The Sources tab provides a detailed record of the underlying data, including SEC tags, filing references and the distinction between reported figures, derived figures and assumptions.
