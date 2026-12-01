@@ -294,7 +294,7 @@ AMF (2025a, 22 July). *L'activité des investisseurs particuliers actifs sur les
 
 AMF (2025b, 17 December). *Baromètre AMF 2025 : en quête d'autonomie, les Français sont nombreux à recourir à l'intelligence artificielle au moment d'investir*, press release. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/barometre-amf-2025-en-quete-dautonomie-les-francais-sont-nombreux-recourir-lintelligence (accessed 24 November 2026).
 
-AMF (2026, 27 March). *The stock market attracted a record number of retail investors in 2025*, press release on The Active Retail Investor Dashboard No. 21. Autorité des marchés financiers. https://www.amf-france.org/sites/institutionnel/files/pdf/78501/en/The_stock_market_attracted_a_record_number_of_retail_investors_in_2025.pdf
+AMF (2026, 27 March). *The stock market attracted a record number of retail investors in 2025*, press release on The Active Retail Investor Dashboard No. 21. Autorité des marchés financiers. https://www.amf-france.org/sites/institutionnel/files/pdf/78501/en/The_stock_market_attracted_a_record_number_of_retail_investors_in_2025.pdf (accessed 1 December 2026)
 
 AnalytixInsight (2022, 1 March). *Morningstar research and market data for InvestoPro, Gemina platform now utilized by two European banks*. https://www.analytixinsight.com/news/morningstar-research-and-market-data-for-investopro-gemina-platform-now-utilized-by-two-european-banks (accessed 27 November 2026).
 
@@ -312,7 +312,7 @@ Damodaran, A. (2026b, January). *Industry datasets, January 2026 edition* (betas
 
 Damodaran, A. (2026c, November). *Implied equity risk premium, 1 November 2026*. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm, calculation at https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx (accessed 27 November 2026).
 
-ECB (2025, 19 December). *Significance Assessment: 2025 at a glance – moving to 2026*. European Central Bank, Banking Supervision. https://www.bankingsupervision.europa.eu/press/other-publications/publications/significance-assessment/pdf/ssm.sar2025.en.pdf
+ECB (2025, 19 December). *Significance Assessment: 2025 at a glance – moving to 2026*. European Central Bank, Banking Supervision. https://www.bankingsupervision.europa.eu/press/other-publications/publications/significance-assessment/pdf/ssm.sar2025.en.pdf (accessed 1 December 2026)
 
 ESMA (2023, July 11). *Supervisory briefing on understanding the definition of advice under MiFID II* (ESMA35-43-3861). European Securities and Markets Authority. https://www.esma.europa.eu/sites/default/files/2023-07/ESMA35-43-3861_Supervisory_briefing_on_understanding_the_definition_of_advice_under_MiFID_II.pdf
 
@@ -326,7 +326,7 @@ Federal Reserve Bank of St. Louis (n.d.). *FRED terms of use*. https://fred.stlo
 
 Filing Scorecard team (2026a). *Project repository: specification, tests and reconciliation records*. https://github.com/BossToGo/filing-scorecard
 
-Filing Scorecard team (2026b). *Project specification*, version 2.4.2. https://github.com/BossToGo/filing-scorecard/blob/main/SPEC.md
+Filing Scorecard team (2026b). *Project specification*, version 2.7 (29 November 2026). https://github.com/BossToGo/filing-scorecard/blob/main/SPEC.md
 
 FINRA Investor Education Foundation and CFA Institute (2023, May). *Gen Z and Investing: Social Media, Crypto, FOMO, and Family*. https://rpc.cfainstitute.org/research/reports/2023/gen-z-investing ; press release: https://finra.org/media-center/newsreleases/2023/finra-foundation-cfa-institute-research-focuses-gen-z-investors (accessed 22 November 2026) (cited as FINRA Foundation and CFA Institute, 2023).
 

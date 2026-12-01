@@ -57,11 +57,11 @@ AMF (2025a, 22 July). *L'activité des investisseurs particuliers actifs sur les
 
 AMF (2025b, 17 December). *Baromètre AMF 2025 : en quête d'autonomie, les Français sont nombreux à recourir à l'intelligence artificielle au moment d'investir*, press release. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/barometre-amf-2025-en-quete-dautonomie-les-francais-sont-nombreux-recourir-lintelligence (accessed 24 November 2026).
 
-AMF (2026, 27 March). *The stock market attracted a record number of retail investors in 2025*, press release on The Active Retail Investor Dashboard No. 21. Autorité des marchés financiers. https://www.amf-france.org/sites/institutionnel/files/pdf/78501/en/The_stock_market_attracted_a_record_number_of_retail_investors_in_2025.pdf
+AMF (2026, 27 March). *The stock market attracted a record number of retail investors in 2025*, press release on The Active Retail Investor Dashboard No. 21. Autorité des marchés financiers. https://www.amf-france.org/sites/institutionnel/files/pdf/78501/en/The_stock_market_attracted_a_record_number_of_retail_investors_in_2025.pdf (accessed 1 December 2026)
 
 AnalytixInsight (2022, 1 March). *Morningstar research and market data for InvestoPro, Gemina platform now utilized by two European banks*. https://www.analytixinsight.com/news/morningstar-research-and-market-data-for-investopro-gemina-platform-now-utilized-by-two-european-banks (accessed 27 November 2026).
 
-ECB (2025, 19 December). *Significance Assessment: 2025 at a glance – moving to 2026*. European Central Bank, Banking Supervision. https://www.bankingsupervision.europa.eu/press/other-publications/publications/significance-assessment/pdf/ssm.sar2025.en.pdf
+ECB (2025, 19 December). *Significance Assessment: 2025 at a glance – moving to 2026*. European Central Bank, Banking Supervision. https://www.bankingsupervision.europa.eu/press/other-publications/publications/significance-assessment/pdf/ssm.sar2025.en.pdf (accessed 1 December 2026)
 
 Morningstar (2022, 16 June). *Morningstar Investor connects individual investors' portfolio management to Morningstar research*, press release. https://newsroom.morningstar.com/news/news-details/2022/Morningstar-Investor-Connects-Individual-Investors-Portfolio-Management-to-Morningstar-Research/default.aspx (accessed 27 November 2026).
 
