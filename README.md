@@ -13,6 +13,9 @@ every number comes from tested Python code. The scores are not a rating of the s
 or fails the data-quality rules, the checks that need it say "not assessed" with the reason: a figure is never set to
 zero and never guessed.
 
+**Hand-in documents:** the [business plan (PDF)](docs/business-plan/business-plan.pdf) and the
+[slides (PDF)](docs/slides/filing-scorecard.pdf).
+
 ![Filing Scorecard: Coca-Cola in demo mode at a typed share price of USD 97.59](docs/images/scorecard-coca-cola.png)
 
 *Coca-Cola in demo mode, share price USD 97.59 typed in (release v0.2.1).*
@@ -224,8 +227,10 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 
 ## AI use
 
-The team built the app with AI coding assistants (Claude Code; Codex and Claude Code for member B). We wrote the specification
-first, planned each slice, wrote the tests first and had reviewer agents check the work. The app itself contains no
+The team built the app with AI coding assistants: Claude Code, used by all five members, and OpenAI Codex, also used
+by Greg (B) and Igor (A). For the texts, Emma (E) used Claude in the chat app to correct, translate and propose
+wording; Flo (C) used ChatGPT to find sources, re-check the benchmark workbooks and word review comments, and Simon
+(D) used it for his business-plan section. We wrote the specification first, planned each slice, wrote the tests first and had reviewer agents check the work. The app itself contains no
 AI. One mistake that was caught: the assistant's first debt rule counted a missing current portion of debt as zero
 (McDonald's FY2023: USD 37,501 m instead of 39,345 m). A reviewer agent found it, and the rule was rewritten and
 tested against McDonald's balance sheets. All entries are in [`AI-USAGE.md`](AI-USAGE.md).
