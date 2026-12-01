@@ -5,8 +5,9 @@
 
 Page settings (decided by Emma on 29 November 2026): A4, 2.5 cm margins, Calibri 11 pt for all text (tables
 included), line spacing 1.25, 6 pt after paragraphs; the references and the annex each start on a new page.
-Screenshots (30 November 2026): Figure 1 at 80% of the text width, Figure 2 at 65%, Figure 3 at full width, each
-on the same page as its caption.
+Screenshots (30 November 2026): Figure 1 at 60% of the text width, Figure 2 at 60%, Figure 3 at 75%, each on the
+same page as its caption. Tables may continue on the next page, never inside a row, with their header row repeated,
+so no page is left half empty (Igor's proposal on 30 November, for Emma).
 Markdown is turned into HTML with the `markdown` package (requirements-pdf.txt), then Edge or Chrome prints it
 headless. The output is business-plan.pdf next to this file, or the path given with --out.
 """
@@ -33,14 +34,16 @@ h1 { font-size: 20pt; margin: 0 0 12pt 0; }
 h2 { font-size: 15pt; margin: 14pt 0 6pt 0; break-after: avoid; }
 h3 { font-size: 12pt; margin: 10pt 0 4pt 0; break-after: avoid; }
 h2.newpage { break-before: page; }
-table { border-collapse: collapse; width: 100%; margin: 0 0 8pt 0; font-size: 11pt; break-inside: avoid; }
-table.long { break-inside: auto; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 8pt 0; font-size: 11pt; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
 th, td { border: 0.5pt solid #888; padding: 3pt 5pt; vertical-align: top; text-align: left; }
 blockquote { margin: 0 0 6pt 1.2em; }
 .figure { break-inside: avoid; }
 img { max-width: 100%; display: block; margin: 0 auto; }
-img[src$="D1-valuation-ko.png"] { max-width: 80%; }
-img[src$="D2-radar-ko.png"] { max-width: 65%; }
+img[src$="D1-valuation-ko.png"] { max-width: 60%; }
+img[src$="D2-radar-ko.png"] { max-width: 60%; }
+img[src$="D3-open-check-sources.png"] { max-width: 75%; }
 """
 
 BROWSERS = [
@@ -56,9 +59,6 @@ def html_page(text: str) -> str:
     body = markdown.markdown(text, extensions=["tables", "sane_lists"])
     body = body.replace("<h2>References</h2>", '<h2 class="newpage">References</h2>', 1)
     body = re.sub(r"<h2>Annex:", '<h2 class="newpage">Annex:', body, count=1)
-    # Tables stay on one page, except the annex's evidence table, which is longer than a page
-    plan, annex_mark, annex = body.partition('<h2 class="newpage">Annex:')
-    body = plan + annex_mark + annex.replace("<table>", '<table class="long">')
     # An image and its "Figure n." caption stay on the same page
     body = re.sub(r"(<p><img [^>]*></p>\s*<p><em>Figure \d+\..*?</p>)", r'<div class="figure">\1</div>', body,
                   flags=re.DOTALL)

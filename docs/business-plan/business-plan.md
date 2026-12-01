@@ -170,6 +170,10 @@ The tool also has limits. It does not replace investment advice and does not ada
 
 For the bank, the main question is whether customers can trust the figures and understand their limits, which we address through traceable sources, checks on the calculations and warnings when information is incomplete or outdated.
 
+### Who it touches, and the regulator
+
+The scorecard touches the bank's retail customers, who use it; the bank, which pays for it and whose data, model-validation and compliance teams run it (see How the bank changes); the data providers (the SEC, Professor Damodaran, FRED and the US Treasury); and the market regulators, the AMF in France and ESMA in the European Union. The key regulatory line is between information and advice. Under MiFID II, investment advice is a personal recommendation (European Parliament and Council of the European Union, 2014, Article 4(1)(4)). A recommendation is personal when it is presented as suitable for the person, or is based on their circumstances, and recommends buying, selling or holding a particular financial instrument; it is not personal when it is issued exclusively to the public (European Commission, 2017, Article 9). The scorecard is designed as information: it shows every customer the same facts for the same company and price, uses no personal data and never says buy or sell. A recommendation sent through the internet can still be personal when it is addressed to a specific person (European Commission, 2017, Recital 14), so the bank's compliance team would confirm this before launch, using ESMA's supervisory briefing on the definition of advice (ESMA, 2023).
+
 ### What the app depends on
 
 The app uses five main inputs:
@@ -302,7 +306,13 @@ Damodaran, A. (2026b, January). *Industry datasets, January 2026 edition* (betas
 
 Damodaran, A. (2026c, November). *Implied equity risk premium, 1 November 2026*. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm, calculation at https://pages.stern.nyu.edu/~adamodar/pc/implprem/ERPNov26.xlsx (accessed 27 November 2026).
 
+ESMA (2023, July 11). *Supervisory briefing on understanding the definition of advice under MiFID II* (ESMA35-43-3861). European Securities and Markets Authority. https://www.esma.europa.eu/sites/default/files/2023-07/ESMA35-43-3861_Supervisory_briefing_on_understanding_the_definition_of_advice_under_MiFID_II.pdf
+
+European Commission (2017). *Commission Delegated Regulation (EU) 2017/565 supplementing Directive 2014/65/EU*, Article 9 and Recital 14. https://eur-lex.europa.eu/eli/reg_del/2017/565/oj
+
 European Commission (2023, 18 July). "Eurobarometer survey reveals low levels of financial literacy across the EU", press release. https://finance.ec.europa.eu/news/eurobarometer-survey-reveals-low-levels-financial-literacy-across-eu-2023-07-18_en (accessed 21 November 2026).
+
+European Parliament and Council of the European Union (2014). *Directive 2014/65/EU on markets in financial instruments (MiFID II)*, Article 4(1)(4). https://eur-lex.europa.eu/eli/dir/2014/65/oj
 
 Federal Reserve Bank of St. Louis (n.d.). *FRED terms of use*. https://fred.stlouisfed.org/legal/terms/ (accessed 24 November 2026; cited as FRED, n.d.)
 
@@ -366,7 +376,7 @@ Every figure in the "Problem and evidence" section comes from this table. All it
 3. Many people lack the financial knowledge to read accounts themselves (4).
 4. The bank remains the main channel through which investors place orders (7), and advisers are an important source of information for French adults (5) and investors (6). The bank is therefore well placed to offer a plain, sourced reading of the accounts next to its order screen, without giving advice.
 
-Do not write that investors "trust" the bank most: none of these sources measures trust.
+None of these sources measures whether investors trust their bank more than other sources, so the plan does not claim it.
 
 ### Limits to state honestly
 
@@ -374,7 +384,7 @@ Do not write that investors "trust" the bank most: none of these sources measure
 - Source 2's figure is taken from the NBER Digest summary.
 - Source 3c is about documents on investment products, not annual reports.
 - Source 5 is a press release, not the full Baromètre. Its figures describe French adults, not investors only, and it does not say whether the shares are of everyone surveyed or of those who invest.
-- Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits a European bank offering US stocks; say so in the text.
+- Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits our case: a European bank offering its customers US stocks.
 
 ### Market figures (from "Users, market and alternatives")
 

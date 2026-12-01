@@ -2,6 +2,10 @@
 
 For the bank, the main question is whether customers can trust the figures and understand their limits, which we address through traceable sources, checks on the calculations and warnings when information is incomplete or outdated.
 
+### Who it touches, and the regulator
+
+The scorecard touches the bank's retail customers, who use it; the bank, which pays for it and whose data, model-validation and compliance teams run it (see How the bank changes); the data providers (the SEC, Professor Damodaran, FRED and the US Treasury); and the market regulators, the AMF in France and ESMA in the European Union. The key regulatory line is between information and advice. Under MiFID II, investment advice is a personal recommendation (European Parliament and Council of the European Union, 2014, Article 4(1)(4)). A recommendation is personal when it is presented as suitable for the person, or is based on their circumstances, and recommends buying, selling or holding a particular financial instrument; it is not personal when it is issued exclusively to the public (European Commission, 2017, Article 9). The scorecard is designed as information: it shows every customer the same facts for the same company and price, uses no personal data and never says buy or sell. A recommendation sent through the internet can still be personal when it is addressed to a specific person (European Commission, 2017, Recital 14), so the bank's compliance team would confirm this before launch, using ESMA's supervisory briefing on the definition of advice (ESMA, 2023).
+
 ### What the app depends on
 
 The app uses five main inputs:
@@ -47,6 +51,12 @@ The demonstration covers five large US companies, testing has focused on large U
 The scorecard helps customers understand reported information. It does not remove investment risk or provide investment advice.
 
 ### References
+
+ESMA (2023, July 11). *Supervisory briefing on understanding the definition of advice under MiFID II* (ESMA35-43-3861). European Securities and Markets Authority. https://www.esma.europa.eu/sites/default/files/2023-07/ESMA35-43-3861_Supervisory_briefing_on_understanding_the_definition_of_advice_under_MiFID_II.pdf
+
+European Commission (2017). *Commission Delegated Regulation (EU) 2017/565 supplementing Directive 2014/65/EU*, Article 9 and Recital 14. https://eur-lex.europa.eu/eli/reg_del/2017/565/oj
+
+European Parliament and Council of the European Union (2014). *Directive 2014/65/EU on markets in financial instruments (MiFID II)*, Article 4(1)(4). https://eur-lex.europa.eu/eli/dir/2014/65/oj
 
 Damodaran, A. (2026b, January). *Industry datasets, January 2026 edition* (betas, margins, return on equity, P/E, P/B, dividend yields). https://pages.stern.nyu.edu/~adamodar/pc/datasets/ (accessed 22 November 2026).
 
