@@ -745,3 +745,31 @@ where a push would dismiss its approval). No app code changed. Expected results 
 
 The independent read-only review of A's code by a member of another area (SPEC §15): Simon (D) reviewed and approved
 #75 on 27 November.
+
+# Part D verification
+
+## Break-it round (S18), part D: deliberate breaks
+
+D's only formula is the area score in `app/src/scores.py` (SPEC §3, §7): `area_score` (passed and assessed),
+`not_assessed` (how many checks have insufficient data, and whether all of them say "not assessed yet") and
+`dividend_note` (the "no dividend paid" pattern). Igor's request on #47 (30 November): four or five breaks, each
+checked against `test_scores.py` and `test_scorecard_summary.py`. Run on 1 December on `main` c4e1130 (#101), one
+line changed at a time; after each break `app/tests/unit/test_scores.py` and `app/tests/unit/test_scorecard_summary.py`
+were run (30 tests), then `git checkout -- src/scores.py` and `git diff --exit-code src/scores.py` confirmed the
+source was restored. A break counts as caught when at least one test fails.
+
+| Break | Function | What was broken (exact line) | Caught by (failing tests) |
+|---|---|---|---|
+| D-1 | `area_score` | "not assessed" counted as assessed and failed: `ASSESSED = ("pass", "fail", "insufficient_data")` | 10: `test_synthetic_company_past_performance_4_passed_of_4_assessed`, `test_an_area_with_nothing_assessed_is_0_passed_of_0_assessed[insufficient_data]`, `test_an_area_with_nothing_assessed_reads_not_assessed_and_stays_off_the_radar` and 7 more |
+| D-2 | `area_score` | assessed typed in as 6 instead of counted: `assessed=6,` | 15: `test_no_dividend_paid_is_0_passed_of_1_assessed`, `test_an_area_with_nothing_assessed_is_0_passed_of_0_assessed[not_applicable]`, `test_coca_cola_counts_per_area_equal_a_count_of_its_check_results` and 12 more |
+| D-3 | `area_score` | "does not apply" counted as passed: `passed=sum(r.status in ("pass", "not_applicable") for r in results),` | 5: `test_no_dividend_paid_is_0_passed_of_1_assessed`, `test_amazon_through_the_real_dividend_module_reads_no_dividend_paid`, `test_no_dividend_counts_one_assessed_check_and_five_that_do_not_apply` and 2 more |
+| D-4 | `area_score` | off by one in the passed count: `passed=sum(r.status == "pass" for r in results) + 1,` | 16: `test_synthetic_company_financial_health_4_passed_of_6_assessed`, `test_the_synthetic_company_matches_the_signed_off_tier_1_scores`, `test_one_count_format_everywhere` and 13 more |
+| D-5 | `not_assessed` | "yet" always false: `return NotAssessed(count=len(waiting), yet=False)` | 1: `test_yet_when_every_not_assessed_check_says_a_later_version_brings_its_input` |
+| D-6 | `dividend_note` | the no-dividend pattern with D1 passed: `_NO_DIVIDEND = {"D1": "pass", ...}` | 4: `test_no_dividend_note_comes_from_the_dividend_module`, `test_amazon_through_the_real_dividend_module_reads_no_dividend_paid`, `test_an_area_with_a_check_that_does_not_apply_stays_off_the_radar` and 1 more |
+
+D-2 is Igor's "divide by 6 instead of by the checks assessed": `area_score` divides nothing, it returns the two
+counts ("N passed of M assessed", SPEC §3), so the break types the denominator in as 6. D-6 is a sixth break, added
+so that every function of `scores.py` is broken at least once. D-5 is caught by one test only, which tests that case
+directly.
+
+**Summary:** 6 deliberate breaks in D's area, 6 caught, no test added, no app code changed.
