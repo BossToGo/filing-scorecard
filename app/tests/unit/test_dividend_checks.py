@@ -572,3 +572,24 @@ def test_igor_1_a_yield_that_is_not_a_tie_never_prints_like_the_market_yield():
     text = d2(30 * (1 + 5e-9)).explanation
     shown, market = re.search(r"Dividend yield (\S+) .* against (\S+) for", text).groups()
     assert shown != market, text
+
+
+# S18, Greg's read-only review (PR #69): some companies' share count is derived (the diluted average, SPEC §6)
+
+
+def test_s18_d2_is_assessed_with_a_derived_share_count():
+    market_yield = Fact("dividend_yield", 0.015, "pure", None, date(2025, 12, 31), "assumption", None, None, None,
+                        None, None, "market dividend yield (test)")
+
+    def d2(kind: str):
+        source = ("test:shares", "TEST", "test-company") if kind == "reported" else (None, None, None)
+        count = Fact("shares", 100 * MILLION, "shares", None, date(2025, 12, 31), kind, *source, None, None,
+                     "share count (test company)")
+        data = company(PAYER).with_fact(count)
+        found = dividend_checks(data, SETTINGS, share_price=10.0, market_dividend_yield=market_yield)
+        return {r.check_id: r for r in found}["D2"]
+
+    derived, reported = d2("derived"), d2("reported")
+    assert derived.status != "insufficient_data"
+    assert (derived.status, derived.value) == (reported.status, reported.value)
+    assert "100,000,000 shares" in derived.explanation

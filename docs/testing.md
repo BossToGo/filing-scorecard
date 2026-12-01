@@ -294,7 +294,28 @@ figure's unit, so there was no such guard to remove. Units are fixed where the d
 dollar figures (SPEC §5.3.5) and the benchmark loader refuses a row whose unit is not `pure`. A later change there
 that handed over a wrong unit would not be noticed by C's code.
 
-The independent read-only review of C's code by a member of another area (SPEC §15) is still to come.
+## Break-it round (S18), part C: Greg's read-only review and what was done
+
+Greg (B) reviewed `dividend.py`, `valuation.py` and `equity_method.py` read-only and posted the result on
+[#69](https://github.com/BossToGo/filing-scorecard/pull/69) (28 November): no wrong result found by hand, 25 further
+breaks, 12 caught by no test. On 29 November, after #82, the open ones were planted again one at a time; each now fails
+the test named below, and the code was restored after each. Tests only, no app code changed. Expected results are the
+rule itself or the setting changed in the test.
+
+| Greg's row | Break | Now |
+|---|---|---|
+| 1 | `tax_rate` typed into the engine | fails `test_s18_the_tax_rate_comes_from_the_settings` |
+| 1 | `beta_min` typed into the engine | fails `test_s18_the_beta_limits_come_from_the_settings[beta_min-1.5]` |
+| 1 | `beta_max` typed into the engine | fails `test_s18_the_beta_limits_come_from_the_settings[beta_max-0.85]` |
+| 2 | `growth_half_life_years` typed in | fails `test_s18_the_growth_half_life_comes_from_the_settings` |
+| 2 | `forecast_years` typed in | fails `test_s18_the_number_of_forecast_years_comes_from_the_settings` |
+| 3 | `fcf_base_years` typed in | fails `test_s18_the_years_of_the_comparison_average_come_from_the_settings` |
+| 4 | `growth_floor` typed in | fails `test_s18_the_growth_floor_comes_from_the_settings` |
+| 5 | V6's estimate uses 30% instead of `growth_cap` | fails `test_s18_the_estimate_at_the_cap_uses_the_cap_from_the_settings` |
+| 8 | V1's gap printed with its sign | fails `test_s18_v1_says_how_far_below_without_a_sign` |
+| 9 | D2 refuses a derived share count | fails `test_s18_d2_is_assessed_with_a_derived_share_count` |
+| 6 | `equity_risk_premium` typed in as 5% | no new test: since #82 the premium is 4.41% and 18 existing tests fail |
+| 7 | `terminal_growth_cap` typed in | **dismissed:** #82 removed the setting, so there is nothing left to type in |
 
 # Part A verification
 
