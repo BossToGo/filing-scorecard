@@ -48,6 +48,8 @@ The app uses no AI internally and no analyst forecasts. Its calculations are rep
 
 The demonstration covers five large US companies, testing has focused on large US companies, and coverage is limited to US filers. Banks, insurers and REITs are outside scope. In this version, industry averages exist only for the industries of the five demonstration companies, so other tickers show “not assessed” for the industry comparisons. Annual reports may miss recent developments, while industry tables can become dated between yearly updates.
 
+**Assumptions.** All amounts are in US dollars, as the companies report them, and are shown in USD millions; companies that report in another currency are not supported. FY0 is the latest fiscal year in the latest annual report (10-K), and the checks compare FY-4 to FY0; a fiscal year lasts 350 to 380 days, so 53-week years count. The estimate starts from the free cash flow of the last twelve months, up to the latest quarterly report (10-Q). This version does not show strengths and points to watch and has no Excel export. Every assumption is set, with its reason, in the app's settings file and listed in the README.
+
 The scorecard helps customers understand reported information. It does not remove investment risk or provide investment advice.
 
 ### References

@@ -24,15 +24,14 @@ it, and whether a bank will pay for this particular feature is untested (see Bus
 highest level since 2020, and 834,000 bought or sold EU-listed shares (AMF, 2025a); most active investors place
 their orders through a traditional bank; and 34% of adults say they are interested in investing in shares, the
 highest since the survey began in 2017 (AMF, 2025b). How many of these investors buy US shares is not known from
-these sources. The figures are listed in the annex.
+these sources. The figures are listed in the annex. For the whole of 2025, just over 1.9 million French people bought or sold shares at least once, up 21% on 2024; 780,000 new investors bought for the first time (516,000 in 2024 and 329,000 in 2023); and retail investors made 56 million equity transactions, against 41 million in 2024 (AMF, 2026).
 
 **Market size.** These figures count investors, but the buyer is a bank, so the market is counted in banks:
 
 > Revenue potential = number of banks with an online share-order service × annual licence per bank (€24,000,
 > see Business model).
 
-We have not yet counted the European retail banks that offer online share orders, so this plan gives no market
-total.
+For scale, the ECB directly supervises 112 significant banking groups from 1 January 2026, and 2,139 less significant institutions remain after its 2025 assessment (ECB, 2025); the two counts are on different bases (groups and single institutions), so they are not added. We have not yet counted the European retail banks that offer online share orders, so this plan gives no market total.
 
 ### Alternatives today and how we differ
 
@@ -58,7 +57,11 @@ AMF (2025a, 22 July). *L'activité des investisseurs particuliers actifs sur les
 
 AMF (2025b, 17 December). *Baromètre AMF 2025 : en quête d'autonomie, les Français sont nombreux à recourir à l'intelligence artificielle au moment d'investir*, press release. Autorité des marchés financiers. https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/barometre-amf-2025-en-quete-dautonomie-les-francais-sont-nombreux-recourir-lintelligence (accessed 24 November 2026).
 
+AMF (2026, 27 March). *The stock market attracted a record number of retail investors in 2025*, press release on The Active Retail Investor Dashboard No. 21. Autorité des marchés financiers. https://www.amf-france.org/sites/institutionnel/files/pdf/78501/en/The_stock_market_attracted_a_record_number_of_retail_investors_in_2025.pdf
+
 AnalytixInsight (2022, 1 March). *Morningstar research and market data for InvestoPro, Gemina platform now utilized by two European banks*. https://www.analytixinsight.com/news/morningstar-research-and-market-data-for-investopro-gemina-platform-now-utilized-by-two-european-banks (accessed 27 November 2026).
+
+ECB (2025, 19 December). *Significance Assessment: 2025 at a glance – moving to 2026*. European Central Bank, Banking Supervision. https://www.bankingsupervision.europa.eu/press/other-publications/publications/significance-assessment/pdf/ssm.sar2025.en.pdf
 
 Morningstar (2022, 16 June). *Morningstar Investor connects individual investors' portfolio management to Morningstar research*, press release. https://newsroom.morningstar.com/news/news-details/2022/Morningstar-Investor-Connects-Individual-Investors-Portfolio-Management-to-Morningstar-Research/default.aspx (accessed 27 November 2026).
 

@@ -34,8 +34,10 @@ affected.
 
 **3. Which risk-free rate do you use, and why don't you store it?**
 The average of the 10-year US Treasury yield over the last five years, from FRED (the St. Louis Fed's database, series
-DGS10), downloaded when the app needs it. An average because the estimate is sensitive to the rate: on our test
-company, 4.0% gives USD 20.13 a share and 5.07% gives USD 17.26, about 14% less. On 24 November the live download gave
+DGS10), downloaded when the app needs it. An average, so the estimate does not move with one day's yield. Since
+#82 the rate enters twice, in the cost of equity and as the long-run growth rate, so the two effects largely offset:
+on our test company, 4.0% gives USD 33.02 a share and 5.07% gives USD 32.32, about 2% less (with the method before
+#82, the same change cut the estimate by about 14%). On 24 November the live download gave
 1,247 daily values with an average of 3.9297%, the same to every digit as a separate script on FRED's public file.
 FRED's terms forbid storing its data without written consent (Flo pointed this out), so the live average stays only in
 the running app's memory for the day. For the offline demo, without a key or when FRED cannot be reached, the app uses
