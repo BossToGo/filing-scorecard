@@ -217,13 +217,15 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 - **Automated tests** (pytest and Hypothesis): more than 1,600 pass on `main`. They run on every pull request on
   Linux and Windows with Python 3.11 and 3.14, with the network blocked. Run them with
   `.venv\Scripts\python -m pytest` (Windows) or `.venv/bin/python -m pytest` (Mac) from `app`.
-- **Expected values worked out by hand**, never taken from the app: each check's owner recalculated their rows of
-  the synthetic company of SPEC Appendix A (`docs/acceptance.md`).
-- **Hand reconciliation:** each member read six figures of one demo company from the printed 10-K. All 30 match the
-  app, from the same filing (`app/tests/reconciliation/`).
-- **Break-it rounds and reviews:** deliberate errors planted in the formulas, and a test added for each one that no
-  test caught (`docs/testing.md`). A teammate approves every pull request, and read-only reviewer agents
-  reviewed the larger slices.
+- **Expected values worked out by hand**, never taken from the app: the owners signed off their rows of the
+  synthetic company of SPEC Appendix A, each resting on a member's own hand working (for B's twelve rows, Greg's
+  own working for P4 and P5 and Simon's for the other ten, compared by Greg; `docs/acceptance.md`).
+- **Hand reconciliation:** each member confirmed six figures of one demo company on the printed 10-K (for
+  Coca-Cola and Apple the figures were first extracted with an AI assistant, then confirmed on the page). All 30
+  match the app, from the same filing (`app/tests/reconciliation/`).
+- **Break-it rounds and reviews:** deliberate errors planted in the formulas; for each one that no test caught, a
+  test was added or the reason written down (`docs/testing.md`). A teammate approves every pull request, and
+  read-only reviewer agents reviewed the larger slices.
 
 ## AI use
 
