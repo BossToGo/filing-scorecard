@@ -1,4 +1,4 @@
-# Sources for the problem and evidence section
+# Sources for the problem and evidence section, market figures and pilot costs
 
 Business plan, section "Problem and evidence". Every figure below was checked in the original document; pages accessed on 21 and 22 November 2026. Page numbers are the numbers printed on the page, not the PDF viewer's.
 
@@ -29,7 +29,7 @@ Every figure in the "Problem and evidence" section comes from this table. All it
 3. Many people lack the financial knowledge to read accounts themselves (4).
 4. The bank remains the main channel through which investors place orders (7), and advisers are an important source of information for French adults (5) and investors (6). The bank is therefore well placed to offer a plain, sourced reading of the accounts next to its order screen, without giving advice.
 
-Do not write that investors "trust" the bank most: none of these sources measures trust.
+None of these sources measures whether investors trust their bank more than other sources, so the plan does not claim it.
 
 ## Limits to state honestly
 
@@ -37,16 +37,30 @@ Do not write that investors "trust" the bank most: none of these sources measure
 - Source 2's figure is taken from the NBER Digest summary.
 - Source 3c is about documents on investment products, not annual reports.
 - Source 5 is a press release, not the full Baromètre. Its figures describe French adults, not investors only, and it does not say whether the shares are of everyone surveyed or of those who invest.
-- Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits a European bank offering US stocks; say so in the text.
+- Sources 4 to 7 describe European and French adults or investors, while the app analyses US companies. This fits our case: a European bank offering its customers US stocks.
+
+## Market figures (from "Users, market and alternatives")
+
+Example market: France.
+
+| Indicator | Figure | Source |
+|---|---|---|
+| French individuals who bought shares in Q2 2025 | 688,000 people, the highest level since 2020 | AMF (2025a) |
+| French individuals who bought or sold EU-listed shares in Q2 2025 | 834,000 people | AMF (2025a) |
+| French adults who say they are interested in investing in shares | 34% of 2,120 people surveyed (19 September–3 October 2025), the highest since the survey began in 2017 | AMF (2025b) |
+
+## Pilot cost table (from "Business model")
+
+| Work | How we estimated it | Supplier cost per pilot |
+|---|---|---:|
+| Connect and hand over the pilot | 4 days for the quote feed and order screen, 2 for branding, 4 for acceptance testing and handover | €6,000 once |
+| Verify and update the data | 1 day per company for its annual filing review, plus 7 days across the year for benchmark updates and discrepancies | €7,200/year |
+| Maintain the software and support the bank | An average of half a day per month for fixes and release tests, plus half a day a month for bank questions | €7,200/year |
+| Run a supplier test server | One OVHcloud VPS-1 from €3.81/month before VAT with a 12-month commitment paid upfront (€4.49/month without) × 12 months | From €46/year |
+| **Total identified costs** | **10 integration days, then 24 working days and one test server per year** | **About €20,450 in year one and €14,450 on renewal** |
+
+The server estimate uses the advertised entry price. The bank would budget its own hosting, security review and staff time separately. (OVHcloud France, 2026)
 
 ## References
 
-1. Loughran, T. and McDonald, B. (2017). "The Use of EDGAR Filings by Investors". *Journal of Behavioral Finance*, 18(2), 231–248. DOI: 10.1080/15427560.2017.1308945. Abstract only. https://ideas.repec.org/a/taf/hbhfxx/v18y2017i2p231-248.html (accessed 21 November 2026).
-2. Cohen, L., Malloy, C. and Nguyen, Q. (2020). "Lazy Prices". *Journal of Finance*, 75(3), 1371–1415. DOI: 10.1111/jofi.12885. Earlier version: NBER Working Paper No. 25084 (2018); the "more than six times longer" figure is from the NBER Digest summary, November 2018. https://www.nber.org/digest/nov18/are-investors-inattentive-sec-mandated-corporate-reports (accessed 21 November 2026).
-3. Lin, J. T., Bumcrot, C., Valdes, O., Mottola, G., Sarver, S., Ganem, R., Kieffer, C. and Walsh, G. (2025). *Investors in the United States: A Report of the National Financial Capability Study*, 4th edition, December 2025. FINRA Investor Education Foundation. https://www.finrafoundation.org/sites/finrafoundation/files/2025-11/NFCS_Investor_Survey_Report_White_Paper.pdf (accessed 21 November 2026).
-4. European Commission (2023). "Eurobarometer survey reveals low levels of financial literacy across the EU", press release, 18 July 2023. https://finance.ec.europa.eu/news/eurobarometer-survey-reveals-low-levels-financial-literacy-across-eu-2023-07-18_en (accessed 21 November 2026).
-5. Autorité des marchés financiers (2025). "Baromètre AMF 2025 : en quête d'autonomie, les Français sont nombreux à recourir à l'intelligence artificielle au moment d'investir", press release, 17 December 2025 (survey by Audirep for the AMF, 19 September–3 October 2025, 2,120 people representative of the French population aged 18 and over). https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/barometre-amf-2025-en-quete-dautonomie-les-francais-sont-nombreux-recourir-lintelligence (accessed 24 November 2026).
-6. Autorité des marchés financiers (2024). "Nouveaux investisseurs, nouvelles pratiques d'investissement", *Lettre de l'Observatoire de l'épargne* n° 58, October 2024 (study "Les nouvelles pratiques d'investissement", Audirep for the AMF, July 2024). https://www.amf-france.org/sites/institutionnel/files/private/2025-06/loe-58_juin-2025.pdf (accessed 21 November 2026).
-7. U.S. Securities and Exchange Commission, Office of Investor Education and Advocacy (2012). *Study Regarding Financial Literacy Among Investors*, as required by Section 917 of the Dodd-Frank Act, August 2012. Press release 2012-172: https://www.sec.gov/news/press-release/2012-2012-172htm ; study: https://www.sec.gov/files/917-financial-literacy-study-part1.pdf (accessed 22 November 2026).
-8. FINRA Investor Education Foundation and CFA Institute (2023). *Gen Z and Investing: Social Media, Crypto, FOMO, and Family*, May 2023. https://rpc.cfainstitute.org/research/reports/2023/gen-z-investing ; press release: https://finra.org/media-center/newsreleases/2023/finra-foundation-cfa-institute-research-focuses-gen-z-investors (accessed 22 November 2026).
-9. Barber, B. M., Huang, X., Odean, T. and Schwarz, C. (2022). "Attention-Induced Trading and Returns: Evidence from Robinhood Users". *Journal of Finance*, 77(6), 3141–3190. DOI: 10.1111/jofi.13183. Abstract only. https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:6:p:3141-3190 (accessed 22 November 2026).
+The full references are in the References list of the business plan.
