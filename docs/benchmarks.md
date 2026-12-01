@@ -117,7 +117,7 @@ H, "Aggregate Mkt Cap/ Trailing Net Income (only money making firms)": total mar
 profitable firms, as our checks give no P/E for a loss, and its period is in its name: the trailing twelve months.
 Our company P/E uses the latest fiscal year's net income, which is close but not the same period. Column G (all firms,
 38.63 for the market) was not chosen: losses shrink total profit and inflate the ratio. The values are the cells of
-`pedata.xls`, column H, in the rows recorded in the file (read by Greg on 30 November, #95; the workbook's SHA-256 is the
+`pedata.xls`, column H, in the rows recorded in the file (read in Greg's review of #95 on 30 November, where Claude Code downloaded the workbook; the workbook's SHA-256 is the
 `e9b839c0…e04f` recorded in the benchmark file, and column D of the same rows equals the earlier values), checked
 against pedata.html to two decimals: market 28.86; Beverage (Soft) 26.25, Computers/Peripherals 34.33, Restaurant/Dining
 32.79, Retail (General) 33.49, Semiconductor 48.81.
