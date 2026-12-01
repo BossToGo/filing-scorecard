@@ -161,7 +161,7 @@ valuation:  # owner C (SPEC §7, §8)
     reason: "Halving the gap to terminal growth every two years lets recent growth influence the early forecast and reduces its influence over time (SPEC v2.3 §8.2)"
   beta_min:
     value: 0.8
-    reason: "The 0.8 floor keeps a low beta from pushing the company's cost of equity below the risk-free rate plus 4 percentage points (SPEC v2.3 §8.1)"
+    reason: "The 0.8 floor keeps a low beta from pushing the company's cost of equity below the risk-free rate plus 0.8 times the equity risk premium, 3.5 percentage points at 4.41% (SPEC §8.1)"
   beta_max:
     value: 2.0
     reason: "The ceiling limits the effect of an unusually high re-levered beta on the discount rate (SPEC v2.3 §8.1)"

@@ -35,7 +35,7 @@ Damodaran, A. (2026a, January). *Data update 1 for 2026*. https://aswathdamodara
 
 Federal Reserve Bank of St. Louis (n.d.). *FRED terms of use*. https://fred.stlouisfed.org/legal/terms/ (accessed 24 November 2026; cited as FRED, n.d.)
 
-Filing Scorecard team (2026b). *Project specification*, version 2.4.2. https://github.com/BossToGo/filing-scorecard/blob/main/SPEC.md
+Filing Scorecard team (2026b). *Project specification*, version 2.7 (29 November 2026). https://github.com/BossToGo/filing-scorecard/blob/main/SPEC.md
 
 Malt France (2026, 23 November). *Baromètre des tarifs: développeur back-end Python*. https://www.malt.fr/t/barometre-tarifs/tech/developpeur-backend/developpeur-python
 
