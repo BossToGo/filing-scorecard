@@ -32,7 +32,7 @@ The most serious risk is an undetected error that makes a company appear financi
 
 ### How we control these risks
 
-- **Wrong figures:** The sources page identifies the filing, accession number and line item behind each financial input. Accounting checks help identify inconsistencies, including whether assets equal liabilities plus equity within a 1% tolerance.
+- **Wrong figures:** The sources page identifies the filing, accession number and line item behind each financial input. Accounting checks help identify inconsistencies, including whether assets equal liabilities plus equity within a 1% tolerance; that test runs in the coverage audit of the saved companies, not each time the app opens a company.
 - **Missing figures:** Missing information stays missing and is never replaced with zero. Checks that require it show “not assessed”, with the reason. When a quarterly report restates last year’s figures, the twelve-month figure stays missing with the reason rather than mixing two bases.
 - **Limited verification:** Team members reconciled six figures for each of the five demonstration companies by hand against their annual reports, and all 30 match. Any other ticker displays “not fully checked”.
 - **Old information and outages:** Annual reports more than 15 months old display “Latest annual report is old”. Saved industry tables and rate fallbacks retain their dates. For bank deployment, these dates should be clearly visible wherever older inputs affect a result.
@@ -48,7 +48,7 @@ The app uses no AI internally and no analyst forecasts. Its calculations are rep
 
 The demonstration covers five large US companies, testing has focused on large US companies, and coverage is limited to US filers. Banks, insurers and REITs are outside scope. In this version, industry averages exist only for the industries of the five demonstration companies, so other tickers show “not assessed” for the industry comparisons. Annual reports may miss recent developments, while industry tables can become dated between yearly updates.
 
-**Assumptions.** All amounts are in US dollars, as the companies report them, and are shown in USD millions; companies that report in another currency are not supported. FY0 is the latest fiscal year in the latest annual report (10-K), and the checks compare FY-4 to FY0; a fiscal year lasts 350 to 380 days, so 53-week years count. The estimate starts from the free cash flow of the last twelve months, up to the latest quarterly report (10-Q). This version does not show strengths and points to watch and has no Excel export. Every assumption is set, with its reason, in the app's settings file and listed in the README.
+**Assumptions.** All amounts are in US dollars, as the companies report them, and are shown in USD millions or billions; companies that report in another currency are not supported. FY0 is the latest fiscal year in the latest annual report (10-K), and the checks compare FY-4 to FY0; a fiscal year lasts 350 to 380 days, so 53-week years count. The estimate starts from the free cash flow of the last twelve months, up to the latest quarterly report (10-Q). This version does not show strengths and points to watch and has no Excel export. Every assumption is set, with its reason, in the app's settings file and listed in the README.
 
 The scorecard helps customers understand reported information. It does not remove investment risk or provide investment advice.
 
