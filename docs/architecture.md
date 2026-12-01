@@ -9,7 +9,7 @@ root now lives under `app/`, as the starter's `AGENTS.md` requires (decision log
 - **Path:** A, dashboard.
 - **Stack:** Python, pandas, requests, PyYAML, python-dotenv, openpyxl (Excel export), Streamlit and Plotly
   (interface), pytest and Hypothesis (tests). Exact versions pinned in `app/requirements.txt` (§11).
-  `xlrd` only in `app/scripts/requirements-scripts.txt` for the one-off benchmark extraction.
+  `xlrd` only in `app/scripts/requirements-scripts.txt` for the one-off benchmark extraction (planned; that script and its requirements file are not in the repository: the benchmark table's sources are recorded in `docs/benchmarks.md`).
 - **Why:** one user at a time, data and tables, one typed input (the share price) and a download: the starter's dashboard path.
   Everything is Python, so every number comes from tested code (rule 14.7), and Streamlit's built-in `AppTest`
   runs the app in tests without a browser (§11).
@@ -38,8 +38,8 @@ filing-scorecard/
     │   ├── checks/           past.py, health.py (B); dividend.py, valuation.py (C)
     │   ├── valuation/        cost of equity, free cash flow forecast with growth decay, terminal value, fair value (C)
     │   ├── highlights.py (B)  gates.py, scores.py (D)  export.py (E)  overview.py (A)
-    ├── scripts/              extract_benchmarks.py (B); coverage.py (A)
-    ├── data/                 benchmarks_us_2026.csv, industry_lookup_us_2026.csv, sic_to_damodaran.csv (B);
+    ├── scripts/              extract_benchmarks.py (B, planned, not built); coverage.py (A)
+    ├── data/                 benchmarks_us_2026.csv (B); industry_lookup_us_2026.csv, sic_to_damodaran.csv (B, planned, not built);
     │                         universe.csv (A; coverage evidence, not read by the app)
     ├── evidence/             saved source data, never edited (A); demo/ trimmed facts for the demo companies
     └── tests/                fixtures/ (A collects), reconciliation/ (all, coordinated by E),
@@ -78,7 +78,7 @@ filing-scorecard/
 | SEC EDGAR (`www.sec.gov`, `data.sec.gov`) | Tickers, submissions, company facts | `SEC_USER_AGENT` (name and e-mail of the person running the app) | Free | Fair access: declared User-Agent, ≤ 10 requests per second; we use ≤ 5 |
 | FRED | 10-year Treasury yield `DGS10`, five-year average (`app/src/data/fred.py`) | `FRED_API_KEY` (optional; without it, in demo mode or when FRED fails, the dated average saved in `settings.yaml`) | Free | Read on 24 November 2026 (S2b; A, with Claude Code): the API terms and the full FRED® Services Terms of Use (`fred.stlouisfed.org/legal`), which they include. **Licence:** the general licence is limited, revocable and for personal, non-commercial use only; any commercial use needs the St. Louis Fed's prior written consent (item (j)). Our course use is non-commercial and educational. A bank showing the rate to its customers would be commercial use: it needs FRED's written consent, or takes the rate from the US Treasury's file (next row) or its own market data. **Storage:** without written consent we may not store, cache or archive FRED content, pass a stored copy to anyone, or put it in a database, compilation or other medium (item (p); the API terms repeat it, item (l)). So nothing from FRED is saved on disk or committed: the saved fallback comes from the US Treasury (decision of 24 November), and the live average is kept only in the running app's memory for the day (our reading, decision log). **Also:** the app must show "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."; the key is personal (one per user, never shared or committed); FRED may limit or end the service. DGS10 is not a copyrighted series (no "Copyright" in its notes; FRED tags it "Public Domain: Citation Requested"), source: Board of Governors of the Federal Reserve System, release H.15. For apps used by others: a link to the terms, and a privacy policy if user data is collected |
 | US Treasury, Daily Treasury Par Yield Curve Rates (`home.treasury.gov`, yearly CSV files) | The saved fallback rate (`valuation.risk_free_rate`): five-year average of the `10 Yr` column, computed by A with a separate script before each release; the app never contacts it | none | Free | Read on 24 November 2026 (A, with Claude Code): works of the US government are not protected by copyright (17 U.S.C. §105); the Federal Reserve Board's H.15 release, which FRED's DGS10 republishes, names the US Treasury as the source of these yields, and the Board's own site says its information is public domain. Same values as DGS10, checked day by day for 2021-11-24 to 2026-11-20 (1,247 days, sum 4,900.29) |
-| Damodaran datasets (NYU Stern) | One-off download by `app/scripts/extract_benchmarks.py` | none | Free | Allowed by the instructor (2026-11-18); attribution in the README |
+| Damodaran datasets (NYU Stern) | One-off download; the planned `app/scripts/extract_benchmarks.py` is not in the repository, the sources of each value are in `docs/benchmarks.md` | none | Free | Allowed by the instructor (2026-11-18); attribution in the README |
 
 ## Security and privacy
 

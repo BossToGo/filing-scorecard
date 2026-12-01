@@ -39,7 +39,7 @@ Each criterion is checkable: a starting state, an action, an expected result. St
 ## Calculations (known answers)
 
 Source: SPEC Appendix A (synthetic company, USD millions; shares 100 million; price USD 30.00; risk-free 4.0%,
-premium 5.0%, tax 21% (beta only), terminal growth 2.5%, free cash flow margin over three years, starting growth limited to −10%..+30% and halving its gap to 2.5% every 2 years over 10 years, beta limited to 0.8..2.0; benchmarks: unlevered beta 0.90, ROE 15%, operating margin 18%,
+premium 4.41% (since SPEC v2.5, #82; 5.0% before), tax 21% (beta only), long-run growth equal to the risk-free rate, 4.0% (2.5% before #82), starting free cash flow of the last twelve months (the three-year margin before #82), starting growth limited to −10%..+30% and halving its gap to long-run growth every 2 years over 10 years, beta limited to 0.8..2.0; benchmarks: unlevered beta 0.90, ROE 15%, operating margin 18%,
 P/E 20.0 (industry) and 24.0 (whole US market), P/B 4.0, market dividend yield 1.5%).
 
 **Rule 14.5:** these values may be used in tests only after the owner named in each row has recalculated them by
@@ -237,6 +237,8 @@ give "n/a" with the reason; a dividend treated as nil reads "No dividend paid". 
 | Current ratio | 31,044 ÷ 21,281 = 1.4588 | 1.46× |
 
 Checked by hand: Igor (A), 25 November 2026, every value above with a calculator from the listed figures; all match (rule 14.5).
+
+**Source readings for Coca-Cola's demo figures** (cited source, rule 14.5; read on 1 December 2026 from the FY2025 10-K on sec.gov, accession 0001628280-26-010047, by Claude Code at Igor's request, after the red-flag review found no reading recorded): cover page, shares outstanding on 18 February 2026: 4,300,723,069; consolidated statement of income (page 61), net income attributable to shareowners FY2025: 13,107; consolidated balance sheet (page 63), total current assets 31,044, total current liabilities 21,281, equity attributable to shareowners 32,169. At the typed price of USD 97.59: market value 97.59 × 4,300,723,069 = USD 419,707.6 m; price to earnings 419,707.6 ÷ 13,107 = 32.02 (V3, V4 and the overview's P/E card); price to book 419,707.6 ÷ 32,169 = 13.05 (V5). These are the inputs that `tests/unit/test_overview_charts.py`, `tests/app/test_overview_screen.py` and `tests/app/test_display_fixes.py` expect (the last at a typed price of USD 65.40: 65.40 × 4,300,723,069 = USD 281,267.3 m, price to earnings 281,267.3 ÷ 13,107 = 21.46).
 
 ### Overview charts (S10d, owner A)
 

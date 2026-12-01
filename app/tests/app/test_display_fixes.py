@@ -1,8 +1,11 @@
 """Display fixes from Igor's review on #47 (slice S10d). Owner: D.
 
-Coca-Cola in demo mode with a typed price of USD 65.40, through main.py. Expected texts written by hand from the
-figures on screen (Simon, 26 November 2026): the check sentences as the checks write them, the share count date
-from the cover of Coca-Cola's 10-K (18 February 2026), and the names A's overview already shows.
+Coca-Cola in demo mode with a typed price of USD 65.40, through main.py. Expected texts written by hand by Simon
+(26 November 2026) in the wording the checks use; the figures in them come from Coca-Cola's FY2025 10-K, read on
+the filing and recorded in docs/acceptance.md ("Source readings for Coca-Cola's demo figures"): short-term assets
+31,044 and liabilities 21,281 (balance sheet, page 63), 4,300,723,069 shares on the cover (18 February 2026) and
+net income 13,107, so price to earnings 65.40 × 4,300,723,069 ÷ 13,107 m = 21.46. The names are the ones A's
+overview already shows.
 """
 
 from __future__ import annotations
