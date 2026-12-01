@@ -13,6 +13,9 @@ every number comes from tested Python code. The scores are not a rating of the s
 or fails the data-quality rules, the checks that need it say "not assessed" with the reason: a figure is never set to
 zero and never guessed.
 
+**Hand-in documents:** the [business plan (PDF)](docs/business-plan/business-plan.pdf) and the
+[slides (PDF)](docs/slides/filing-scorecard.pdf).
+
 ![Filing Scorecard: Coca-Cola in demo mode at a typed share price of USD 97.59](docs/images/scorecard-coca-cola.png)
 
 *Coca-Cola in demo mode, share price USD 97.59 typed in (release v0.2.1).*
@@ -202,6 +205,10 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 - **Dated data:** the demo snapshot, the benchmarks and the fallback rate are not refreshed automatically.
 - **Amazon gets no estimate:** its free cash flow over the last twelve months is negative.
 - **Quarterly reports are not audited:** the last twelve months and the latest balance sheet come from them.
+- **Two share counts:** the price-ratio checks (V3 to V5) and the dividend yield (D2) use the share count on the
+  cover of the last annual report; the estimate uses the latest one, from the last quarterly report. For Coca-Cola
+  they barely differ (4,300.7 million against 4,301.9 million), but after a share split these checks would be off
+  until the next annual report.
 - **Break-it on the new valuation formulas:** only the earlier review's findings were planted again, each with a new
   test; the full round was not repeated.
 
@@ -210,18 +217,22 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 - **Automated tests** (pytest and Hypothesis): more than 1,600 pass on `main`. They run on every pull request on
   Linux and Windows with Python 3.11 and 3.14, with the network blocked. Run them with
   `.venv\Scripts\python -m pytest` (Windows) or `.venv/bin/python -m pytest` (Mac) from `app`.
-- **Expected values worked out by hand**, never taken from the app: each check's owner recalculated their rows of
-  the synthetic company of SPEC Appendix A (`docs/acceptance.md`).
-- **Hand reconciliation:** each member read six figures of one demo company from the printed 10-K. All 30 match the
-  app, from the same filing (`app/tests/reconciliation/`).
-- **Break-it rounds and reviews:** deliberate errors planted in the formulas, and a test added for each one that no
-  test caught (`docs/testing.md`). A teammate approves every pull request, and read-only reviewer agents
-  reviewed the larger slices.
+- **Expected values worked out by hand**, never taken from the app: the owners signed off their rows of the
+  synthetic company of SPEC Appendix A, each resting on a member's own hand working (for B's twelve rows, Greg's
+  own working for P4 and P5 and Simon's for the other ten, compared by Greg; `docs/acceptance.md`).
+- **Hand reconciliation:** each member confirmed six figures of one demo company on the printed 10-K (for
+  Coca-Cola and Apple the figures were first extracted with an AI assistant, then confirmed on the page). All 30
+  match the app, from the same filing (`app/tests/reconciliation/`).
+- **Break-it rounds and reviews:** deliberate errors planted in the formulas; for each one that no test caught, a
+  test was added or the reason written down (`docs/testing.md`). A teammate approves every pull request, and
+  read-only reviewer agents reviewed the larger slices.
 
 ## AI use
 
-The team built the app with AI coding assistants (Claude Code; Codex and Claude Code for member B). We wrote the specification
-first, planned each slice, wrote the tests first and had reviewer agents check the work. The app itself contains no
+The team built the app with AI coding assistants: Claude Code, used by all five members, and OpenAI Codex, also used
+by Greg (B) and Igor (A). For the texts, Emma (E) used Claude in the chat app to correct, translate and propose
+wording; Flo (C) used ChatGPT to find sources, re-check the benchmark workbooks and word review comments, and Simon
+(D) used it for his business-plan section. We wrote the specification first, planned each slice, wrote the tests first and had reviewer agents check the work. The app itself contains no
 AI. One mistake that was caught: the assistant's first debt rule counted a missing current portion of debt as zero
 (McDonald's FY2023: USD 37,501 m instead of 39,345 m). A reviewer agent found it, and the rule was rewritten and
 tested against McDonald's balance sheets. All entries are in [`AI-USAGE.md`](AI-USAGE.md).
