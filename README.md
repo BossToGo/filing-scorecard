@@ -231,8 +231,8 @@ All values are in `app/settings.yaml`, each with its reason. The method is in `S
 
 The team built the app with AI coding assistants: Claude Code, used by all five members, and OpenAI Codex, also used
 by Greg (B) and Igor (A). For the texts, Emma (E) used Claude in the chat app to correct, translate and propose
-wording; Flo (C) used ChatGPT to find sources, re-check the benchmark workbooks and word review comments, and Simon
-(D) used it for his business-plan section. We wrote the specification first, planned each slice, wrote the tests first and had reviewer agents check the work. The app itself contains no
+wording; Flo (C) used ChatGPT to find sources, re-check the benchmark workbooks and word review comments, Simon
+(D) used it for his business-plan section, and Igor (A) drafted the commercial's creative brief with it. We wrote the specification first, planned each slice, wrote the tests first and had reviewer agents check the work. The app itself contains no
 AI. One mistake that was caught: the assistant's first debt rule counted a missing current portion of debt as zero
 (McDonald's FY2023: USD 37,501 m instead of 39,345 m). A reviewer agent found it, and the rule was rewritten and
 tested against McDonald's balance sheets. All entries are in [`AI-USAGE.md`](AI-USAGE.md).
